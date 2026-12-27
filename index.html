@@ -330,14 +330,19 @@ const streak=()=>{let n=0,i=S.days[dkey()]?0:-1;while(S.days[dkey(i)]){n++;i--}r
 const when=k=>{const n=Math.round((new Date(k+'T12:00')-new Date(dkey()+'T12:00'))/864e5);return n<=0?'مراجعتها اليوم':n===1?'مراجعتها غدًا':n===2?'مراجعتها بعد يومين':'مراجعتها بعد '+cnt(n,'','','أيام','يومًا')};
 const level=m=>m.b>=5?'راسخة':m.b>=3?'ثابتة':'جديدة الحفظ';
 
-// ---- voice: Claude's inside claude.ai, the phone's own elsewhere
-let T=null,micOff=false,rec=null,heard='';
+// ---- voice: a man's recording for every deck item (audio/<id>.mp3, permanent version only); for the rest, and where it is missing,
+// Claude's voice inside claude.ai and the phone's own elsewhere
+let T=null,au=null,micOff=false,rec=null,heard='';
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 try{window.claude?.use?.('tts').then(t=>{T=t}).catch(()=>{})}catch(e){}
+const MAN=/\b(male|david|mark|guy|james|daniel|george|ryan|alex|fred|aaron|brian|andrew|christopher|eric|roger|steffan)\b/i;
 const say=(t,rate=1)=>{
- const own=()=>{try{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=rate*.9;const v=speechSynthesis.getVoices().find(v=>/^en/i.test(v.lang));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
- if(T)T.speak(t,{language:'en',rate}).catch(e=>{if(e&&e.code==='not_granted'){T=null;own()}});else own()};
-const hush=()=>{try{T?.stop()}catch(e){}try{speechSynthesis.cancel()}catch(e){}try{rec?.abort()}catch(e){}rec=null};
+ hush();
+ const own=()=>{try{const u=new SpeechSynthesisUtterance(t),v=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang)),m=v.find(v=>MAN.test(v.name)),w=m||v.find(v=>/US/.test(v.lang))||v[0];u.lang='en-US';u.rate=rate*.9;if(!m)u.pitch=.75;if(w)u.voice=w;speechSynthesis.speak(u)}catch(e){}};
+ const live=()=>{if(T)T.speak(t,{language:'en',rate}).catch(e=>{if(e&&e.code==='not_granted'){T=null;own()}});else own()};
+ const x=DECKS.flatMap(k=>k.items).find(x=>x.en===t);if(!x)return live();
+ const p=au=new Audio('audio/'+x.id+'.mp3');p.defaultPlaybackRate=p.playbackRate=rate;p.onerror=()=>{if(au===p)live()};p.play().catch(()=>{})};
+const hush=()=>{if(au){au.onerror=null;au.pause();au=null}try{T?.stop()}catch(e){}try{speechSynthesis.cancel()}catch(e){}try{rec?.abort()}catch(e){}rec=null};
 const ic={s:'<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 0 1 0 7M19 6a9 9 0 0 1 0 12"/></svg>',
  m:'<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>'};
 const sayBtns=x=>`<div class="snd"><button data-a="say" data-t="${esc(x.en)}">${ic.s} اسمعها</button><button data-a="slow" data-t="${esc(x.en)}">ببطء</button></div>`;
