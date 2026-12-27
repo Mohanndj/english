@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تعلُّم الإنجليزية</title>
+<meta name="description" content="An English memorizing app for Arabic speakers who start from zero. Daily sessions teach five new words or sentences with meaning, sound and pronunciation in vowelled Arabic letters, test them, then bring each back after 1, 3, 7, 14, 30, 60 and 120 days. People add their own sentences and follow their week. Right-to-left phone layout, blue with a speech bubble. Also: spaced repetition, flashcards, phrasebook.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="theme-color" content="#1f4fd8">
+<style>
+@font-face {
+  font-family: 'Andika';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/andika-400.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Andika';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/andika-700.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Aref Ruqaa';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/aref-ruqaa-700.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+@font-face {
+  font-family: 'Noto Naskh Arabic';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/noto-naskh-arabic-400.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+@font-face {
+  font-family: 'Noto Naskh Arabic';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/noto-naskh-arabic-700.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1430);--ink:light-dark(#101a3a,#eef2ff);--mute:light-dark(#4d587a,#aab6dc);--blue:light-dark(#1f4fd8,#2a56d6);--deep:light-dark(#173ca8,#1b3a9c);--line:light-dark(#cbd5f3,#2b3a70);--soft:light-dark(#e9eefc,#16224d);--sun:#ffd23f;--ok:light-dark(#0f6b3c,#7fe0a8);--okbg:light-dark(#e0f5e8,#12382a);--no:light-dark(#8f3d00,#ffc08a);--nobg:light-dark(#ffeddd,#41260f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "Noto Naskh Arabic",Tahoma,serif;overflow-x:clip}
+h1,h2{font-family:"Aref Ruqaa","Noto Naskh Arabic",serif;line-height:1.35;margin:0}
+h1{font-size:clamp(34px,9vw,48px)}h2{font-size:28px}p{margin:0}
+.w{max-width:620px;margin-inline:auto;padding-inline:18px}
+.top{background:var(--blue);color:#fff;padding-block:26px 34px}
+.en{font-family:Andika,Verdana,sans-serif;direction:ltr;unicode-bidi:isolate;display:block}
+button{font:inherit;color:inherit;cursor:pointer;min-height:48px;border-radius:14px;border:2px solid var(--line);background:var(--bg);padding:8px 16px}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+button:disabled{cursor:default}
+.go{background:var(--sun);border-color:var(--sun);color:#101a3a;font-weight:700;width:100%;font-size:19px}
+.go:disabled{opacity:.45}
+.bub{background:#fff;color:#101a3a;border-radius:26px;padding:24px 20px;text-align:center;position:relative;margin-block:18px 26px}
+.bub:after{content:"";position:absolute;bottom:-20px;right:44px;border:solid transparent;border-width:22px 0 0 26px;border-top-color:#fff}
+.bub .en{font-size:clamp(28px,8vw,40px);line-height:1.3;font-weight:700}
+.pr{font-size:25px;line-height:1.9;color:#1f3f9e}
+.ls{display:grid;gap:12px;padding-block:24px 40px}
+.ls button{display:grid;grid-template-columns:1fr auto;gap:2px 12px;text-align:start;padding:14px 18px;align-items:center}
+.ls b{font-size:20px}.ls .en{color:var(--mute);font-size:16px;text-align:right}
+.ls .st{grid-row:1/3;grid-column:2;font-size:15px;color:var(--mute)}
+.ls .done .st{color:var(--ok);font-weight:700}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.bar button{background:transparent;border-color:#ffffff80;min-height:44px;padding:4px 14px}
+.steps{display:flex;gap:6px;margin-top:16px}.steps span{flex:1;font-size:14px;text-align:center;border-top:5px solid #ffffff4d;padding-top:4px;color:#dbe4ff}
+.steps .on{border-color:var(--sun);color:#fff;font-weight:700}.steps .past{border-color:#fff}
+.box{padding-block:22px 40px;display:grid;gap:14px}
+.opts{display:grid;gap:10px}.opts button{font-size:19px;padding:12px}
+.opts .r{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:700}
+.opts .x{background:var(--nobg);border-color:var(--no);color:var(--no)}
+.slot,.tiles{display:flex;flex-wrap:wrap;gap:8px;direction:ltr;justify-content:center}
+.slot{min-height:66px;border-bottom:3px solid var(--line);padding-bottom:10px}
+.tiles button,.slot button{font:700 20px Andika,Verdana,sans-serif;background:var(--soft)}
+.tiles button:disabled{opacity:.25}
+.fb{border-radius:18px;padding:16px 18px;text-align:center}.fb.g{background:var(--okbg);color:var(--ok)}.fb.b{background:var(--nobg);color:var(--no)}
+.fb strong{font-size:20px}.fb .en{font-size:25px;font-weight:700;color:var(--ink)}.fb .p{font-size:21px;color:var(--ink)}
+.mean{font-size:27px;font-weight:700;text-align:center;line-height:1.5}
+.note{color:var(--mute);text-align:center}
+.sum{display:grid;gap:0}.sum div{border-bottom:1px solid var(--line);padding-block:12px;display:grid;grid-template-columns:1fr auto;gap:0 10px}
+.sum .en{font-weight:700;font-size:20px;text-align:right;grid-column:1}.sum small{font-size:16px;color:var(--mute);grid-column:1}.sum i{font-style:normal;grid-column:2;grid-row:1/3;align-self:center;font-size:15px}
+.sum .g{color:var(--ok)}.sum .b{color:var(--no)}
+.nb{padding-bottom:84px}
+nav{position:fixed;inset-inline:0;bottom:0;display:flex;background:var(--bg);border-top:1px solid var(--line);padding:6px max(12px,calc(50vw - 300px))}
+nav button{flex:1;border:0;border-radius:12px;font-weight:700;color:var(--mute)}nav [aria-current]{background:var(--soft);color:var(--ink)}
+.top.sm{padding-block:20px 22px}.big{font-size:22px;margin-block:20px}
+.plan{display:flex;flex-wrap:wrap;gap:4px 18px;justify-content:center;margin-top:12px}
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;font-size:13px}
+.wk b{display:grid;place-items:center;aspect-ratio:1;max-height:46px;margin:0 auto 4px;width:100%;max-width:46px;border-radius:50%;background:var(--soft);font-size:18px}
+.wk .on b{background:var(--blue);color:#fff}.wk .td b{outline:3px solid var(--sun)}.wk .fu{opacity:.5}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;background:var(--soft);border-radius:18px;padding:12px 6px}.tri b{display:block;font-size:32px;line-height:1.3}
+.ls .pg{height:8px;border-radius:4px;background:var(--soft);overflow:hidden;display:block}.pg i{display:block;height:100%;background:var(--blue)}
+.rule{background:var(--soft);border-radius:18px;padding:12px 16px}.rule bdi{font-family:Andika,Verdana,sans-serif;font-weight:700}
+.snd{display:flex;gap:10px;justify-content:center}.snd button,#mic{display:flex;align-items:center;justify-content:center;gap:8px}.snd button:first-child{background:var(--soft);font-weight:700}
+.hd{text-align:center}.hd:empty{display:none}.hd .en{font-size:21px}.hd .g{color:var(--ok)}.hd .b{color:var(--no)}
+input,textarea{font:inherit;color:inherit;background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:9px 14px;width:100%;min-height:50px}
+input:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:1px}
+#ty,#fEn{font:20px Andika,Verdana,sans-serif}#ty{text-align:center;font-size:23px}
+form{display:grid;gap:12px}label{display:block}
+.you{text-align:center;font-size:21px}.nxt{font-size:15px;margin-top:6px}
+.qt{border:0;color:var(--mute);font-size:15px;justify-self:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{min-height:44px;padding:4px 14px}.chips [aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.it{display:flex;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding-block:12px}.it>div{flex:1}.it .en{font-weight:700;font-size:19px;text-align:right}.it p{line-height:1.6}.p2{color:light-dark(#1f3f9e,#b9c9ff)}.it small{color:var(--mute);font-size:14px}
+.ply{border-radius:50%;width:48px;padding:0;display:grid;place-items:center;flex:none;background:var(--soft)}
+details{border-top:1px solid var(--line);padding-top:8px}details>*{margin-block:8px}summary{min-height:44px;cursor:pointer;font-weight:700;padding-block:8px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+{
+// ---- content: English | pronunciation | Arabic. An item's id is its deck id plus its place, so only add at the end of a deck.
+const RAW={
+greet:['التحية',`Hello|هَ-لُوْ|مرحبًا
+Good morning|قُودْ مُورْ-نِينْقْ|صباح الخير
+Good evening|قُودْ إِيڤْ-نِينْقْ|مساء الخير
+How are you?|هَاوْ آرْ يُو|كيف حالك؟
+I'm fine, thank you.|آيْمْ فَايْنْ، ثَانْكْ يُو|أنا بخير، شكرًا.`],
+intro:['التعريف بالنفس',`What's your name?|وَتْسْ يُورْ نَيْمْ|ما اسمك؟
+My name is Mohannd.|مَايْ نَيْمْ إِزْ مُ-هَنَّدْ|اسمي مهند.
+I'm from Saudi Arabia.|آيْمْ فْرُمْ سَاوْ-دِي أَ-رَيْ-بِيَا|أنا من السعودية.
+I speak Arabic.|آيْ سْپِيكْ أَ-رَ-بِكْ|أتكلم العربية.
+Nice to meet you.|نَايْسْ تُو مِيتْ يُو|سررت بلقائك.`],
+be:['القواعد: am وis وare',`I am ready.|آيْ آمْ رِ-دِي|أنا جاهز.
+He is my brother.|هِي إِزْ مَايْ بْرَ-ذَرْ|هو أخي.
+She is a teacher.|شِي إِزْ أَ تِي-تْشَرْ|هي معلمة.
+It is cold.|إِتْ إِزْ كُولْدْ|الجو بارد.
+You are right.|يُو آرْ رَايْتْ|أنت على حق.
+We are friends.|وِي آرْ فْرِنْدْزْ|نحن أصدقاء.
+They are here.|ذَيْ آرْ هِيرْ|هم هنا.
+My language is Arabic.|مَايْ لَانْقْ-وِدْجْ إِزْ أَ-رَ-بِكْ|لغتي العربية.
+The door is open.|ذَ دُورْ إِزْ أُو-پِنْ|الباب مفتوح.
+I am at home.|آيْ آمْ آتْ هُومْ|أنا في البيت.`,'العربية تقول «أنا جاهز» بلا فعل، والإنجليزية تحتاج فعلًا في الوسط: I معها am، وHe وShe وIt وكل اسم مفرد معها is، وYou وWe وThey معها are.'],
+ask:['القواعد: النفي والسؤال',`I am not busy.|آيْ آمْ نُتْ بِـ-زِي|لست مشغولًا.
+He is not here.|هِي إِزْ نُتْ هِيرْ|هو ليس هنا.
+It is not easy.|إِتْ إِزْ نُتْ إِي-زِي|إنه ليس سهلًا.
+They are not ready.|ذَيْ آرْ نُتْ رِ-دِي|هم ليسوا جاهزين.
+We are not late.|وِي آرْ نُتْ لَيْتْ|لسنا متأخرين.
+Are you ready?|آرْ يُو رِ-دِي|هل أنت جاهز؟
+Is he here?|إِزْ هِي هِيرْ|هل هو هنا؟
+Is it true?|إِزْ إِتْ تْرُو|هل هو صحيح؟
+Are they students?|آرْ ذَيْ سْتُو-دِنْتْسْ|هل هم طلاب؟
+Am I late?|آمْ آيْ لَيْتْ|هل أنا متأخر؟`,'للنفي ضع not بعد am أو is أو are. وللسؤال قدّمها إلى أول الجملة.'],
+dont:['القواعد: do وdon\'t',`I don't want tea.|آيْ دُونْتْ وُنْتْ تِي|لا أريد شايًا.
+I don't like noise.|آيْ دُونْتْ لَايْكْ نُويْزْ|لا أحب الضجيج.
+We don't eat pork.|وِي دُونْتْ إِيتْ پُورْكْ|لا نأكل لحم الخنزير.
+They don't speak Arabic.|ذَيْ دُونْتْ سْپِيكْ أَ-رَ-بِكْ|هم لا يتكلمون العربية.
+You don't need this.|يُو دُونْتْ نِيدْ ذِسْ|لا تحتاج هذا.
+Do you like coffee?|دُو يُو لَايْكْ كُـ-فِي|هل تحب القهوة؟
+Do you want water?|دُو يُو وُنْتْ وُ-تَرْ|هل تريد ماءً؟
+Do you live here?|دُو يُو لِڤْ هِيرْ|هل تسكن هنا؟
+Do you speak Arabic?|دُو يُو سْپِيكْ أَ-رَ-بِكْ|هل تتكلم العربية؟
+Do they know you?|دُو ذَيْ نُو يُو|هل يعرفونك؟`,'مع بقية الأفعال مثل want وlike تنفي بـ don\'t قبل الفعل، وتسأل بـ Do في أول الجملة. ومع He وShe وIt نقول doesn\'t وDoes.'],
+num:['الأرقام',`One|وَنْ|واحد
+Two|تُو|اثنان
+Three|ثْرِي|ثلاثة
+Four|فُورْ|أربعة
+Five|فَايْڤْ|خمسة
+Six|سِكْسْ|ستة
+Seven|سِـ-ڤِنْ|سبعة
+Eight|أَيْتْ|ثمانية
+Nine|نَايْنْ|تسعة
+Ten|تِنْ|عشرة`],
+polite:['كلمات المجاملة',`Please|پْلِيزْ|من فضلك
+Thank you|ثَانْكْ يُو|شكرًا لك
+You're welcome.|يُورْ وِلْ-كَمْ|عفوًا.
+Excuse me.|إِكْسْ-كْيُوزْ مِي|لو سمحت.
+I'm sorry.|آيْمْ سُو-رِي|أنا آسف.
+No problem.|نُو پْرُبْ-لِمْ|لا مشكلة.
+See you tomorrow.|سِي يُو تُو-مُو-رُو|أراك غدًا.
+Have a nice day.|هَاڤْ أَ نَايْسْ دَيْ|طاب يومك.
+Take care.|تَيْكْ كَيْرْ|اعتنِ بنفسك.
+Goodbye|قُودْ-بَايْ|مع السلامة`],
+help:['حين لا تفهم',`I don't understand.|آيْ دُونْتْ أَنْ-دَرْ-سْتَانْدْ|لا أفهم.
+Please speak slowly.|پْلِيزْ سْپِيكْ سْلُو-لِي|تكلّم ببطء من فضلك.
+Can you repeat that?|كَانْ يُو رِي-پِيتْ ذَاتْ|هل يمكنك إعادة ذلك؟
+What does this mean?|وَتْ دَزْ ذِسْ مِينْ|ماذا يعني هذا؟
+I'm learning English.|آيْمْ لَرْ-نِينْقْ إِنْقْ-لِشْ|أنا أتعلم الإنجليزية.
+Can you help me?|كَانْ يُو هِلْپْ مِي|هل يمكنك مساعدتي؟
+I don't know.|آيْ دُونْتْ نُو|لا أعرف.
+I understand.|آيْ أَنْ-دَرْ-سْتَانْدْ|أنا أفهم.
+How do you say this?|هَاوْ دُو يُو سَيْ ذِسْ|كيف تقول هذا؟
+Say it again, please.|سَيْ إِتْ أَ-قِنْ پْلِيزْ|قلها مرة أخرى من فضلك.`],
+family:['العائلة والناس',`Father|فَا-ذَرْ|أب
+Mother|مَ-ذَرْ|أم
+Brother|بْرَ-ذَرْ|أخ
+Sister|سِسْ-تَرْ|أخت
+Son|سَنْ|ابن
+Daughter|دُو-تَرْ|ابنة
+Wife|وَايْفْ|زوجة
+Husband|هَزْ-بَنْدْ|زوج
+Friend|فْرِنْدْ|صديق
+Neighbor|نَيْ-بَرْ|جار`],
+days:['الأيام والوقت',`Today|تُو-دَيْ|اليوم
+Tomorrow|تُو-مُو-رُو|غدًا
+Yesterday|يِسْ-تَرْ-دَيْ|أمس
+Now|نَاوْ|الآن
+Sunday|سَنْ-دَيْ|الأحد
+Monday|مَنْ-دَيْ|الاثنين
+Tuesday|تْيُوزْ-دَيْ|الثلاثاء
+Wednesday|وِنْزْ-دَيْ|الأربعاء
+Thursday|ثَرْزْ-دَيْ|الخميس
+Friday|فْرَايْ-دَيْ|الجمعة
+Saturday|سَا-تَرْ-دَيْ|السبت
+What time is it?|وَتْ تَايْمْ إِزْ إِتْ|كم الساعة؟`],
+food:['الطعام والمطعم',`Water|وُ-تَرْ|ماء
+Bread|بْرِدْ|خبز
+Rice|رَايْسْ|أرز
+Chicken|تْشِـ-كِنْ|دجاج
+Coffee|كُـ-فِي|قهوة
+Tea|تِي|شاي
+I'm hungry.|آيْمْ هَنْقْ-رِي|أنا جائع.
+I would like water, please.|آيْ وُودْ لَايْكْ وُ-تَرْ پْلِيزْ|أريد ماءً من فضلك.
+Is this halal?|إِزْ ذِسْ حَ-لَالْ|هل هذا حلال؟
+The bill, please.|ذَ بِلْ پْلِيزْ|الحساب من فضلك.`],
+shop:['السوق',`How much is this?|هَاوْ مَتْشْ إِزْ ذِسْ|بكم هذا؟
+It is too expensive.|إِتْ إِزْ تُو إِكْسْ-پِنْ-سِڤْ|إنه غالٍ جدًا.
+I want this one.|آيْ وُنْتْ ذِسْ وَنْ|أريد هذا.
+Do you have a bigger size?|دُو يُو هَاڤْ أَ بِـ-قَرْ سَايْزْ|هل عندك مقاس أكبر؟
+Can I pay by card?|كَانْ آيْ پَيْ بَايْ كَارْدْ|هل أدفع بالبطاقة؟
+I'm just looking.|آيْمْ جَسْتْ لُ-كِينْقْ|أنا أتفرج فقط.
+Cheap|تْشِيپْ|رخيص
+Money|مَـ-نِي|مال
+Open|أُو-پِنْ|مفتوح
+Closed|كْلُوزْدْ|مغلق`],
+road:['الطريق والسفر',`Where is the mosque?|وَيْرْ إِزْ ذَ مُسْكْ|أين المسجد؟
+Where is the bathroom?|وَيْرْ إِزْ ذَ بَاثْ-رُومْ|أين دورة المياه؟
+I need a taxi.|آيْ نِيدْ أَ تَاكْ-سِي|أحتاج سيارة أجرة.
+Go straight.|قُو سْتْرَيْتْ|اذهب مستقيمًا.
+Turn right.|تَرْنْ رَايْتْ|انعطف يمينًا.
+Turn left.|تَرْنْ لِفْتْ|انعطف يسارًا.
+Is it far?|إِزْ إِتْ فَارْ|هل هو بعيد؟
+I am lost.|آيْ آمْ لُسْتْ|أنا تائه.
+Hotel|هُو-تِلْ|فندق
+Airport|أَيْرْ-پُورْتْ|مطار`],
+verbs:['أفعال كل يوم',`Go|قُو|يذهب
+Come|كَمْ|يأتي
+Eat|إِيتْ|يأكل
+Drink|دْرِنْكْ|يشرب
+Sleep|سْلِيپْ|ينام
+Read|رِيدْ|يقرأ
+Write|رَايْتْ|يكتب
+Work|وَرْكْ|يعمل
+I want to go home.|آيْ وُنْتْ تُو قُو هُومْ|أريد أن أذهب إلى البيت.
+I pray five times a day.|آيْ پْرَيْ فَايْڤْ تَايْمْزْ أَ دَيْ|أصلّي خمس مرات في اليوم.`],
+health:['الصحة',`I feel sick.|آيْ فِيلْ سِكْ|أشعر أني مريض.
+I need a doctor.|آيْ نِيدْ أَ دُكْ-تَرْ|أحتاج طبيبًا.
+My head hurts.|مَايْ هِدْ هَرْتْسْ|رأسي يؤلمني.
+Call an ambulance.|كُولْ آنْ آمْ-بْيُو-لَنْسْ|اتصل بالإسعاف.
+Where is the pharmacy?|وَيْرْ إِزْ ذَ فَارْ-مَـ-سِي|أين الصيدلية؟
+Medicine|مِـ-دِ-سِنْ|دواء
+Hospital|هُسْ-پِـ-تَلْ|مستشفى
+Pain|پَيْنْ|ألم
+Tired|تَا-يَرْدْ|متعب
+I feel better now.|آيْ فِيلْ بِـ-تَرْ نَاوْ|أشعر بتحسن الآن.`],
+faith:['الدعوة: التعريف بالإسلام',`I am a Muslim.|آيْ آمْ أَ مُسْ-لِمْ|أنا مسلم.
+I believe in one God.|آيْ بِـ-لِيڤْ إِنْ وَنْ قَادْ|أؤمن بإله واحد.
+God created everything.|قَادْ كْرِي-أَيْ-تِدْ إِڤْ-رِي-ثِينْقْ|الله خلق كل شيء.
+The Quran is the word of God.|ذَ قُرْ-آنْ إِزْ ذَ وَرْدْ أَڤْ قَادْ|القرآن كلام الله.
+Muhammad is the Messenger of God.|مُ-حَمَّدْ إِزْ ذَ مِـ-سِنْ-جَرْ أَڤْ قَادْ|محمد رسول الله.
+Jesus is a prophet of God.|جِي-زَسْ إِزْ أَ پْرُ-فِتْ أَڤْ قَادْ|عيسى نبي من أنبياء الله.
+Islam means submission to God.|إِسْ-لَامْ مِينْزْ سَبْ-مِـ-شَنْ تُو قَادْ|الإسلام يعني الاستسلام لله.
+We worship God alone.|وِي وَرْ-شِپْ قَادْ أَ-لُونْ|نعبد الله وحده.
+Mercy|مَرْ-سِي|رحمة
+Truth|تْرُوثْ|حقيقة`],
+talk:['الدعوة: أدب النقاش',`Can I ask you a question?|كَانْ آيْ آسْكْ يُو أَ كْوِسْ-تْشَنْ|هل يمكنني أن أسألك سؤالًا؟
+What do you believe?|وَتْ دُو يُو بِـ-لِيڤْ|بماذا تؤمن؟
+Why do you think so?|وَايْ دُو يُو ثِنْكْ سُو|لماذا تظن ذلك؟
+What is your evidence?|وَتْ إِزْ يُورْ إِـ-ڤِـ-دِنْسْ|ما دليلك؟
+I respect your opinion.|آيْ رِسْ-پِكْتْ يُورْ أَ-پِنْ-يَنْ|أحترم رأيك.
+I agree with you.|آيْ أَ-قْرِي وِذْ يُو|أتفق معك.
+I disagree with this idea.|آيْ دِسْ-أَ-قْرِي وِذْ ذِسْ آيْ-دِي-يَا|لا أتفق مع هذه الفكرة.
+Let me explain.|لِتْ مِي إِكْسْ-پْلَيْنْ|دعني أشرح.
+That is a good question.|ذَاتْ إِزْ أَ قُودْ كْوِسْ-تْشَنْ|هذا سؤال جيد.
+Thank you for listening.|ثَانْكْ يُو فُورْ لِـ-سِـ-نِينْقْ|شكرًا على استماعك.`]};
+const DECKS=Object.entries(RAW).map(([id,[t,s,rule]])=>({id,t,rule,items:s.split('\n').map((r,i)=>{const [en,pr,ar]=r.split('|');return{id:id+i,en,pr,ar,d:id}})}));
+
+// ---- state
+const KEY='english-v2',IV=[1,3,7,14,30,60,120],GOAL=900,NEW=5,CAP=15;
+const PH=[['review','مراجعة'],['learn','الجديد'],['drill','تمرين'],['test','اختبار']];
+const dkey=(n=0)=>{const t=new Date();t.setHours(12,0,0,0);t.setDate(t.getDate()+n);return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
+const fresh=()=>({mem:{},mine:[],days:{},ses:null,auto:true});
+const clean=o=>{const s=fresh();if(!o||typeof o!=='object')return s;
+ if(Array.isArray(o.mine))s.mine=o.mine.filter(x=>x&&x.en&&x.ar&&x.id).map(x=>({id:String(x.id),en:String(x.en),ar:String(x.ar),pr:String(x.pr||''),d:'mine'}));
+ for(const[k,m]of Object.entries(o.mem||{}))if(m&&/^\d{4}-\d\d-\d\d$/.test(m.due))s.mem[k]={b:Math.min(IV.length,Math.max(0,m.b|0)),due:m.due,ok:m.ok|0,no:m.no|0};
+ for(const[k,n]of Object.entries(o.days||{}))if(/^\d{4}-\d\d-\d\d$/.test(k)&&n>0)s.days[k]=n|0;
+ s.auto=o.auto!==false;s.ses=o.ses||null;return s};
+let S=fresh();
+try{const raw=localStorage.getItem(KEY);
+ if(raw)S=clean(JSON.parse(raw));
+ else{const o=JSON.parse(localStorage.getItem('english-v1')||'null'); // the first preview kept only finished lessons
+  if(o)for(const l in o.done||{})for(let i=0;i<5;i++){const id=l==='num1'?'num'+i:l==='num2'?'num'+(i+5):l+i;S.mem[id]={b:1,due:dkey(1),ok:1,no:0}}}
+}catch(e){}
+let IT={},ALL=[];
+const index=()=>{ALL=[...DECKS.flatMap(d=>d.items),...S.mine];IT={};ALL.forEach(x=>IT[x.id]=x)};index();
+if(S.ses&&(!Array.isArray(S.ses.steps)||S.ses.steps.some(s=>!IT[s.id])))S.ses=null;
+if(S.ses){const s=S.ses;while(s.steps[s.i]?.done)s.i++;if(s.i>=s.steps.length)s.end=1} // closed on an answer: it was already counted
+let saved=true;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));saved=true}catch(e){saved=false}};
+
+// ---- helpers
+const d=n=>String(n).replace(/\d/g,c=>'٠١٢٣٤٥٦٧٨٩'[c]);
+const mix=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const words=s=>s.replace(/[.,?!]/g,'').split(/\s+/).filter(Boolean);
+const isW=x=>words(x.en).length<2;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const en=x=>`<span class="en" lang="en">${esc(x.en)}</span>`;
+const pr=x=>x.pr?`<p class="pr">${esc(x.pr)}</p>`:'';
+const cnt=(n,one,two,few,many)=>n===1?one:n===2?two:n<=10?d(n)+' '+few:d(n)+' '+many;
+const NUM=['','one','two','three','four','five','six','seven','eight','nine','ten']; // speech recognition writes digits
+const norm=s=>s.toLowerCase().replace(/[’‘`]/g,"'").replace(/\bcan't\b/g,'can not').replace(/n't\b/g,' not').replace(/'m\b/g,' am').replace(/'re\b/g,' are').replace(/\b(what|it|that|where|how|he|she|there|here|who)'s\b/g,'$1 is').replace(/'d\b/g,' would').replace(/'ll\b/g,' will').replace(/'ve\b/g,' have').replace(/\bneighbour/g,'neighbor').replace(/\b([1-9]|10)\b/g,n=>NUM[n]).replace(/[^a-z0-9 ]/g,' ').replace(/\bcannot\b/g,'can not').replace(/\s+/g,' ').trim().replace(/^please (.+)$/,'$1 please');
+const due=()=>ALL.filter(x=>S.mem[x.id]&&S.mem[x.id].due<=dkey()).sort((a,b)=>S.mem[a.id].due<S.mem[b.id].due?-1:S.mem[a.id].due>S.mem[b.id].due?1:S.mem[a.id].b-S.mem[b.id].b);
+const deckOf=id=>id==='mine'?{id,t:'ما أضفته بنفسي',items:S.mine}:DECKS.find(k=>k.id===id);
+const newIn=k=>k.items.filter(x=>!S.mem[x.id]);
+const nextDeck=()=>due().length>CAP?null:[deckOf('mine'),...DECKS].find(k=>newIn(k).length);
+const streak=()=>{let n=0,i=S.days[dkey()]?0:-1;while(S.days[dkey(i)]){n++;i--}return n};
+const when=k=>{const n=Math.round((new Date(k+'T12:00')-new Date(dkey()+'T12:00'))/864e5);return n<=0?'مراجعتها اليوم':n===1?'مراجعتها غدًا':n===2?'مراجعتها بعد يومين':'مراجعتها بعد '+cnt(n,'','','أيام','يومًا')};
+const level=m=>m.b>=5?'راسخة':m.b>=3?'ثابتة':'جديدة الحفظ';
+
+// ---- voice: Claude's inside claude.ai, the phone's own elsewhere
+let T=null,micOff=false,rec=null,heard='';
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+try{window.claude?.use?.('tts').then(t=>{T=t}).catch(()=>{})}catch(e){}
+const say=(t,rate=1)=>{
+ const own=()=>{try{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=rate*.9;const v=speechSynthesis.getVoices().find(v=>/^en/i.test(v.lang));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
+ if(T)T.speak(t,{language:'en',rate}).catch(e=>{if(e&&e.code==='not_granted'){T=null;own()}});else own()};
+const hush=()=>{try{T?.stop()}catch(e){}try{speechSynthesis.cancel()}catch(e){}try{rec?.abort()}catch(e){}rec=null};
+const ic={s:'<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 0 1 0 7M19 6a9 9 0 0 1 0 12"/></svg>',
+ m:'<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>'};
+const sayBtns=x=>`<div class="snd"><button data-a="say" data-t="${esc(x.en)}">${ic.s} اسمعها</button><button data-a="slow" data-t="${esc(x.en)}">ببطء</button></div>`;
+const micBtn=()=>SR&&!micOff?`<button data-a="mic" id="mic">${ic.m} قلها في الميكروفون</button>`:'';
+function listen(x,typed){
+ hush();const r=rec=new SR();r.lang='en-US';r.maxAlternatives=4;
+ const out=t=>{const h=document.getElementById('heard');if(h)h.innerHTML=t};
+ const b=document.getElementById('mic');if(b)b.lastChild.textContent=' أسمعك الآن…';
+ r.onresult=e=>{if(rec!==r)return;const a=[...e.results[0]].map(q=>q.transcript),hit=a.find(t=>norm(t)===norm(x.en))||a[0];
+  if(typed){const f=document.getElementById('ty');if(f){f.value=heard=hit}out('')}
+  else out(norm(hit)===norm(x.en)?`<b class="g">سمعتها كما هي ✓</b><span class="en" lang="en">${esc(hit)}</span>`:`<b class="b">سمعت:</b><span class="en" lang="en">${esc(hit)}</span><span>أعدها ببطء مرة أخرى.</span>`)};
+ r.onerror=e=>{if(rec!==r)return;if(/not-allowed|service|audio-capture/.test(e.error)){micOff=true;b?.remove();out('الميكروفون غير متاح هنا. قلها بصوتك وأكمل.')}else if(e.error!=='aborted')out('لم أسمعك، اضغط وأعدها.')};
+ r.onend=()=>{if(b&&b.isConnected)b.lastChild.textContent=' قلها في الميكروفون'};
+ try{r.start()}catch(e){out('تعذّر تشغيل الميكروفون الآن.')}
+}
+
+// ---- building a session
+const app=document.getElementById('app');
+let view='home',ans=null,pick=[],filt='all',q='',msg='',adding=false,form={en:'',ar:'',pr:''},delId='';
+const near=x=>{const same=ALL.filter(y=>y.id!==x.id&&y.d===x.d&&y.ar!==x.ar&&isW(y)===isW(x)),far=mix(ALL.filter(y=>y.d!==x.d&&y.ar!==x.ar&&isW(y)===isW(x)));
+ const out=[];for(const y of[...mix(same),...far])if(out.length<3&&!out.some(z=>z.ar===y.ar||norm(z.en)===norm(y.en))&&norm(y.en)!==norm(x.en))out.push(y);return out};
+const extra=x=>{const w=words(x.en).map(a=>a.toLowerCase());const o=[];for(const a of mix(DECKS.flatMap(k=>k.items).filter(y=>!isW(y)).flatMap(y=>words(y.en).slice(1)).filter(a=>a.length<7)))if(o.length<2&&!w.includes(a.toLowerCase())&&!o.includes(a))o.push(a);return o};
+const mean=(p,x)=>({p,k:'mean',id:x.id,o:mix([x,...near(x)]).map(y=>y.id)});
+const make=(p,x)=>isW(x)?{p,k:'pick',id:x.id,o:mix([x,...near(x)]).map(y=>y.id)}:{p,k:'make',id:x.id,o:mix([...words(x.en),...extra(x)])};
+const recall=x=>{const b=S.mem[x.id].b;return b>=(isW(x)?2:3)?{p:'review',k:'type',id:x.id}:make('review',x)}; // the firmer it is, the less help
+function start(k,only){
+ const old=due().slice(0,CAP+(only?5:0)),it=only||!k?[]:newIn(k).slice(0,NEW);
+ if(!old.length&&!it.length)return;
+ S.ses={t:it.length?k.t:'مراجعة',ids:it.map(x=>x.id),old:old.map(x=>x.id),i:0,sec:0,ok:{},steps:[...old.map(recall),...it.map(x=>({p:'learn',k:'card',id:x.id})),...mix(it).map(x=>mean('drill',x)),...mix(it).map(x=>make('drill',x)),...mix(it).map(x=>make('test',x))]};
+ go();
+}
+function go(){hush();ans=null;pick=[];heard='';view='ses';save();draw();scrollTo(0,0);const s=S.ses,st=s.steps[s.i];if(S.auto&&st&&(st.k==='card'||st.k==='mean'))say(IT[st.id].en)}
+function next(){S.ses.i++;if(S.ses.i>=S.ses.steps.length)S.ses.end=1;go()}
+function judge(good,val){
+ const s=S.ses,st=s.steps[s.i];ans={good,val};st.done=1;
+ S.days[dkey()]=(S.days[dkey()]||0)+1;
+ if((st.p==='review'||st.p==='test')&&!st.again){
+  const m=S.mem[st.id]||{b:0,due:'',ok:0,no:0};
+  if(good){m.b=Math.min(IV.length,m.b+1);m.ok++}else{m.b=Math.max(0,m.b-2);m.no++}
+  m.due=dkey(good?IV[m.b-1]:1);S.mem[st.id]=m;s.ok[st.id]=good?1:0}
+ if(!good&&st.p!=='test'&&!st.again){let j=s.i;while(s.steps[j+1]&&s.steps[j+1].p===st.p)j++;s.steps.splice(j+1,0,{...(st.k==='mean'?mean:make)(st.p,IT[st.id]),again:1})}
+ save();draw();document.getElementById('nx')?.focus({preventScroll:true});document.querySelector('.fb')?.scrollIntoView({block:'nearest'});if(S.auto)say(IT[st.id].en);
+}
+
+// ---- screens
+const why=x=>{const v=ans.val;if(!Array.isArray(v))return'';const f=a=>a.toLowerCase(),w=words(x.en);
+ const miss=w.filter(a=>!v.some(c=>f(c)===f(a))),more=v.filter(a=>!w.some(c=>f(c)===f(a)));
+ const e=a=>`<bdi lang="en">${esc(a.join(' '))}</bdi>`;if(!v.length||miss.length>3)return'';
+ return miss.length&&more.length?`مكان ${e(more)} نقول ${e(miss)}.`:miss.length?`نقصت كلمة ${e(miss)}.`:more.length?`زادت كلمة ${e(more)}.`:'الكلمات صحيحة، والترتيب يختلف.'};
+const back=x=>{if(!ans)return'';const m=S.mem[x.id],s=S.ses.steps[S.ses.i];
+ return`<div class="fb ${ans.good?'g':'b'}" role="status"><strong>${ans.good?'أحسنت، صحيح!':'قريب! والصحيح:'}</strong>${ans.good?'':`<p>${why(x)}</p>`}${en(x)}${x.pr?`<p class="p">${esc(x.pr)}</p>`:''}<p>${esc(x.ar)}</p>${s.p==='review'&&!s.again&&m?`<p class="nxt">${when(m.due)}</p>`:''}</div>${sayBtns(x)}<button class="go" id="nx" data-a="next">${ans.good?'التالي':'كرّرتها بصوتي، التالي'}</button>`};
+const left=()=>{const m=GOAL-S.ses.sec;return m>0?`بقي ${d(Math.floor(m/60))}:${d(String(m%60).padStart(2,'0'))}`:'تمّ ربع الساعة'};
+const tabs=()=>`<nav>${[['home','اليوم'],['decks','الأقسام'],['mem','محفوظاتي']].map(t=>`<button data-a="tab" data-v="${t[0]}" ${view===t[0]?'aria-current="page"':''}>${t[1]}</button>`).join('')}</nav>`;
+const rows=(it,s)=>`<div class="sum">${it.map(x=>`<div>${en(x)}<small>${x.pr?esc(x.pr)+' | ':''}${esc(x.ar)}</small><i class="${s.ok[x.id]?'g':'b'}">${s.ok[x.id]?'✓':'نعيدها غدًا'}</i></div>`).join('')}</div>`;
+
+function vHome(){
+ const du=due().length,nk=nextDeck(),nw=nk?Math.min(NEW,newIn(nk).length):0,s=S.ses,m=Object.values(S.mem),wd=new Date().getDay(),st=streak();
+ const x=du?due()[0]:nk?newIn(nk)[0]:null,open=s&&!s.end;
+ app.innerHTML=`<div class="top"><div class="w"><h1>تعلُّم الإنجليزية</h1>
+ ${x?`<div class="bub">${du?`<p class="mean">${esc(x.ar)}</p><p>هل تذكرها بالإنجليزية؟</p>`:en(x)+pr(x)+`<p>${esc(x.ar)}</p>`}</div>`:'<p class="big">حفظت كل ما في التطبيق. أضف جملك من «محفوظاتي».</p>'}
+ ${open?`<button class="go" data-a="resume">أكمل جلسة «${esc(s.t)}»</button>`:x?`<button class="go" data-a="day">ابدأ حفظ اليوم</button>`:''}
+ <p class="plan">${[du?'للمراجعة: '+d(du):'لا مراجعة مستحقة',du>CAP?'لا جديد اليوم حتى تخفّ المراجعة':'',nk?`جديد من «${esc(nk.t)}»: `+d(nw):''].filter(Boolean).map(t=>`<span>${t}</span>`).join('')}</p></div></div>
+ <div class="w box"><h2>متابعتك</h2><div class="wk">${['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'].map((n,i)=>`<div class="${S.days[dkey(i-wd)]?'on':''} ${i===wd?'td':''} ${i>wd?'fu':''}"><b>${S.days[dkey(i-wd)]?'✓':''}</b>${n}</div>`).join('')}</div>
+ <p>${st?`داومت ${cnt(st,'يومًا واحدًا','يومين متتاليين','أيام متتالية','يومًا متتاليًا')}.`:Object.keys(S.days).length?'انقطعت أمس، وجلسة اليوم تعيدك.':'ابدأ جلستك الأولى ويظهر هنا يومك.'}</p>
+ <div class="tri">${[['جديدة الحفظ',m.filter(a=>a.b<3).length],['ثابتة',m.filter(a=>a.b>=3&&a.b<5).length],['راسخة',m.filter(a=>a.b>=5).length]].map(a=>`<div><b>${a[1]?d(a[1]):'صفر'}</b>${a[0]}</div>`).join('')}</div>
+ ${du&&nw&&!open?`<button data-a="rev">مراجعة فقط بلا جديد</button>`:''}${saved?'':'<p class="fb b">هذا المتصفح لا يحفظ تقدّمك.</p>'}</div>${tabs()}`;
+}
+function vDecks(){
+ const l=[...(S.mine.length?[deckOf('mine')]:[]),...DECKS];
+ app.innerHTML=`<div class="top sm"><div class="w"><h1>الأقسام</h1><p>كل جلسة تأخذ خمسًا جديدة من القسم.</p></div></div><div class="w ls">${l.map(k=>{const n=k.items.length-newIn(k).length,all=n===k.items.length;
+  return`<button data-a="deck" data-v="${k.id}" class="${all?'done':''}" ${all?'disabled':''}><b>${esc(k.t)}</b><span class="pg"><i style="width:${n/k.items.length*100}%"></i></span><span class="st">${all?'حفظته ✓':!n?'لم تبدأه':d(n)+' من '+d(k.items.length)}</span></button>`}).join('')}</div>${tabs()}`;
+}
+const inList=()=>{const f=q.trim().toLowerCase();return ALL.filter(x=>(S.mem[x.id]||x.d==='mine')&&(filt==='all'||(filt==='hard'?S.mem[x.id]&&S.mem[x.id].no>=2&&S.mem[x.id].b<3:(filt==='w')===isW(x)))&&(!f||x.en.toLowerCase().includes(f)||x.ar.includes(f)))};
+const listHTML=()=>{const l=inList();return l.length?l.map(x=>{const m=S.mem[x.id];return`<div class="it"><button class="ply" data-a="say" data-t="${esc(x.en)}" aria-label="اسمعها">${ic.s}</button><div>${en(x)}${x.pr?`<p class="p2">${esc(x.pr)}</p>`:''}<p>${esc(x.ar)}</p><small>${m?level(m)+' | '+when(m.due):'لم تبدأ حفظها'}</small></div>${x.d==='mine'?`<button data-a="del" data-v="${x.id}">${delId===x.id?'متأكد؟':'حذف'}</button>`:''}</div>`}).join(''):`<p class="note">${ALL.some(x=>S.mem[x.id])?'لا شيء بهذا الاختيار.':'ما تحفظه في الجلسات يظهر هنا بموعد مراجعته.'}</p>`};
+function vMem(){
+ app.innerHTML=`<div class="top sm"><div class="w"><h1>محفوظاتي</h1><p>كل ما حفظته، ومتى يرجع إليك.</p></div></div><div class="w box">
+ ${adding?`<form id="add"><label>بالإنجليزية<input id="fEn" dir="ltr" lang="en" autocapitalize="off" autocomplete="off" value="${esc(form.en)}"></label><label>معناها بالعربية<input id="fAr" autocomplete="off" value="${esc(form.ar)}"></label><label>نطقها بحروف عربية (اختياري)<input id="fPr" autocomplete="off" value="${esc(form.pr)}"></label><button class="go">احفظها</button><button type="button" data-a="addx">إلغاء</button></form>`:'<button class="go" data-a="add">أضف جملة أو لفظًا</button>'}
+ ${msg?`<p class="fb g" role="status">${msg}</p>`:''}
+ <input id="q" type="search" placeholder="ابحث" aria-label="ابحث" value="${esc(q)}">
+ <div class="chips">${[['all','الكل'],['w','ألفاظ'],['s','جمل'],['hard','تتعبني']].map(c=>`<button data-a="filt" data-v="${c[0]}" aria-pressed="${filt===c[0]}">${c[1]}</button>`).join('')}</div>
+ <div id="list">${listHTML()}</div>
+ <details><summary>نسخة احتياطية</summary><p>انسخ حفظك واحتفظ به، ثم الصقه هنا لتستعيده في جهاز آخر أو في النسخة الدائمة.</p><button data-a="copy">انسخ حفظي</button><textarea id="bk" dir="ltr" rows="3" aria-label="النسخة" placeholder="الصق النسخة هنا"></textarea><button data-a="load">استعد من النسخة</button><p id="bm" role="status"></p></details></div>${tabs()}`;
+}
+function vSes(){
+ const s=S.ses;
+ if(s.i>=s.steps.length){
+  const it=s.ids.map(i=>IT[i]),old=(s.old||[]).map(i=>IT[i]).filter(Boolean),t=[...it,...old].filter(x=>x.id in s.ok),n=t.filter(x=>s.ok[x.id]).length,rest=due().length;
+  app.innerHTML=`<div class="top sm"><div class="w"><h1>انتهت الجلسة</h1><p>أصبت ${n?d(n):'صفر'} من ${d(t.length)}. ${n<t.length?'وما أخطأت فيه يرجع إليك غدًا.':'ممتاز!'}</p></div></div>
+  <div class="w box">${it.length?`<h2>ما تعلّمته اليوم</h2>${rows(it,s)}`:''}${old.length?`<h2>ما راجعته</h2>${rows(old.filter(x=>x.id in s.ok),s)}`:''}<p class="note" id="tm">${left()}</p>
+  ${s.sec<GOAL&&it.length?'<button data-a="more">تمرّن أكثر حتى يتم ربع الساعة</button>':''}${rest?`<button data-a="rev">راجع ما بقي: ${d(rest)}</button>`:''}<button class="go" data-a="home">تمّ</button></div>`;return}
+ const st=s.steps[s.i],x=IT[st.id],pi=PH.findIndex(p=>p[0]===st.p),same=s.steps.filter(a=>a.p===st.p),at=same.indexOf(st)+1,show=PH.filter(p=>s.steps.some(a=>a.p===p[0]));
+ const dunno=ans?'':'<button data-a="dunno">لا أتذكرها</button>';let bub=`<p class="mean">${esc(x.ar)}</p>`,body;
+ if(st.k==='card'){
+  bub=en(x)+pr(x);
+  const rule=deckOf(x.d)?.rule;body=`${rule?`<p class="rule">${esc(rule).replace(/[A-Za-z][A-Za-z&#0-9;]*/g,w=>`<bdi lang="en">${w}</bdi>`)}</p>`:''}<p class="mean">${esc(x.ar)}</p>${sayBtns(x)}<p class="note">قلها بصوت عالٍ مرتين.</p>${micBtn()}<div id="heard" class="hd" role="status"></div><button class="go" id="nx" data-a="next">كرّرتها، التالي</button>`;
+ }else if(st.k==='make'){
+  const val=ans?ans.val:pick.map(i=>st.o[i]);
+  body=`<p class="note">قلها بالإنجليزية بصوتك، ثم رتّب كلماتها:</p><div class="slot">${val.map((w,i)=>`<button lang="en" data-a="un" data-i="${i}" ${ans?'disabled':''}>${esc(w)}</button>`).join('')}</div>`+(ans?back(x):`<div class="tiles">${st.o.map((w,i)=>`<button lang="en" data-a="tile" data-i="${i}" ${pick.includes(i)?'disabled':''}>${esc(w)}</button>`).join('')}</div><button class="go" data-a="check" ${pick.length?'':'disabled'}>تحقّق</button>${dunno}`);
+ }else if(st.k==='type'){
+  body=ans?`${ans.val.length?`<p class="note">كتبتَ:</p><p class="en you" lang="en">${esc(ans.val.join(' '))}</p>`:''}${back(x)}`:`<form id="tf"><label class="note" for="ty">اكتبها بالإنجليزية من ذاكرتك:</label><input id="ty" dir="ltr" lang="en" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" value="${esc(heard)}"><button class="go">تحقّق</button></form>${micBtn()}<div id="heard" class="hd" role="status"></div>${dunno}`;
+ }else{
+  const m=st.k==='mean';if(m)bub=en(x)+pr(x);
+  body=`<p class="note">${m?'ما معناها؟':'قلها بالإنجليزية بصوتك، ثم اخترها:'}</p>${m&&!ans?sayBtns(x):''}<div class="opts">${st.o.filter(id=>IT[id]).map(id=>`<button data-a="opt" data-i="${id}" ${ans?'disabled':''} class="${ans?(id===st.id?'r':id===ans.val?'x':''):''}">${m?esc(IT[id].ar):en(IT[id])}</button>`).join('')}</div>${back(x)}${dunno}`;
+ }
+ app.innerHTML=`<div class="top"><div class="w"><div class="bar"><button data-a="home">خروج</button><span>${PH[pi][1]}: ${d(at)} من ${d(same.length)}</span><span id="tm">${left()}</span></div>
+ <div class="steps">${show.map(p=>{const j=PH.indexOf(p);return`<span class="${j===pi?'on':j<pi?'past':''}">${p[1]}</span>`}).join('')}</div><div class="bub" style="margin-bottom:0">${bub}</div></div></div><div class="w box">${body}<button class="qt" data-a="auto">${S.auto?'النطق التلقائي: يعمل':'النطق التلقائي: مطفأ'}</button></div>`;
+}
+function draw(){({home:vHome,decks:vDecks,mem:vMem,ses:S.ses?vSes:vHome})[view]();document.body.classList.toggle('nb',view!=='ses')}
+
+// ---- actions
+app.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b||b.disabled)return;
+ const a=b.dataset.a,v=b.dataset.v,i=+b.dataset.i,s=S.ses,st=s&&s.steps[s.i];
+ if(a!=='del')delId='';if(a!=='copy'&&a!=='load'&&a!=='say')msg='';
+ if(a==='say'||a==='slow')say(b.dataset.t,a==='slow'?.7:1);
+ else if(a==='mic')listen(IT[st.id],st.k==='type');
+ else if(a==='auto'){S.auto=!S.auto;if(!S.auto)hush();save();b.textContent=S.auto?'النطق التلقائي: يعمل':'النطق التلقائي: مطفأ'}
+ else if(a==='tab'){hush();view=v;draw();scrollTo(0,0)}
+ else if(a==='day')start(nextDeck());
+ else if(a==='rev')start(null,true);
+ else if(a==='deck')start(deckOf(v));
+ else if(a==='resume')go();
+ else if(a==='home'){hush();if(s.end)S.ses=null;else if(ans){s.i++;if(s.i>=s.steps.length){s.end=1;go();return}}ans=null;pick=[];view='home';save();draw();scrollTo(0,0)}
+ else if(a==='next')next();
+ else if(a==='tile'){pick.push(i);draw()}
+ else if(a==='un'){pick.splice(i,1);draw()}
+ else if(a==='check'){const w=pick.map(j=>st.o[j]);judge(norm(w.join(' '))===norm(IT[st.id].en),w)}
+ else if(a==='opt')judge(b.dataset.i===st.id,b.dataset.i);
+ else if(a==='dunno')judge(false,st.k==='make'||st.k==='type'?[]:'');
+ else if(a==='more'){s.end=0;s.steps.push(...mix(s.ids.map(x=>IT[x])).map(x=>make('drill',x)));go()}
+ else if(a==='add'){adding=true;draw();document.getElementById('fEn').focus()}
+ else if(a==='addx'){adding=false;form={en:'',ar:'',pr:''};draw()}
+ else if(a==='filt'){filt=v;draw()}
+ else if(a==='del'){if(delId!==v){delId=v;b.textContent='متأكد؟';return}delId='';S.mine=S.mine.filter(x=>x.id!==v);delete S.mem[v];if(s&&s.steps.some(x=>x.id===v))S.ses=null;index();save();draw()}
+ else if(a==='copy'){const t=JSON.stringify({mem:S.mem,mine:S.mine,days:S.days,auto:S.auto}),bm=document.getElementById('bm'),f=document.getElementById('bk');const no=()=>{f.value=t;f.select();bm.textContent='انسخ النص الظاهر في الخانة.'};
+  try{navigator.clipboard.writeText(t).then(()=>bm.textContent='نُسخ حفظك. الصقه في ملاحظاتك.',no)}catch(e){no()}}
+ else if(a==='load'){const bm=document.getElementById('bm');let o=null;try{o=JSON.parse(document.getElementById('bk').value)}catch(e){}
+  if(!o||typeof o!=='object'||!o.mem){bm.textContent='هذا النص ليس نسخة صحيحة.';return}
+  const n=clean(o); // joins with what is here: the later of the two stays
+  for(const k in n.mem)if(!S.mem[k]||n.mem[k].ok+n.mem[k].no>S.mem[k].ok+S.mem[k].no)S.mem[k]=n.mem[k];
+  for(const x of n.mine)if(!S.mine.some(y=>y.id===x.id))S.mine.push(x);
+  for(const k in n.days)S.days[k]=Math.max(S.days[k]||0,n.days[k]);index();save();msg='استُعيد حفظك.';draw()}
+});
+app.addEventListener('submit',e=>{e.preventDefault();
+ if(e.target.id==='tf'){const t=document.getElementById('ty').value;if(!t.trim())return;judge(norm(t)===norm(IT[S.ses.steps[S.ses.i].id].en),words(t))}
+ else{const n={en:form.en.trim(),ar:form.ar.trim(),pr:form.pr.trim()};
+  if(!/[a-z]/i.test(n.en)){document.getElementById('fEn').focus();return}if(!n.ar){document.getElementById('fAr').focus();return}
+  if(ALL.some(x=>norm(x.en)===norm(n.en)))msg='هذه موجودة عندك من قبل.';
+  else{S.mine.push({id:'my'+Date.now().toString(36),...n,d:'mine'});index();save();msg='حُفظت، وتأتيك أول الجديد في جلستك القادمة.';form={en:'',ar:'',pr:''};adding=false}draw()}
+});
+app.addEventListener('input',e=>{const t=e.target;if(t.id==='q'){q=t.value;document.getElementById('list').innerHTML=listHTML()}else if(t.id==='ty')heard=t.value;else if(t.id==='fEn')form.en=t.value;else if(t.id==='fAr')form.ar=t.value;else if(t.id==='fPr')form.pr=t.value});
+setInterval(()=>{const s=S.ses;if(view!=='ses'||!s||document.hidden||s.sec>=GOAL)return;s.sec++;const t=document.getElementById('tm');if(t)t.textContent=left();if(s.sec%5===0)save()},1000);
+let day=dkey();document.addEventListener('visibilitychange',()=>{if(document.hidden){save();hush()}else if(day!==dkey()){day=dkey();if(view==='home')draw()}});
+draw();
+}
+</script>
+<script>
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+navigator.storage?.persist?.().catch(()=>{}); // asks the phone not to clear what was memorized
+</script>
+</body>
+</html>
