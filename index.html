@@ -94,6 +94,7 @@ button:disabled{cursor:default}
 .sum .en{font-weight:700;font-size:20px;text-align:right;grid-column:1}.sum small{font-size:16px;color:var(--mute);grid-column:1}.sum i{font-style:normal;grid-column:2;grid-row:1/3;align-self:center;font-size:15px}
 .sum .g{color:var(--ok)}.sum .b{color:var(--no)}
 .nb{padding-bottom:84px}
+.story{white-space:pre-line;font-size:21px;line-height:2}#tr{text-align:left;font-family:Andika,Verdana,sans-serif;font-size:19px;line-height:1.7}.ver{color:var(--mute);font-size:15px}
 nav{position:fixed;inset-inline:0;bottom:0;display:flex;background:var(--bg);border-top:1px solid var(--line);padding:6px max(12px,calc(50vw - 300px))}
 nav button{flex:1;border:0;border-radius:12px;font-weight:700;color:var(--mute)}nav [aria-current]{background:var(--soft);color:var(--ink)}
 .top.sm{padding-block:20px 22px}.big{font-size:22px;margin-block:20px}
@@ -448,11 +449,48 @@ listening|الاستماع`.split('\n').map(r=>{const [w,ar]=r.split('|');return
 const KEY='english-v2',IV=[1,3,7,14,30,60,120],GOAL=900,NEW=5,CAP=15;
 const PH=[['review','مراجعة'],['learn','الجديد'],['drill','تمرين'],['test','اختبار']];
 const dkey=(n=0)=>{const t=new Date();t.setHours(12,0,0,0);t.setDate(t.getDate()+n);return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
-const fresh=()=>({mem:{},mine:[],days:{},ses:null,auto:true});
+// stories to translate in writing, made only of what the lessons covered and weighted to the usual mistakes: [title, text]. The place is the id of what was written: only append.
+const STORIES=[
+['تعارف',`مساء الخير. اسمي عمر. أنا من جدة. أنا معلم. ما اسمك؟ سررت بلقائك.`],
+['أخي',`هذا أخي. هو ليس معلمًا، هو طبيب. هو يحب القهوة، لكنه لا يحب الشاي. وأنا أحب القهوة.`],
+['أختي',`هذه أختي. هي ليست طبيبة، هي معلمة. هي لا تحب القهوة، هي تحب الشاي. وأنا لا أحب الشاي.`],
+['أخي وأختي',`هذا أخي وهذه أختي. هو يحب الشاي، لكنه لا يحب القهوة. هي لا تحب الشاي، لكنها تحب القهوة. وأنت، هل تحب القهوة؟`],
+['صديقي علي',`هذا صديقي. اسمه علي. هو ليس من الرياض، هو من الدمام. هو ليس طبيبًا، هو معلم. هو لا يحب الشاي، لكنه يحب القهوة.`],
+['هل هو أخوك؟',`- هل هو أخوك؟
+- لا، هو ليس أخي، هو صديقي.
+- هل هو معلم؟
+- لا، هو ليس معلمًا، هو طبيب.
+- هل هو من جدة؟
+- لا، هو من الرياض.`],
+['سارة',`- هذه أختي. اسمها سارة.
+- هل هي طبيبة؟
+- لا، هي ليست طبيبة، هي معلمة.
+- هل هي من جدة؟
+- لا، هي من الدمام. هي تحب الشاي، لكنها لا تحب القهوة.`],
+['معلم وطبيب',`- مساء الخير. كيف حالك؟
+- أنا بخير، شكرًا. ما اسمك؟
+- اسمي علي. هل أنت طبيب؟
+- لا، أنا لست طبيبًا، أنا معلم. هل أنت من الرياض؟
+- لا، أنا لست من الرياض، أنا من جدة. أنا طبيب.
+- سررت بلقائك.`],
+['الشاي والقهوة',`- مرحبًا. هل تحب القهوة؟
+- لا، أنا لا أحب القهوة، أنا أحب الشاي. هذا صديقي. هو لا يحب الشاي.
+- هل هو من جدة؟
+- لا، هو ليس من جدة، هو من الدمام. اسمه عمر.
+- هل هو معلم؟
+- لا، هو طبيب.`],
+['أهلي',`مرحبًا. اسمي علي. أنا من الدمام، وأتكلم العربية. أنا لست طبيبًا، أنا معلم. أنا أحب القهوة.
+هذا أخي. اسمه عمر. هو طبيب. هو يحب الشاي، لكنه لا يحب القهوة.
+هذه أختي. اسمها سارة. هي ليست طبيبة، هي معلمة. هي لا تحب الشاي.
+وأنت، هل أنت معلم؟ هل تحب القهوة؟`]];
+// what each published version brought, newest first; the first line is the version now
+const VERS=['القصص، ورقم الإصدار','تصحيح تشكيل النطق على المسموع','صفحة «الجدول» جمعت المحفوظات والكلمات','جدول الكلمات','النطق الطبيعي للجمل، وتقطيعها كلمة كلمة','صوت رجل لكل كلمة وجملة','أول إصدار'];
+const fresh=()=>({mem:{},mine:[],days:{},tr:{},ses:null,auto:true});
 const clean=o=>{const s=fresh();if(!o||typeof o!=='object')return s;
  if(Array.isArray(o.mine))s.mine=o.mine.filter(x=>x&&x.en&&x.ar&&x.id).map(x=>({id:String(x.id),en:String(x.en),ar:String(x.ar),pr:String(x.pr||''),d:'mine'}));
  for(const[k,m]of Object.entries(o.mem||{}))if(m&&/^\d{4}-\d\d-\d\d$/.test(m.due))s.mem[k]={b:Math.min(IV.length,Math.max(0,m.b|0)),due:m.due,ok:m.ok|0,no:m.no|0};
  for(const[k,n]of Object.entries(o.days||{}))if(/^\d{4}-\d\d-\d\d$/.test(k)&&n>0)s.days[k]=n|0;
+ for(const[k,x]of Object.entries(o.tr||{}))if(STORIES[k]&&typeof x==='string'&&x)s.tr[k]=x;
  s.auto=o.auto!==false;s.ses=o.ses||null;return s};
 let S=fresh();
 try{const raw=localStorage.getItem(KEY);
@@ -557,7 +595,7 @@ const why=x=>{const v=ans.val;if(!Array.isArray(v))return'';const f=a=>a.toLower
 const back=x=>{if(!ans)return'';const m=S.mem[x.id],s=S.ses.steps[S.ses.i];
  return`<div class="fb ${ans.good?'g':'b'}" role="status"><strong>${ans.good?'أحسنت، صحيح!':'قريب! والصحيح:'}</strong>${ans.good?'':`<p>${why(x)}</p>`}${en(x)}${x.pr?`<p class="p">${esc(x.pr)}</p>`:''}<p>${esc(x.ar)}</p>${s.p==='review'&&!s.again&&m?`<p class="nxt">${when(m.due)}</p>`:''}</div>${sayBtns(x)}<button class="go" id="nx" data-a="next">${ans.good?'التالي':'كرّرتها بصوتي، التالي'}</button>`};
 const left=()=>{const m=GOAL-S.ses.sec;return m>0?`بقي ${d(Math.floor(m/60))}:${d(String(m%60).padStart(2,'0'))}`:'تمّ ربع الساعة'};
-const tabs=()=>`<nav>${[['home','اليوم'],['decks','الأقسام'],['mem','الجدول']].map(t=>`<button data-a="tab" data-v="${t[0]}" ${view===t[0]?'aria-current="page"':''}>${t[1]}</button>`).join('')}</nav>`;
+const tabs=()=>`<nav>${[['home','اليوم'],['decks','الأقسام'],['mem','الجدول'],['sto','القصص']].map(t=>`<button data-a="tab" data-v="${t[0]}" ${view===t[0]?'aria-current="page"':''}>${t[1]}</button>`).join('')}</nav>`;
 const rows=(it,s)=>`<div class="sum">${it.map(x=>`<div>${en(x)}<small>${x.pr?esc(x.pr)+' | ':''}${esc(x.ar)}</small><i class="${s.ok[x.id]?'g':'b'}">${s.ok[x.id]?'✓':'نعيدها غدًا'}</i></div>`).join('')}</div>`;
 
 function vHome(){
@@ -570,7 +608,8 @@ function vHome(){
  <div class="w box"><h2>متابعتك</h2><div class="wk">${['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'].map((n,i)=>`<div class="${S.days[dkey(i-wd)]?'on':''} ${i===wd?'td':''} ${i>wd?'fu':''}"><b>${S.days[dkey(i-wd)]?'✓':''}</b>${n}</div>`).join('')}</div>
  <p>${st?`داومت ${cnt(st,'يومًا واحدًا','يومين متتاليين','أيام متتالية','يومًا متتاليًا')}.`:Object.keys(S.days).length?'انقطعت أمس، وجلسة اليوم تعيدك.':'ابدأ جلستك الأولى ويظهر هنا يومك.'}</p>
  <div class="tri">${[['جديدة الحفظ',m.filter(a=>a.b<3).length],['ثابتة',m.filter(a=>a.b>=3&&a.b<5).length],['راسخة',m.filter(a=>a.b>=5).length]].map(a=>`<div><b>${a[1]?d(a[1]):'صفر'}</b>${a[0]}</div>`).join('')}</div>
- ${du&&nw&&!open?`<button data-a="rev">مراجعة فقط بلا جديد</button>`:''}${saved?'':'<p class="fb b">هذا المتصفح لا يحفظ تقدّمك.</p>'}</div>${tabs()}`;
+ ${du&&nw&&!open?`<button data-a="rev">مراجعة فقط بلا جديد</button>`:''}${saved?'':'<p class="fb b">هذا المتصفح لا يحفظ تقدّمك.</p>'}
+ <details class="ver"><summary>الإصدار ${d(VERS.length)}</summary>${VERS.map((v,i)=>`<p>الإصدار ${d(VERS.length-i)}: ${v}</p>`).join('')}</details></div>${tabs()}`;
 }
 function vDecks(){
  const l=[...(S.mine.length?[deckOf('mine')]:[]),...DECKS];
@@ -634,7 +673,15 @@ function vSes(){
  app.innerHTML=`<div class="top"><div class="w"><div class="bar"><button data-a="home">خروج</button><span>${PH[pi][1]}: ${d(at)} من ${d(same.length)}</span><span id="tm">${left()}</span></div>
  <div class="steps">${show.map(p=>{const j=PH.indexOf(p);return`<span class="${j===pi?'on':j<pi?'past':''}">${p[1]}</span>`}).join('')}</div><div class="bub" style="margin-bottom:0">${bub}</div></div></div><div class="w box">${body}<button class="qt" data-a="auto">${S.auto?'النطق التلقائي: يعمل':'النطق التلقائي: مطفأ'}</button></div>`;
 }
-function draw(){({home:vHome,decks:vDecks,mem:vMem,ses:S.ses?vSes:vHome})[view]();document.body.classList.toggle('nb',view!=='ses')}
+let story=-1; // the open story, -1 for the list
+function vSto(){
+ const s=STORIES[story];
+ app.innerHTML=`<div class="top sm"><div class="w"><h1>${s?esc(s[0]):'القصص'}</h1><p>${s?'اكتبها بالإنجليزية، ثم انسخها والصقها في المحادثة لأصححها.':'قصص قصيرة من كلمات دروسك، تترجمها كتابة.'}</p></div></div>`+(s?`<div class="w box"><p class="story">${esc(s[1])}</p>
+ <label>ترجمتك بالإنجليزية<textarea id="tr" dir="ltr" lang="en" rows="8" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off">${esc(S.tr[story]||'')}</textarea></label>
+ <button class="go" data-a="scopy">انسخ القصة وترجمتي</button><p id="sm" role="status"></p><button data-a="slist">كل القصص</button></div>`
+ :`<div class="w ls">${STORIES.map((x,i)=>`<button data-a="story" data-i="${i}" class="${S.tr[i]?'done':''}"><b>${esc(x[0])}</b><span class="st">${S.tr[i]?'كتبت فيها ✓':'لم تكتبها'}</span></button>`).join('')}</div>`)+tabs();
+}
+function draw(){({home:vHome,sto:vSto,decks:vDecks,mem:vMem,ses:S.ses?vSes:vHome})[view]();document.body.classList.toggle('nb',view!=='ses')}
 
 // ---- actions
 app.addEventListener('click',e=>{
@@ -646,7 +693,7 @@ app.addEventListener('click',e=>{
  else if(a==='word'){light([...document.querySelectorAll('.bub .wd')].indexOf(b));say(b.dataset.t)}
  else if(a==='mic')listen(IT[st.id],st.k==='type');
  else if(a==='auto'){S.auto=!S.auto;if(!S.auto)hush();save();b.textContent=S.auto?'النطق التلقائي: يعمل':'النطق التلقائي: مطفأ'}
- else if(a==='tab'){hush();view=v;draw();scrollTo(0,0)}
+ else if(a==='tab'){hush();story=-1;view=v;draw();scrollTo(0,0)}
  else if(a==='day')start(nextDeck());
  else if(a==='rev')start(null,true);
  else if(a==='deck')start(deckOf(v));
@@ -663,14 +710,23 @@ app.addEventListener('click',e=>{
  else if(a==='addx'){adding=false;form={en:'',ar:'',pr:''};draw()}
  else if(a==='filt'){filt=v;delId='';draw()}
  else if(a==='del'){if(delId!==v){delId=v;b.textContent='متأكد؟';return}delId='';S.mine=S.mine.filter(x=>x.id!==v);delete S.mem[v];if(s&&s.steps.some(x=>x.id===v))S.ses=null;index();save();draw()}
- else if(a==='copy'){const t=JSON.stringify({mem:S.mem,mine:S.mine,days:S.days,auto:S.auto}),bm=document.getElementById('bm'),f=document.getElementById('bk');const no=()=>{f.value=t;f.select();bm.textContent='انسخ النص الظاهر في الخانة.'};
+ else if(a==='copy'){const t=JSON.stringify({mem:S.mem,mine:S.mine,days:S.days,tr:S.tr,auto:S.auto}),bm=document.getElementById('bm'),f=document.getElementById('bk');const no=()=>{f.value=t;f.select();bm.textContent='انسخ النص الظاهر في الخانة.'};
   try{navigator.clipboard.writeText(t).then(()=>bm.textContent='نُسخ حفظك. الصقه في ملاحظاتك.',no)}catch(e){no()}}
+ else if(a==='story'||a==='slist'){story=a==='story'?i:-1;draw();scrollTo(0,0)}
+ else if(a==='scopy'){const f=document.getElementById('tr'),sm=document.getElementById('sm'),w=f.value.trim(),[n,x]=STORIES[story];
+  const say=(m,c)=>{sm.className='fb '+c;sm.textContent=m;sm.scrollIntoView({block:'nearest'})};
+  if(!w){say('اكتب ترجمتك أولًا.','b');f.focus();return}
+  const t=`قصة «${n}»\n${x}\n\nترجمتي:\n${w}`,ok=()=>say('نُسخت القصة وترجمتك. الصقها في المحادثة.','g');
+  const no=()=>{const c=document.createElement('textarea');c.value=t;document.body.append(c);c.select();let k=false;try{k=document.execCommand('copy')}catch(e){}c.remove();k?ok():say('لم يسمح المتصفح بالنسخ. حدد النص وانسخه بيدك.','b')};
+  try{navigator.clipboard.writeText(t).then(ok,no)}catch(e){no()}}
  else if(a==='load'){const bm=document.getElementById('bm');let o=null;try{o=JSON.parse(document.getElementById('bk').value)}catch(e){}
   if(!o||typeof o!=='object'||!o.mem){bm.textContent='هذا النص ليس نسخة صحيحة.';return}
   const n=clean(o); // joins with what is here: the later of the two stays
   for(const k in n.mem)if(!S.mem[k]||n.mem[k].ok+n.mem[k].no>S.mem[k].ok+S.mem[k].no)S.mem[k]=n.mem[k];
   for(const x of n.mine)if(!S.mine.some(y=>y.id===x.id))S.mine.push(x);
-  for(const k in n.days)S.days[k]=Math.max(S.days[k]||0,n.days[k]);index();save();msg='استُعيد حفظك.';draw()}
+  for(const k in n.days)S.days[k]=Math.max(S.days[k]||0,n.days[k]);
+  for(const k in n.tr)S.tr[k]=S.tr[k]||n.tr[k];
+  index();save();msg='استُعيد حفظك.';draw()}
 });
 app.addEventListener('submit',e=>{e.preventDefault();
  if(e.target.id==='tf'){const t=document.getElementById('ty').value;if(!t.trim())return;judge(norm(t)===norm(IT[S.ses.steps[S.ses.i].id].en),words(t))}
@@ -679,7 +735,7 @@ app.addEventListener('submit',e=>{e.preventDefault();
   if(ALL.some(x=>norm(x.en)===norm(n.en)))msg='هذه موجودة عندك من قبل.';
   else{S.mine.push({id:'my'+Date.now().toString(36),...n,d:'mine'});index();save();msg='حُفظت، وتأتيك أول الجديد في جلستك القادمة.';form={en:'',ar:'',pr:''};adding=false;filt='my';q=''}draw()}
 });
-app.addEventListener('input',e=>{const t=e.target;if(t.id==='q'){q=t.value;document.getElementById('list').innerHTML=listHTML()}else if(t.id==='ty')heard=t.value;else if(t.id==='fEn')form.en=t.value;else if(t.id==='fAr')form.ar=t.value;else if(t.id==='fPr')form.pr=t.value});
+app.addEventListener('input',e=>{const t=e.target;if(t.id==='q'){q=t.value;document.getElementById('list').innerHTML=listHTML()}else if(t.id==='tr'){if(t.value.trim())S.tr[story]=t.value;else delete S.tr[story];save()}else if(t.id==='ty')heard=t.value;else if(t.id==='fEn')form.en=t.value;else if(t.id==='fAr')form.ar=t.value;else if(t.id==='fPr')form.pr=t.value});
 setInterval(()=>{const s=S.ses;if(view!=='ses'||!s||document.hidden||s.sec>=GOAL)return;s.sec++;const t=document.getElementById('tm');if(t)t.textContent=left();if(s.sec%5===0)save()},1000);
 let day=dkey();document.addEventListener('visibilitychange',()=>{if(document.hidden){save();hush()}else if(day!==dkey()){day=dkey();if(view==='home')draw()}});
 draw();
