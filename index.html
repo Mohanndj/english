@@ -597,7 +597,7 @@ const storyOf=id=>[...STORIES,...PAST].find(s=>s[0]===id);
 const sents=s=>s.replace(/^- /,'').split(/(?<=[.?!])\s+/).filter(Boolean),slug=s=>words(s).map(key).join('-');
 const TOLD=new Set(STORIES.flatMap(s=>s[3].split('\n')).flatMap(sents));
 // what each published version brought, newest first; the first line is the version now
-const VERS=['القصة ضمن الجلسة، وتلوين الأخطاء من التصحيح، وسماع القصة بعد كتابتها','القصص، ورقم الإصدار','تصحيح تشكيل النطق على المسموع','صفحة «الجدول» جمعت المحفوظات والكلمات','جدول الكلمات','النطق الطبيعي للجمل، وتقطيعها كلمة كلمة','صوت رجل لكل كلمة وجملة','أول إصدار'];
+const VERS=['القصة في الجلسة وحدها بلا تبويب، وما كتبته في «الجدول»','القصة ضمن الجلسة، وتلوين الأخطاء من التصحيح، وسماع القصة بعد كتابتها','القصص، ورقم الإصدار','تصحيح تشكيل النطق على المسموع','صفحة «الجدول» جمعت المحفوظات والكلمات','جدول الكلمات','النطق الطبيعي للجمل، وتقطيعها كلمة كلمة','صوت رجل لكل كلمة وجملة','أول إصدار'];
 const fresh=()=>({mem:{},mine:[],days:{},tr:{},ses:null,auto:true});
 const clean=o=>{const s=fresh();if(!o||typeof o!=='object')return s;
  if(Array.isArray(o.mine))s.mine=o.mine.filter(x=>x&&x.en&&x.ar&&x.id).map(x=>({id:String(x.id),en:String(x.en),ar:String(x.ar),pr:String(x.pr||''),d:'mine'}));
@@ -675,7 +675,7 @@ function listen(x,typed){
 
 // ---- building a session
 const app=document.getElementById('app');
-let view='home',ans=null,pick=[],filt='w',q='',msg='',adding=false,form={en:'',ar:'',pr:''},delId='';
+let view='home',from='home',ans=null,pick=[],filt='w',q='',msg='',adding=false,form={en:'',ar:'',pr:''},delId='';
 const near=x=>{const same=ALL.filter(y=>y.id!==x.id&&y.d===x.d&&y.ar!==x.ar&&isW(y)===isW(x)),far=mix(ALL.filter(y=>y.d!==x.d&&y.ar!==x.ar&&isW(y)===isW(x)));
  const out=[];for(const y of[...mix(same),...far])if(out.length<3&&!out.some(z=>z.ar===y.ar||norm(z.en)===norm(y.en))&&norm(y.en)!==norm(x.en))out.push(y);return out};
 const extra=x=>{const w=words(x.en).map(a=>a.toLowerCase());const o=[];for(const a of mix(DECKS.flatMap(k=>k.items).filter(y=>!isW(y)).flatMap(y=>words(y.en).slice(1)).filter(a=>a.length<7)))if(o.length<2&&!w.includes(a.toLowerCase())&&!o.includes(a))o.push(a);return o};
@@ -711,7 +711,7 @@ const why=x=>{const v=ans.val;if(!Array.isArray(v))return'';const f=a=>a.toLower
 const back=x=>{if(!ans)return'';const m=S.mem[x.id],s=S.ses.steps[S.ses.i];
  return`<div class="fb ${ans.good?'g':'b'}" role="status"><strong>${ans.good?'أحسنت، صحيح!':'قريب! والصحيح:'}</strong>${ans.good?'':`<p>${why(x)}</p>`}${en(x)}${x.pr?`<p class="p">${esc(x.pr)}</p>`:''}<p>${esc(x.ar)}</p>${s.p==='review'&&!s.again&&m?`<p class="nxt">${when(m.due)}</p>`:''}</div>${sayBtns(x)}<button class="go" id="nx" data-a="next">${ans.good?'التالي':'كرّرتها بصوتي، التالي'}</button>`};
 const left=()=>{const m=GOAL-S.ses.sec;return m>0?`بقي ${d(Math.floor(m/60))}:${d(String(m%60).padStart(2,'0'))}`:'تمّ ربع الساعة'};
-const tabs=()=>`<nav>${[['home','اليوم'],['decks','الأقسام'],['mem','الجدول'],['sto','القصص']].map(t=>`<button data-a="tab" data-v="${t[0]}" ${view===t[0]?'aria-current="page"':''}>${t[1]}</button>`).join('')}</nav>`;
+const tabs=()=>`<nav>${[['home','اليوم'],['decks','الأقسام'],['mem','الجدول']].map(t=>`<button data-a="tab" data-v="${t[0]}" ${(view==='sto'?from:view)===t[0]?'aria-current="page"':''}>${t[1]}</button>`).join('')}</nav>`;
 const rows=(it,s)=>`<div class="sum">${it.map(x=>`<div>${en(x)}<small>${x.pr?esc(x.pr)+' | ':''}${esc(x.ar)}</small><i class="${s.ok[x.id]?'g':'b'}">${s.ok[x.id]?'✓':'نعيدها غدًا'}</i></div>`).join('')}</div>`;
 
 function vHome(){
@@ -724,6 +724,7 @@ function vHome(){
  <div class="w box"><h2>متابعتك</h2><div class="wk">${['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'].map((n,i)=>`<div class="${S.days[dkey(i-wd)]?'on':''} ${i===wd?'td':''} ${i>wd?'fu':''}"><b>${S.days[dkey(i-wd)]?'✓':''}</b>${n}</div>`).join('')}</div>
  <p>${st?`داومت ${cnt(st,'يومًا واحدًا','يومين متتاليين','أيام متتالية','يومًا متتاليًا')}.`:Object.keys(S.days).length?'انقطعت أمس، وجلسة اليوم تعيدك.':'ابدأ جلستك الأولى ويظهر هنا يومك.'}</p>
  <div class="tri">${[['جديدة الحفظ',m.filter(a=>a.b<3).length],['ثابتة',m.filter(a=>a.b>=3&&a.b<5).length],['راسخة',m.filter(a=>a.b>=5).length]].map(a=>`<div><b>${a[1]?d(a[1]):'صفر'}</b>${a[0]}</div>`).join('')}</div>
+ ${!open&&(S.days[dkey()]||!x)&&todayStory()?`<button data-a="story" data-i="${todayStory()[0]}">اكتب قصة اليوم «${esc(todayStory()[1])}»</button>`:''}
  ${wait.map(s=>`<button data-a="story" data-i="${s[0]}">الصق تصحيح قصة «${esc(s[1])}»</button>`).join('')}
  ${du&&nw&&!open?`<button data-a="rev">مراجعة فقط بلا جديد</button>`:''}${saved?'':'<p class="fb b">هذا المتصفح لا يحفظ تقدّمك.</p>'}
  <details class="ver"><summary>الإصدار ${d(VERS.length)}</summary>${VERS.map((v,i)=>`<p>الإصدار ${d(VERS.length-i)}: ${v}</p>`).join('')}</details></div>${tabs()}`;
@@ -742,15 +743,17 @@ const listHTML=()=>{
   return g.length?`<table><thead><tr><th>الكلمة</th><th>نطقها</th><th>معناها</th></tr></thead>${g.map(k=>`<tbody><tr><th colspan="3" scope="rowgroup">${esc(k.t)}</th></tr>${k.l.map(o=>`<tr><td><button data-a="say" data-t="${esc(o.w)}" aria-label="اسمع ${esc(o.w)}">${ic.s}<span class="en" lang="en">${esc(o.w)}</span></button></td><td class="p2">${esc(o.pr)}</td><td>${esc(o.ar)}${o.ok?' <b class="ok" aria-label="حفظتها">✓</b>':''}</td></tr>`).join('')}</tbody>`).join('')}</table>`:none(miss)}
  if(filt==='s'){const g=[{t:MINE,items:S.mine},...DECKS].map(k=>({t:k.t,l:k.items.filter(x=>!isW(x)&&hit(x.en,x.ar))})).filter(k=>k.l.length);
   return g.length?g.map(k=>`<h2>${esc(k.t)}</h2>${k.l.map(card).join('')}`).join(''):none(miss)}
+ if(filt==='st'){const l=[...STORIES,...PAST].filter(x=>S.tr[x[0]]),f=l.filter(x=>hit(x[3]||'',x[1]+' '+x[2]));
+  return f.length?`<div class="ls">${f.map(x=>{const o=S.tr[x[0]];return`<button data-a="story" data-i="${x[0]}" class="${o.c?'done':''}"><b>${esc(x[1])}</b><span class="st">${o.c?'صُحّحت ✓':o.s?'تنتظر التصحيح':'بدأتها'}</span></button>`}).join('')}</div>`:none(l.length?miss:'القصة آخر خطوة في جلسة اليوم، وما تكتبه يظهر هنا.')}
  const at=x=>S.mem[x.id]?S.mem[x.id].due:'',l=ALL.filter(x=>{const m=S.mem[x.id];return filt==='my'?m||x.d==='mine':m&&m.no>=2&&m.b<3}).sort((a,b)=>at(a)<at(b)?-1:at(a)>at(b)?1:0),f=l.filter(x=>hit(x.en,x.ar));
  return f.length?f.map(card).join(''):none(l.length?miss:filt==='my'?'ما تحفظه في الجلسات يظهر هنا بموعد مراجعته.':'لا شيء يتعبك الآن. ما تخطئ فيه مرتين يظهر هنا.')};
-const HEAD={w:'كلمات التطبيق كلها. اضغط الكلمة لتسمعها، و✓ لما حفظته أو حفظت جملة فيها.',s:'كل جمل التطبيق، وموعد مراجعة ما حفظته منها.',my:'ما أضفته وما حفظته، والأقرب مراجعةً أولًا.',hard:'ما أخطأت فيه مرتين أو أكثر ولم يثبت بعد.'};
+const HEAD={w:'كلمات التطبيق كلها. اضغط الكلمة لتسمعها، و✓ لما حفظته أو حفظت جملة فيها.',s:'كل جمل التطبيق، وموعد مراجعة ما حفظته منها.',my:'ما أضفته وما حفظته، والأقرب مراجعةً أولًا.',hard:'ما أخطأت فيه مرتين أو أكثر ولم يثبت بعد.',st:'القصص التي كتبتها. اضغط القصة لترى أخطاءك وتسمعها صحيحة.'};
 function vMem(){
  app.innerHTML=`<div class="top sm"><div class="w"><h1>الجدول</h1><p>${HEAD[filt]}</p></div></div><div class="w box">
  ${adding?`<form id="add"><label>بالإنجليزية<input id="fEn" dir="ltr" lang="en" autocapitalize="off" autocomplete="off" value="${esc(form.en)}"></label><label>معناها بالعربية<input id="fAr" autocomplete="off" value="${esc(form.ar)}"></label><label>نطقها بحروف عربية (اختياري)<input id="fPr" autocomplete="off" value="${esc(form.pr)}"></label><button class="go">احفظها</button><button type="button" data-a="addx">إلغاء</button></form>`:'<button class="go" data-a="add">أضف جملة أو لفظًا</button>'}
  ${msg?`<p class="fb g" role="status">${msg}</p>`:''}
  <input id="q" type="search" placeholder="ابحث" aria-label="ابحث" value="${esc(q)}">
- <div class="chips">${[['w','الكلمات'],['s','الجمل'],['my','محفوظاتي'],['hard','تتعبني']].map(c=>`<button data-a="filt" data-v="${c[0]}" aria-pressed="${filt===c[0]}">${c[1]}</button>`).join('')}</div>
+ <div class="chips">${[['w','الكلمات'],['s','الجمل'],['my','محفوظاتي'],['hard','تتعبني'],['st','قصصي']].map(c=>`<button data-a="filt" data-v="${c[0]}" aria-pressed="${filt===c[0]}">${c[1]}</button>`).join('')}</div>
  <div id="list">${listHTML()}</div>
  ${filt!=='my'?'':`<details><summary>نسخة احتياطية</summary><p>انسخ حفظك واحتفظ به، ثم الصقه هنا لتستعيده في جهاز آخر أو في النسخة الدائمة.</p><button data-a="copy">انسخ حفظي</button><textarea id="bk" dir="ltr" rows="3" aria-label="النسخة" placeholder="الصق النسخة هنا"></textarea><button data-a="load">استعد من النسخة</button><p id="bm" role="status"></p></details>`}</div>${tabs()}`;
 }
@@ -843,8 +846,7 @@ const afterHTML=s=>{const o=S.tr[s[0]];if(!o?.s)return'';
 const tell=s=>{const l=s[3].split('\n').flatMap(sents),b=()=>[...document.querySelectorAll('.tell button')],go=n=>{b().forEach((x,i)=>x.classList.toggle('on',i===n));if(n<l.length)say(l[n],1,()=>go(n+1))};go(0)};
 function vSto(){
  const s=storyOf(story);
- app.innerHTML=`<div class="top sm"><div class="w"><h1>${s?esc(s[1]):'القصص'}</h1><p>${s?'اكتبها بالإنجليزية، ثم انسخها والصقها في المحادثة لأصححها.':'كل قصة تجمع ما قبلها من الدروس.'}</p></div></div>`+(s?`<div class="w box">${storyBody(s)}<button data-a="slist">كل القصص</button></div>`
- :`<div class="w ls">${[...STORIES,...PAST.filter(x=>S.tr[x[0]])].map(x=>{const o=S.tr[x[0]];return`<button data-a="story" data-i="${x[0]}" class="${o?.c?'done':''}"><b>${esc(x[1])}</b><span class="st">${!o?'لم تكتبها':o.c?'صُحّحت ✓':o.s?'تنتظر التصحيح':'بدأتها'}</span></button>`}).join('')}</div>`)+tabs();
+ app.innerHTML=`<div class="top sm"><div class="w"><h1>${esc(s[1])}</h1><p>اكتبها بالإنجليزية، ثم انسخها والصقها في المحادثة لأصححها.</p></div></div><div class="w box">${storyBody(s)}<button data-a="back">رجوع</button></div>${tabs()}`;
 }
 function draw(){({home:vHome,sto:vSto,decks:vDecks,mem:vMem,ses:S.ses?vSes:vHome})[view]();document.body.classList.toggle('nb',view!=='ses')}
 
@@ -859,7 +861,7 @@ app.addEventListener('click',e=>{
  else if(a==='word'){light([...document.querySelectorAll('.bub .wd')].indexOf(b));say(b.dataset.t)}
  else if(a==='mic')listen(IT[st.id],st.k==='type');
  else if(a==='auto'){S.auto=!S.auto;if(!S.auto)hush();save();b.textContent=S.auto?'النطق التلقائي: يعمل':'النطق التلقائي: مطفأ'}
- else if(a==='tab'){hush();story='';view=v;draw();scrollTo(0,0)}
+ else if(a==='tab'){hush();view=v;draw();scrollTo(0,0)}
  else if(a==='day')start(nextDeck());
  else if(a==='rev')start(null,true);
  else if(a==='deck')start(deckOf(v));
@@ -878,7 +880,8 @@ app.addEventListener('click',e=>{
  else if(a==='del'){if(delId!==v){delId=v;b.textContent='متأكد؟';return}delId='';S.mine=S.mine.filter(x=>x.id!==v);delete S.mem[v];if(s&&s.steps.some(x=>x.id===v))S.ses=null;index();save();draw()}
  else if(a==='copy'){const t=JSON.stringify({mem:S.mem,mine:S.mine,days:S.days,tr:S.tr,auto:S.auto}),bm=document.getElementById('bm'),f=document.getElementById('bk');const no=()=>{f.value=t;f.select();bm.textContent='انسخ النص الظاهر في الخانة.'};
   try{navigator.clipboard.writeText(t).then(()=>bm.textContent='نُسخ حفظك. الصقه في ملاحظاتك.',no)}catch(e){no()}}
- else if(a==='story'||a==='slist'){hush();story=a==='story'?b.dataset.i:'';view='sto';draw();scrollTo(0,0)}
+ else if(a==='story'){hush();from=view;story=b.dataset.i;view='sto';draw();scrollTo(0,0)}
+ else if(a==='back'){hush();view=from;draw();scrollTo(0,0)}
  else if(a==='scopy'){const f=document.getElementById('tr'),sm=document.getElementById('sm'),y=storyOf(b.dataset.i),w=f.value.trim(),[id,n,x]=y;
   const say=(m,c)=>{sm.className='fb '+c;sm.textContent=m;sm.scrollIntoView({block:'nearest'})};
   if(!w){say('اكتب ترجمتك أولًا.','b');f.focus();return}
