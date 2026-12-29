@@ -839,9 +839,7 @@ const PH=[['review','المراجعة',4,'نبدأ بما كدت تنساه. ح�
 ['fix','أخطاؤك',2,'اخترت لك هذه الجمل من أخطائك أنت، ومعها ما تتقنه حتى لا تنساه.'],
 ['role','الكلام',3,'دورك الآن في مشهد اليوم: الرجل يكلّمك وأنت ترد عليه بصوتك.'],
 ['test','الاختبار',2,'نختبر الجديد بعد أن ابتعدت عنه قليلًا.'],
-['race','سباق الدقيقة',1,'دقيقة واحدة بما تعرفه، لتفهم بسرعة دون أن تترجم في رأسك.'],
-['read','القراءة',3,'اقرأ القصة بنفسك على مهل. فيها كلمة جديدة أو كلمتان، فخمّن معناها من القصة والرسم، واجعل الترجمة آخر ما تلجأ إليه.'],
-['story','القصة',5,'آخر خطوة: اكتب القصة بالإنجليزية، ثم انسخها لأصححها لك.']];
+['race','سباق الدقيقة',1,'دقيقة واحدة بما تعرفه، لتفهم بسرعة دون أن تترجم في رأسك.']];
 const dkey=(n=0)=>{const t=new Date();t.setHours(12,0,0,0);t.setDate(t.getDate()+n);return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
 // stories to translate in writing, in the order of the lessons: each one gathers what came before it. [id, title, Arabic, English].
 // The id carries what was written, so it never changes; new lessons add their stories at the end. Each English sentence has a recording, audio/s/<its words>.mp3
@@ -1296,7 +1294,7 @@ const realHTML=()=>{const g=REAL.map(k=>({t:k.t,l:k.l.filter(x=>hit(x.en,x.ar))}
  <details><summary>مصدر التسجيلات</summary><p>صوت المعلم الأمريكي <bdi lang="en">Charles Kelly</bdi> من <bdi lang="en">www.manythings.org/tatoeba</bdi>، برخصة <a href="https://creativecommons.org/licenses/by-nc-nd/3.0/" lang="en"><bdi>CC BY-NC-ND 3.0</bdi></a>. والجمل من <bdi lang="en">tatoeba.org</bdi> برخصة <a href="https://creativecommons.org/licenses/by/2.0/fr/" lang="en"><bdi>CC BY 2.0 FR</bdi></a>.</p></details>`};
 
 // what each published version brought, newest first; the first line is the version now
-const VERS=['صوت الإنسان هو الأصل: كل جملة سجّلها المعلم الأمريكي كما هي تسمعها بصوته، والبقية بصوت التطبيق. وراجعنا نطق كل تسجيل، وأعدنا تسجيل ما لم يكن واضحًا، ومنه «I am at home»','في درس كل يوم قصة قصيرة تقرؤها، لها رقم ورسوم، وفيها كلمة أو كلمتان جديدتان تخمّن معناهما من القصة، والترجمة مخفية حتى تطلبها. وما قرأته في «الجدول»','في خطوة السماع من درس اليوم جملتان بصوت رجل أمريكي حقيقي، تسمعهما وتختار معناهما. ومع كل كلمة وجملة تتعلمها زر «متحدث حقيقي»','كل كلمة جديدة في جملة الدرس يظهر معناها تحتها، وإن ضغطت أي كلمة رأيت معناها. وفي «الجدول» قسم «متحدث حقيقي»: تكتب كلمة إنجليزية فتسمعها في جمل بصوت رجل أمريكي، صوتًا بلا صور، زيادةً لمن أراد','التطبيق صار الأستاذ: درس واحد يقودك كل يوم في السماع والكلام والقراءة والكتابة، ولا يتجاوز نصف ساعة','القصة في الجلسة وحدها بلا تبويب، وما كتبته في «الجدول»','القصة ضمن الجلسة، وتلوين الأخطاء من التصحيح، وسماع القصة بعد كتابتها','القصص، ورقم الإصدار','تصحيح تشكيل النطق على المسموع','صفحة «الجدول» جمعت المحفوظات والكلمات','جدول الكلمات','النطق الطبيعي للجمل، وتقطيعها كلمة كلمة','صوت رجل لكل كلمة وجملة','أول إصدار'];
+const VERS=['القصص خرجت من درس اليوم إلى تبويب وحدها «القصص»: قصة اليوم التي تقرؤها، والقصة التي تكتبها ولصق تصحيحها، وكل ما قرأته وكتبته','صوت الإنسان هو الأصل: كل جملة سجّلها المعلم الأمريكي كما هي تسمعها بصوته، والبقية بصوت التطبيق. وراجعنا نطق كل تسجيل، وأعدنا تسجيل ما لم يكن واضحًا، ومنه «I am at home»','في درس كل يوم قصة قصيرة تقرؤها، لها رقم ورسوم، وفيها كلمة أو كلمتان جديدتان تخمّن معناهما من القصة، والترجمة مخفية حتى تطلبها. وما قرأته في «الجدول»','في خطوة السماع من درس اليوم جملتان بصوت رجل أمريكي حقيقي، تسمعهما وتختار معناهما. ومع كل كلمة وجملة تتعلمها زر «متحدث حقيقي»','كل كلمة جديدة في جملة الدرس يظهر معناها تحتها، وإن ضغطت أي كلمة رأيت معناها. وفي «الجدول» قسم «متحدث حقيقي»: تكتب كلمة إنجليزية فتسمعها في جمل بصوت رجل أمريكي، صوتًا بلا صور، زيادةً لمن أراد','التطبيق صار الأستاذ: درس واحد يقودك كل يوم في السماع والكلام والقراءة والكتابة، ولا يتجاوز نصف ساعة','القصة في الجلسة وحدها بلا تبويب، وما كتبته في «الجدول»','القصة ضمن الجلسة، وتلوين الأخطاء من التصحيح، وسماع القصة بعد كتابتها','القصص، ورقم الإصدار','تصحيح تشكيل النطق على المسموع','صفحة «الجدول» جمعت المحفوظات والكلمات','جدول الكلمات','النطق الطبيعي للجمل، وتقطيعها كلمة كلمة','صوت رجل لكل كلمة وجملة','أول إصدار'];
 // sc: the day each scene was heard | ear: what he heard right or wrong | err: each kind of mistake, its weight and how often | race: his best minute | les: the day of the last full lesson
 const fresh=()=>({rd:{},wm:{},mem:{},mine:[],days:{},tr:{},sc:{},ear:{},err:{},race:0,les:'',ses:null,auto:true});
 const sceneOf=id=>SCENES.find(s=>s.id===id);
@@ -1324,7 +1322,9 @@ const index=()=>{ALL=[...DECKS.flatMap(d=>d.items),...S.mine];IT={};ALL.forEach(
 // the chosen real-speaker sentences as lesson items, 't' and the sentence's number
 const RL=Object.fromEntries(REAL.flatMap(g=>g.l.map(x=>['t'+x.id,{...x,id:'t'+x.id,g}])));
 const X=id=>IT[id]||EXTRA[id]||RL[id];
-if(S.ses&&(!Array.isArray(S.ses.steps)||S.ses.steps.some(s=>s.k==='story'?!storyOf(s.id):s.k==='read'?!READS[s.id-1]:s.k==='hear'||s.k==='lines'?!sceneOf(s.id):s.k!=='race'&&!X(s.id))))S.ses=null;
+// the stories left the lesson in version 15: one begun before then goes on without them
+if(Array.isArray(S.ses?.steps)){const o=S.ses,tale=x=>x.k==='story'||x.k==='read',n=o.steps.filter(tale).length;if(n){o.i-=o.steps.slice(0,o.i).filter(tale).length;o.steps=o.steps.filter(x=>!tale(x));if(o.plan)o.plan=o.plan.filter(a=>a[0]!=='read'&&a[0]!=='story');if(o.i>=o.steps.length&&!o.end){o.end=1;if(o.full)S.les=o.d}}}
+if(S.ses&&(!Array.isArray(S.ses.steps)||S.ses.steps.some(s=>s.k==='hear'||s.k==='lines'?!sceneOf(s.id):s.k!=='race'&&!X(s.id))))S.ses=null;
 const stale=()=>{if(S.ses&&S.ses.d&&S.ses.d!==dkey())S.ses=null};stale(); // a new day has its own lesson; what was not tested comes back in it
 if(S.ses){const s=S.ses;while(s.steps[s.i]?.done)s.i++;if(s.i>=s.steps.length)s.end=1} // closed on an answer: it was already counted
 let saved=true;
@@ -1509,7 +1509,7 @@ function start(k,only,full){
   ...P(full,[...todayEars().slice(0,rl.length?2:3).map(ear),...rl.map(real),...sc.q.map((q,n)=>({p:'ear',k:'hear',id:sc.id,n,o:mix([0,1,2])})),{p:'ear',k:'lines',id:sc.id}]),
   ...it.map(x=>({p:'learn',k:'card',id:x.id})),...mix(it).map(x=>mean('drill',x)),...mix(it).map(x=>make('drill',x)),
   ...P(full,[...todayErrs().map(x=>make('fix',x)),...turns(sc)]),...mix(it).map(x=>make('test',x)),
-  ...P(full&&known().length+it.length>=6,[{p:'race',k:'race'}]),...P(full&&todayRead(),[{p:'read',k:'read',id:todayRead()}]),...P(full&&todayStory(),[{p:'story',k:'story',id:todayStory()?.[0]}])]};
+  ...P(full&&known().length+it.length>=6,[{p:'race',k:'race'}])]};
  go();
 }
 function go(){hush();rtr=false;clearTimeout(wait);bad=0;ans=null;shown=0;clearInterval(run);run=0;pick=[];heard='';view='ses';save();draw();scrollTo(0,0);const s=S.ses,st=s.steps[s.i];if(!S.auto||!st)return;const x=X(st.id);
@@ -1545,26 +1545,23 @@ const why=x=>{const v=ans.val;if(!Array.isArray(v))return'';const f=a=>a.toLower
 const back=x=>{if(!ans)return'';const m=S.mem[x.id],s=S.ses.steps[S.ses.i],p=x.pr||(x.p?spell(x.en):'');
  return`<div class="fb ${ans.good?'g':'b'}" role="status"><strong>${ans.good?'أحسنت، صحيح!':'قريب! والصحيح:'}</strong>${ans.good?'':`<p>${why(x)}</p>`}${tap(x)}${p?`<p class="p">${esc(p)}</p>`:''}<p>${esc(x.ar)}</p>${s.p==='review'&&!s.again&&m?`<p class="nxt">${when(m.due)}</p>`:''}</div>${gloss([x])}${sayBtns(x)}<button class="go" id="nx" data-a="next">${ans.good?'التالي':'كرّرتها بصوتي، التالي'}</button>`};
 const left=()=>{const m=GOAL-S.ses.sec;return m>0?`بقي ${d(Math.floor(m/60))}:${d(String(m%60).padStart(2,'0'))}`:'تمّت نصف الساعة'};
-const tabs=()=>`<nav>${[['home','اليوم'],['decks','الأقسام'],['mem','الجدول']].map(t=>`<button data-a="tab" data-v="${t[0]}" ${(view==='sto'||view==='read'?from:view)===t[0]?'aria-current="page"':''}>${t[1]}</button>`).join('')}</nav>`;
+const tabs=()=>`<nav>${[['home','اليوم'],['tales','القصص'],['decks','الأقسام'],['mem','الجدول']].map(t=>`<button data-a="tab" data-v="${t[0]}" ${(view==='sto'||view==='read'?from:view)===t[0]?'aria-current="page"':''}>${t[1]}</button>`).join('')}</nav>`;
 const rows=(it,s)=>`<div class="sum">${it.map(x=>`<div>${en(x)}<small>${x.pr?esc(x.pr)+' | ':''}${esc(x.ar)}</small><i class="${s.ok[x.id]?'g':'b'}">${s.ok[x.id]?'✓':'نعيدها غدًا'}</i></div>`).join('')}</div>`;
 
 // today's lesson as the teacher laid it out: its parts in order, each with what it holds
-const PLAN=()=>{const n=due().length,nk=nextDeck(),nw=nk?Math.min(NEW,newIn(nk).length):0,sc=todayScene(),y=todayStory();
- return[n?['review',cnt(Math.min(n,10),'جملة واحدة','جملتان','جمل كدت تنساها','جملة كدت تنساها')]:0,['ear',`مشهد «${esc(sc.t)}» ${navigator.onLine?' وجملتان سريعتان وجملتان بصوت رجل أمريكي':' وثلاث جمل سريعة'}`],nw?['learn',`${cnt(nw,'واحدة','اثنتان','جديدة','جديدة')} من «${esc(nk.t)}»`]:0,nw?['drill','تستعمل الجديد من ذاكرتك']:0,['fix','أربع جمل، وأكثرها مما تخطئ فيه'],['role',`ترد على الرجل في «${esc(sc.t)}»`],nw?['test','الجديد وحده']:0,known().length+nw>=6?['race','ستون ثانية بما تعرفه']:0,todayRead()?['read',`قصة رقم ${d(todayRead())} «${esc(READS[todayRead()-1].ta)}»`]:0,y?['story',`تكتب «${esc(y[1])}» بالإنجليزية`]:0].filter(Boolean)};
+const PLAN=()=>{const n=due().length,nk=nextDeck(),nw=nk?Math.min(NEW,newIn(nk).length):0,sc=todayScene();
+ return[n?['review',cnt(Math.min(n,10),'جملة واحدة','جملتان','جمل كدت تنساها','جملة كدت تنساها')]:0,['ear',`مشهد «${esc(sc.t)}» ${navigator.onLine?' وجملتان سريعتان وجملتان بصوت رجل أمريكي':' وثلاث جمل سريعة'}`],nw?['learn',`${cnt(nw,'واحدة','اثنتان','جديدة','جديدة')} من «${esc(nk.t)}»`]:0,nw?['drill','تستعمل الجديد من ذاكرتك']:0,['fix','أربع جمل، وأكثرها مما تخطئ فيه'],['role',`ترد على الرجل في «${esc(sc.t)}»`],nw?['test','الجديد وحده']:0,known().length+nw>=6?['race','ستون ثانية بما تعرفه']:0].filter(Boolean)};
 const planHTML=(l,s)=>{const now=s&&s.steps[s.i]?.p,at=now?l.findIndex(a=>a[0]===now):-1;
  return`<ol class="pln">${l.map((a,i)=>{const p=PH.find(p=>p[0]===a[0]);return`<li class="${s?i<at?'past':i===at?'on':'':''}"><b>${p[1]}</b><span>${a[1]}</span><i>${s&&i<at?'✓':d(p[2])+' د'}</i></li>`}).join('')}</ol>`};
 function vHome(){
  const du=due().length,nk=nextDeck(),s=S.ses,m=Object.values(S.mem),wd=new Date().getDay(),st=streak(),open=s&&!s.end,done=S.les===dkey()&&!open;
- const x=du?due()[0]:nk?newIn(nk)[0]:null,wait=STORIES.filter(s=>S.tr[s[0]]?.s&&!S.tr[s[0]].c).slice(-1);
+ const x=du?due()[0]:nk?newIn(nk)[0]:null;
  const l=open&&s.plan||PLAN(),min=l.reduce((n,a)=>n+PH.find(p=>p[0]===a[0])[2],0);
  app.innerHTML=`<div class="top"><div class="w"><h1>تعلُّم الإنجليزية</h1>
  ${done?`<div class="bub"><p class="mean">أحسنت، انتهى درس اليوم ✓</p><p>نلتقي غدًا. الراحة بين الدرسين جزء من الحفظ.</p></div>`:x?`<div class="bub">${du?`<p class="mean">${esc(x.ar)}</p><p>هل تذكرها بالإنجليزية؟</p>`:en(x)+pr(x)+`<p>${esc(x.ar)}</p>`}</div>`:'<p class="big">حفظت كل ما في التطبيق، والدرس يستمر بالسماع والكلام والمراجعة.</p>'}
  ${open?`<button class="go" data-a="resume">أكمل ${s.full?'درس اليوم':`جلسة «${esc(s.t)}»`}</button>`:done?'':`<button class="go" data-a="day">ابدأ درس اليوم</button>`}
  ${done?'':`<p class="plan">${open&&!s.full?'':`نحو ${d(min)} دقيقة. قف متى شئت، وأكمل من حيث وقفت.`}</p>`}</div></div>
  <div class="w box">${open&&!s.full||done?'':`<h2>درس اليوم</h2>${planHTML(l,open?s:null)}`}
- ${!open&&(S.days[dkey()]||done)&&todayStory()?`<button data-a="story" data-i="${todayStory()[0]}">اكتب قصة اليوم «${esc(todayStory()[1])}»</button>`:''}
- ${!open&&(S.days[dkey()]||done)&&todayRead()?`<button data-a="read" data-i="${todayRead()}">اقرأ قصة رقم ${d(todayRead())} «${esc(READS[todayRead()-1].ta)}»</button>`:''}
- ${wait.map(s=>`<button data-a="story" data-i="${s[0]}">الصق تصحيح قصة «${esc(s[1])}»</button>`).join('')}
  <h2>متابعتك</h2><div class="wk">${['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'].map((n,i)=>`<div class="${S.days[dkey(i-wd)]?'on':''} ${i===wd?'td':''} ${i>wd?'fu':''}"><b>${S.days[dkey(i-wd)]?'✓':''}</b>${n}</div>`).join('')}</div>
  <p>${st?`داومت ${cnt(st,'يومًا واحدًا','يومين متتاليين','أيام متتالية','يومًا متتاليًا')}.`:Object.keys(S.days).length?'انقطعت أمس، ودرس اليوم يعيدك.':'ابدأ درسك الأول ويظهر هنا يومك.'}</p>
  <div class="tri">${[['جديدة الحفظ',m.filter(a=>a.b<3).length],['ثابتة',m.filter(a=>a.b>=3&&a.b<5).length],['راسخة',m.filter(a=>a.b>=5).length]].map(a=>`<div><b>${a[1]?d(a[1]):'صفر'}</b>${a[0]}</div>`).join('')}</div>
@@ -1586,19 +1583,25 @@ const listHTML=()=>{
  if(filt==='real')return realHTML();
  if(filt==='s'){const g=[{t:MINE,items:S.mine},...DECKS].map(k=>({t:k.t,l:k.items.filter(x=>!isW(x)&&hit(x.en,x.ar))})).filter(k=>k.l.length);
   return g.length?g.map(k=>`<h2>${esc(k.t)}</h2>${k.l.map(card).join('')}`).join(''):none(miss)}
- if(filt==='rd'){const l=READS.map((x,i)=>[x,i+1]).filter(a=>S.rd[a[1]]?.d),f=l.filter(([x])=>hit(x.t+' '+x.l.map(y=>y[0]).join(' '),x.ta));
-  return f.length?`<div class="ls">${f.map(([x,n])=>`<button data-a="read" data-i="${n}" class="done"><b>قصة رقم ${d(n)}: ${esc(x.ta)}</b><span class="st">قرأتها ✓</span></button>`).join('')}</div>`:none(l.length?miss:'في درس كل يوم قصة تقرؤها، وما تقرؤه يظهر هنا.')}
- if(filt==='st'){const l=[...STORIES,...PAST].filter(x=>S.tr[x[0]]),f=l.filter(x=>hit(x[3]||'',x[1]+' '+x[2]));
-  return f.length?`<div class="ls">${f.map(x=>{const o=S.tr[x[0]];return`<button data-a="story" data-i="${x[0]}" class="${o.c?'done':''}"><b>${esc(x[1])}</b><span class="st">${o.c?'صُحّحت ✓':o.s?'تنتظر التصحيح':'بدأتها'}</span></button>`}).join('')}</div>`:none(l.length?miss:'القصة آخر خطوة في جلسة اليوم، وما تكتبه يظهر هنا.')}
  const at=x=>S.mem[x.id]?S.mem[x.id].due:'',l=ALL.filter(x=>{const m=S.mem[x.id];return filt==='my'?m||x.d==='mine':m&&m.no>=2&&m.b<3}).sort((a,b)=>at(a)<at(b)?-1:at(a)>at(b)?1:0),f=l.filter(x=>hit(x.en,x.ar));
  return f.length?f.map(card).join(''):none(l.length?miss:filt==='my'?'ما تحفظه في الجلسات يظهر هنا بموعد مراجعته.':'لا شيء يتعبك الآن. ما تخطئ فيه مرتين يظهر هنا.')};
-const HEAD={real:'زيادة في السماع: جمل قالها رجل أمريكي، صوتًا بلا صور. تحتاج إلى الإنترنت، وتجدها داخل درس اليوم أيضًا.',w:'كلمات التطبيق كلها. اضغط الكلمة لتسمعها، و✓ لما حفظته أو حفظت جملة فيها.',s:'كل جمل التطبيق، وموعد مراجعة ما حفظته منها.',my:'ما أضفته وما حفظته، والأقرب مراجعةً أولًا.',hard:'ما أخطأت فيه مرتين أو أكثر ولم يثبت بعد.',rd:'القصص التي قرأتها بأرقامها. اضغط القصة لتقرأها مرة أخرى.',st:'القصص التي كتبتها. اضغط القصة لترى أخطاءك وتسمعها صحيحة.'};
+const HEAD={real:'زيادة في السماع: جمل قالها رجل أمريكي، صوتًا بلا صور. تحتاج إلى الإنترنت، وتجدها داخل درس اليوم أيضًا.',w:'كلمات التطبيق كلها. اضغط الكلمة لتسمعها، و✓ لما حفظته أو حفظت جملة فيها.',s:'كل جمل التطبيق، وموعد مراجعة ما حفظته منها.',my:'ما أضفته وما حفظته، والأقرب مراجعةً أولًا.',hard:'ما أخطأت فيه مرتين أو أكثر ولم يثبت بعد.'};
+// the stories, apart from the lesson: today's two, a correction that is waited for, then all he read and wrote
+function vTales(){
+ const n=todayRead(),y=todayStory(),wait=STORIES.filter(s=>S.tr[s[0]]?.s&&!S.tr[s[0]].c),rd=READS.map((x,i)=>[x,i+1]).filter(a=>S.rd[a[1]]?.d),wr=[...STORIES,...PAST].filter(x=>S.tr[x[0]]&&!wait.includes(x)&&x!==y);
+ app.innerHTML=`<div class="top sm"><div class="w"><h1>القصص</h1><p>كل يوم قصة تقرؤها وقصة تكتبها، في أي وقت تحب.</p></div></div><div class="w box">
+ <h2>قصة تقرؤها</h2>${n?`<button class="go" data-a="read" data-i="${n}">اقرأ قصة رقم ${d(n)} «${esc(READS[n-1].ta)}»</button>`:none(rd.length===READS.length?'قرأت القصص كلها ✓':'قرأت قصة اليوم ✓ والتالية غدًا.')}
+ <h2>قصة تكتبها بالإنجليزية</h2>${y?`<button class="go" data-a="story" data-i="${y[0]}">${S.tr[y[0]]?'أكمل':'اكتب'} قصة «${esc(y[1])}»</button>`:none(STORIES.every(s=>S.tr[s[0]]?.s)?'كتبت القصص كلها ✓':'كتبت قصة اليوم ✓ والتالية غدًا.')}
+ ${wait.map(s=>`<button data-a="story" data-i="${s[0]}">الصق تصحيح قصة «${esc(s[1])}»</button>`).join('')}
+ ${rd.length?`<h2>ما قرأته</h2><div class="ls">${rd.map(([x,n])=>`<button data-a="read" data-i="${n}" class="done"><b>قصة رقم ${d(n)}: ${esc(x.ta)}</b><span class="st">قرأتها ✓</span></button>`).join('')}</div>`:''}
+ ${wr.length?`<h2>ما كتبته</h2><div class="ls">${wr.map(x=>{const o=S.tr[x[0]];return`<button data-a="story" data-i="${x[0]}" class="${o.c?'done':''}"><b>${esc(x[1])}</b><span class="st">${o.c?'صُحّحت ✓':o.s?'تنتظر التصحيح':'بدأتها'}</span></button>`}).join('')}</div>`:''}</div>${tabs()}`;
+}
 function vMem(){
  app.innerHTML=`<div class="top sm"><div class="w"><h1>الجدول</h1><p>${HEAD[filt]}</p></div></div><div class="w box">
  ${adding?`<form id="add"><label>بالإنجليزية<input id="fEn" dir="ltr" lang="en" autocapitalize="off" autocomplete="off" value="${esc(form.en)}"></label><label>معناها بالعربية<input id="fAr" autocomplete="off" value="${esc(form.ar)}"></label><label>نطقها بحروف عربية (اختياري)<input id="fPr" autocomplete="off" value="${esc(form.pr)}"></label><button class="go">احفظها</button><button type="button" data-a="addx">إلغاء</button></form>`:'<button class="go" data-a="add">أضف جملة أو لفظًا</button>'}
  ${msg?`<p class="fb g" role="status">${msg}</p>`:''}
  <input id="q" type="search" placeholder="${filt==='real'?'اكتب كلمة إنجليزية، مثل: teacher':'ابحث'}" aria-label="${filt==='real'?'اكتب كلمة إنجليزية':'ابحث'}" value="${esc(q)}">
- <div class="chips">${[['w','الكلمات'],['s','الجمل'],['my','محفوظاتي'],['hard','تتعبني'],['rd','قصص القراءة'],['st','قصصي'],['real','متحدث حقيقي']].map(c=>`<button data-a="filt" data-v="${c[0]}" aria-pressed="${filt===c[0]}">${c[1]}</button>`).join('')}</div>
+ <div class="chips">${[['w','الكلمات'],['s','الجمل'],['my','محفوظاتي'],['hard','تتعبني'],['real','متحدث حقيقي']].map(c=>`<button data-a="filt" data-v="${c[0]}" aria-pressed="${filt===c[0]}">${c[1]}</button>`).join('')}</div>
  <div id="list">${listHTML()}</div>
  ${filt!=='my'?'':`<details><summary>نسخة احتياطية</summary><p>انسخ حفظك واحتفظ به، ثم الصقه هنا لتستعيده في جهاز آخر أو في النسخة الدائمة.</p><button data-a="copy">انسخ حفظي</button><textarea id="bk" dir="ltr" rows="3" aria-label="النسخة" placeholder="الصق النسخة هنا"></textarea><button data-a="load">استعد من النسخة</button><p id="bm" role="status"></p></details>`}</div>${tabs()}`;
 }
@@ -1626,8 +1629,6 @@ function vSes(){
   ${s.race!=null?`<p class="note">سباق الدقيقة: ${s.race?d(s.race):'صفر'}، وأفضل ما لك ${d(S.race)}.</p>`:''}${it.length?`<h2>ما تعلّمته اليوم</h2>${rows(it,s)}`:''}${old.length?`<h2>ما راجعته</h2>${rows(old.filter(x=>x.id in s.ok),s)}`:''}
   ${rest&&!s.full?`<button data-a="rev">راجع ما بقي: ${d(rest)}</button>`:''}<button class="go" data-a="home">تمّ</button></div>`;return}
  const st=s.steps[s.i],x=X(st.id)||{},pi=PH.findIndex(p=>p[0]===st.p),same=s.steps.filter(a=>a.p===st.p),at=same.indexOf(st)+1,show=PH.filter(p=>s.steps.some(a=>a.p===p[0]));
- if(st.k==='story'){const y=storyOf(st.id);app.innerHTML=sesTop(s,pi,at,same,show,`<p class="mean">${esc(y[1])}</p>`)+`<div class="w box">${storyBody(y)}<button class="${S.tr[st.id]?.s?'go':''}" id="nx" data-a="next">${S.tr[st.id]?.s?'أنهِ الجلسة':'أكتبها لاحقًا'}</button></div>`;return}
- if(st.k==='read'){rid=st.id;app.innerHTML=sesTop(s,pi,at,same,show,readName(rid))+`<div class="w box"><div id="rdb">${readBody(rid)}</div><button class="go" id="nx" data-a="rdone">انتهيت من القراءة</button><button data-a="next">أقرؤها لاحقًا</button></div>`;return}
  const sc=sceneOf(st.id),big=(a,l)=>`<button class="ply big" data-a="${a}" aria-label="${l}">${ic.s}</button><p>${l}</p>`,shell=(bub,body)=>{app.innerHTML=sesTop(s,pi,at,same,show,bub)+`<div class="w box">${body}</div>`};
  if(st.k==='ear'){ // first at the speed of talk, then slowly, with the words that were run together
   const good=ans&&ans.good,f=fast(x.en);
@@ -1717,7 +1718,6 @@ const readBody=n=>{const r=READS[n-1],m=Math.ceil(r.l.length/2),nw=r.n.map(x=>x[
  <h2>${nw.length>1?'خمّن معنى الكلمتين الجديدتين':'خمّن معنى الكلمة الجديدة'}</h2>${r.n.map(([w,o],i)=>{const a=S.rd[n]?.g[w],t=(n+i)%3;return`<div class="gs"><b class="en" lang="en">${w}</b><div class="opts">${[0,1,2].map(j=>(j+t)%3).map(j=>`<button data-a="rg" data-v="${w}" data-i="${j}" ${a!==undefined?'disabled':''} class="${a===undefined?'':j===0?'r':j===a?'x':''}">${esc(o[j])}</button>`).join('')}</div>${a===undefined?'':`<p role="status">${a?`معناها هنا: ${esc(o[0])}. ارجع إلى جملتها وستراها.`:'أصبت، فهمتها من القصة!'}</p>`}</div>`}).join('')}
  <button data-a="rtr" aria-expanded="${rtr}">${rtr?'أخفِ الترجمة':'لم أفهم بعضها، أظهر الترجمة'}</button>${rtr?`<div class="rule"><p><b>${esc(r.ta)}</b></p>${r.l.map(x=>`<p>${esc(x[1])}</p>`).join('')}</div>`:''}
  <p class="note">وإن أردت، فقل لي في المحادثة: «قصة رقم ${d(n)}»، ثم احكِ لي ما فهمته منها.</p>`};
-const readName=n=>`<p class="mean">قصة رقم ${d(n)}</p><span class="en" lang="en">${esc(READS[n-1].t)}</span>`;
 function vRead(){
  app.innerHTML=`<div class="top sm"><div class="w"><h1>قصة رقم ${d(rid)}</h1><p class="en" lang="en">${esc(READS[rid-1].t)}</p></div></div><div class="w box"><div id="rdb">${readBody(rid)}</div>${S.rd[rid]?.d?'':'<button class="go" data-a="rdone">انتهيت من القراءة</button>'}<button data-a="back">رجوع</button></div>${tabs()}`;
 }
@@ -1737,7 +1737,7 @@ function vSto(){
 }
 // one turn of the race: a known sentence or word and two meanings
 const deal=()=>{const l=[...known(),...(S.ses.ids||[]).map(X)],o=l.filter(x=>!duel||x!==duel.x),x=o[Math.random()*o.length|0],y=near(x)[0]||l.find(z=>z.ar!==x.ar);duel={x,o:mix([x,y])}};
-function draw(){({home:vHome,sto:vSto,read:vRead,decks:vDecks,mem:vMem,ses:S.ses?vSes:vHome})[view]();document.body.classList.toggle('nb',view!=='ses')}
+function draw(){({home:vHome,sto:vSto,read:vRead,tales:vTales,decks:vDecks,mem:vMem,ses:S.ses?vSes:vHome})[view]();document.body.classList.toggle('nb',view!=='ses')}
 
 // ---- actions
 app.addEventListener('click',e=>{
@@ -1789,7 +1789,7 @@ app.addEventListener('click',e=>{
   const p=document.createElement('div');p.className='tw rl';p.setAttribute('role','status');p.innerHTML=`<bdi class="en" lang="en">${esc(t)}</bdi> <span class="p2">${spell(t)}</span><p>${nw?'كلمة جديدة. خمّن معناها من القصة والرسم، ثم اختره أسفل الصفحة.':both(means(t)||'اسم')}</p>`;b.closest('.ln').after(p);say(t)}
  else if(a==='rg'){(S.rd[rid]||={d:'',g:{}}).g[v]=i;save();document.getElementById('rdb').innerHTML=readBody(rid);say(v)}
  else if(a==='rtr'){rtr=!rtr;document.getElementById('rdb').innerHTML=readBody(rid);document.querySelector('[data-a=rtr]').focus()}
- else if(a==='rdone'){const o=S.rd[rid]||={d:'',g:{}};if(!o.d){o.d=dkey();READS[rid-1].n.forEach(x=>S.wm[x[0]]=1);S.days[dkey()]=(S.days[dkey()]||0)+1}save();if(view==='ses')next();else{hush();view=from;draw();scrollTo(0,0)}}
+ else if(a==='rdone'){const o=S.rd[rid]||={d:'',g:{}};if(!o.d){o.d=dkey();READS[rid-1].n.forEach(x=>S.wm[x[0]]=1);S.days[dkey()]=(S.days[dkey()]||0)+1}save();hush();view=from;draw();scrollTo(0,0)}
  else if(a==='story'){hush();from=view;story=b.dataset.i;view='sto';draw();scrollTo(0,0)}
  else if(a==='back'){hush();view=from;draw();scrollTo(0,0)}
  else if(a==='scopy'){const f=document.getElementById('tr'),sm=document.getElementById('sm'),y=storyOf(b.dataset.i),w=f.value.trim(),[id,n,x]=y;
