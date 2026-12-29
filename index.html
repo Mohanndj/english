@@ -98,6 +98,7 @@ button:disabled{cursor:default}
 .fb{border-radius:18px;padding:16px 18px;text-align:center}.fb.g{background:var(--okbg);color:var(--ok)}.fb.b{background:var(--nobg);color:var(--no)}
 .fb strong{font-size:20px}.fb .en{font-size:25px;font-weight:700;color:var(--ink)}.fb .p{font-size:21px;color:var(--ink)}
 .mean{font-size:27px;font-weight:700;text-align:center;line-height:1.5}
+.how li{grid-template-columns:22px 1fr auto}.how i{grid-column:3;grid-row:1}.how b{font-weight:500}.how .on b{font-weight:700}.why{margin:12px 0}.why p{margin:4px 0}.why small{color:var(--mute)}.why .en{font-size:18px;line-height:1.9}
 .note{color:var(--mute);text-align:center}
 .sum{display:grid;gap:0}.sum div{border-bottom:1px solid var(--line);padding-block:12px;display:grid;grid-template-columns:1fr auto;gap:0 10px}
 .sum .en{font-weight:700;font-size:20px;text-align:right;grid-column:1}.sum small{font-size:16px;color:var(--mute);grid-column:1}.sum i{font-style:normal;grid-column:2;grid-row:1/3;align-self:center;font-size:15px}
@@ -1294,7 +1295,7 @@ const realHTML=()=>{const g=REAL.map(k=>({t:k.t,l:k.l.filter(x=>hit(x.en,x.ar))}
  <details><summary>مصدر التسجيلات</summary><p>صوت المعلم الأمريكي <bdi lang="en">Charles Kelly</bdi> من <bdi lang="en">www.manythings.org/tatoeba</bdi>، برخصة <a href="https://creativecommons.org/licenses/by-nc-nd/3.0/" lang="en"><bdi>CC BY-NC-ND 3.0</bdi></a>. والجمل من <bdi lang="en">tatoeba.org</bdi> برخصة <a href="https://creativecommons.org/licenses/by/2.0/fr/" lang="en"><bdi>CC BY 2.0 FR</bdi></a>.</p></details>`};
 
 // what each published version brought, newest first; the first line is the version now
-const VERS=['القصص خرجت من درس اليوم إلى تبويب وحدها «القصص»: قصة اليوم التي تقرؤها، والقصة التي تكتبها ولصق تصحيحها، وكل ما قرأته وكتبته','صوت الإنسان هو الأصل: كل جملة سجّلها المعلم الأمريكي كما هي تسمعها بصوته، والبقية بصوت التطبيق. وراجعنا نطق كل تسجيل، وأعدنا تسجيل ما لم يكن واضحًا، ومنه «I am at home»','في درس كل يوم قصة قصيرة تقرؤها، لها رقم ورسوم، وفيها كلمة أو كلمتان جديدتان تخمّن معناهما من القصة، والترجمة مخفية حتى تطلبها. وما قرأته في «الجدول»','في خطوة السماع من درس اليوم جملتان بصوت رجل أمريكي حقيقي، تسمعهما وتختار معناهما. ومع كل كلمة وجملة تتعلمها زر «متحدث حقيقي»','كل كلمة جديدة في جملة الدرس يظهر معناها تحتها، وإن ضغطت أي كلمة رأيت معناها. وفي «الجدول» قسم «متحدث حقيقي»: تكتب كلمة إنجليزية فتسمعها في جمل بصوت رجل أمريكي، صوتًا بلا صور، زيادةً لمن أراد','التطبيق صار الأستاذ: درس واحد يقودك كل يوم في السماع والكلام والقراءة والكتابة، ولا يتجاوز نصف ساعة','القصة في الجلسة وحدها بلا تبويب، وما كتبته في «الجدول»','القصة ضمن الجلسة، وتلوين الأخطاء من التصحيح، وسماع القصة بعد كتابتها','القصص، ورقم الإصدار','تصحيح تشكيل النطق على المسموع','صفحة «الجدول» جمعت المحفوظات والكلمات','جدول الكلمات','النطق الطبيعي للجمل، وتقطيعها كلمة كلمة','صوت رجل لكل كلمة وجملة','أول إصدار'];
+const VERS=['بعد لصق تصحيح القصة ترى القاعدة خلف كل خطأ، مع جملتك والجملة الصحيحة. وفي «القصص» خطوات مرقمة تبيّن المطلوب منك في قصة القراءة وقصة الكتابة كل يوم','القصص خرجت من درس اليوم إلى تبويب وحدها «القصص»: قصة اليوم التي تقرؤها، والقصة التي تكتبها ولصق تصحيحها، وكل ما قرأته وكتبته','صوت الإنسان هو الأصل: كل جملة سجّلها المعلم الأمريكي كما هي تسمعها بصوته، والبقية بصوت التطبيق. وراجعنا نطق كل تسجيل، وأعدنا تسجيل ما لم يكن واضحًا، ومنه «I am at home»','في درس كل يوم قصة قصيرة تقرؤها، لها رقم ورسوم، وفيها كلمة أو كلمتان جديدتان تخمّن معناهما من القصة، والترجمة مخفية حتى تطلبها. وما قرأته في «الجدول»','في خطوة السماع من درس اليوم جملتان بصوت رجل أمريكي حقيقي، تسمعهما وتختار معناهما. ومع كل كلمة وجملة تتعلمها زر «متحدث حقيقي»','كل كلمة جديدة في جملة الدرس يظهر معناها تحتها، وإن ضغطت أي كلمة رأيت معناها. وفي «الجدول» قسم «متحدث حقيقي»: تكتب كلمة إنجليزية فتسمعها في جمل بصوت رجل أمريكي، صوتًا بلا صور، زيادةً لمن أراد','التطبيق صار الأستاذ: درس واحد يقودك كل يوم في السماع والكلام والقراءة والكتابة، ولا يتجاوز نصف ساعة','القصة في الجلسة وحدها بلا تبويب، وما كتبته في «الجدول»','القصة ضمن الجلسة، وتلوين الأخطاء من التصحيح، وسماع القصة بعد كتابتها','القصص، ورقم الإصدار','تصحيح تشكيل النطق على المسموع','صفحة «الجدول» جمعت المحفوظات والكلمات','جدول الكلمات','النطق الطبيعي للجمل، وتقطيعها كلمة كلمة','صوت رجل لكل كلمة وجملة','أول إصدار'];
 // sc: the day each scene was heard | ear: what he heard right or wrong | err: each kind of mistake, its weight and how often | race: his best minute | les: the day of the last full lesson
 const fresh=()=>({rd:{},wm:{},mem:{},mine:[],days:{},tr:{},sc:{},ear:{},err:{},race:0,les:'',ses:null,auto:true});
 const sceneOf=id=>SCENES.find(s=>s.id===id);
@@ -1588,10 +1589,10 @@ const listHTML=()=>{
 const HEAD={real:'زيادة في السماع: جمل قالها رجل أمريكي، صوتًا بلا صور. تحتاج إلى الإنترنت، وتجدها داخل درس اليوم أيضًا.',w:'كلمات التطبيق كلها. اضغط الكلمة لتسمعها، و✓ لما حفظته أو حفظت جملة فيها.',s:'كل جمل التطبيق، وموعد مراجعة ما حفظته منها.',my:'ما أضفته وما حفظته، والأقرب مراجعةً أولًا.',hard:'ما أخطأت فيه مرتين أو أكثر ولم يثبت بعد.'};
 // the stories, apart from the lesson: today's two, a correction that is waited for, then all he read and wrote
 function vTales(){
- const n=todayRead(),y=todayStory(),wait=STORIES.filter(s=>S.tr[s[0]]?.s&&!S.tr[s[0]].c),rd=READS.map((x,i)=>[x,i+1]).filter(a=>S.rd[a[1]]?.d),wr=[...STORIES,...PAST].filter(x=>S.tr[x[0]]&&!wait.includes(x)&&x!==y);
+ const n=todayRead(),y=todayStory(),wait=STORIES.filter(s=>S.tr[s[0]]?.s&&!S.tr[s[0]].c),rd=READS.map((x,i)=>[x,i+1]).filter(a=>S.rd[a[1]]?.d),rn=n||READS.findIndex((x,i)=>S.rd[i+1]?.d===dkey())+1,yy=y||STORIES.find(s=>S.tr[s[0]]?.s&&S.tr[s[0]].d===dkey()),wr=[...STORIES,...PAST].filter(x=>S.tr[x[0]]&&!wait.includes(x)&&x!==y);
  app.innerHTML=`<div class="top sm"><div class="w"><h1>القصص</h1><p>كل يوم قصة تقرؤها وقصة تكتبها، في أي وقت تحب.</p></div></div><div class="w box">
- <h2>قصة تقرؤها</h2>${n?`<button class="go" data-a="read" data-i="${n}">اقرأ قصة رقم ${d(n)} «${esc(READS[n-1].ta)}»</button>`:none(rd.length===READS.length?'قرأت القصص كلها ✓':'قرأت قصة اليوم ✓ والتالية غدًا.')}
- <h2>قصة تكتبها بالإنجليزية</h2>${y?`<button class="go" data-a="story" data-i="${y[0]}">${S.tr[y[0]]?'أكمل':'اكتب'} قصة «${esc(y[1])}»</button>`:none(STORIES.every(s=>S.tr[s[0]]?.s)?'كتبت القصص كلها ✓':'كتبت قصة اليوم ✓ والتالية غدًا.')}
+ <h2>قصة تقرؤها</h2>${n?`<button class="go" data-a="read" data-i="${n}">اقرأ قصة رقم ${d(n)} «${esc(READS[n-1].ta)}»</button>`:none(rd.length===READS.length?'قرأت القصص كلها ✓':'قرأت قصة اليوم ✓ والتالية غدًا.')}${rn?readSteps(rn):''}
+ <h2>قصة تكتبها بالإنجليزية</h2>${y?`<button class="go" data-a="story" data-i="${y[0]}">${S.tr[y[0]]?'أكمل':'اكتب'} قصة «${esc(y[1])}»</button>`:none(STORIES.every(s=>S.tr[s[0]]?.s)?'كتبت القصص كلها ✓':'كتبت قصة اليوم ✓ والتالية غدًا.')}${yy?writeSteps(yy):''}
  ${wait.map(s=>`<button data-a="story" data-i="${s[0]}">الصق تصحيح قصة «${esc(s[1])}»</button>`).join('')}
  ${rd.length?`<h2>ما قرأته</h2><div class="ls">${rd.map(([x,n])=>`<button data-a="read" data-i="${n}" class="done"><b>قصة رقم ${d(n)}: ${esc(x.ta)}</b><span class="st">قرأتها ✓</span></button>`).join('')}</div>`:''}
  ${wr.length?`<h2>ما كتبته</h2><div class="ls">${wr.map(x=>{const o=S.tr[x[0]];return`<button data-a="story" data-i="${x[0]}" class="${o.c?'done':''}"><b>${esc(x[1])}</b><span class="st">${o.c?'صُحّحت ✓':o.s?'تنتظر التصحيح':'بدأتها'}</span></button>`}).join('')}</div>`:''}</div>${tabs()}`;
@@ -1708,7 +1709,67 @@ const letters=(x,y)=>{const p=[...x.k],q=[...y.k],L=Array.from({length:p.length+
 const fixHTML=(mine,fix,ref)=>{
  const l=compare(mine,sameForm(fix,mine)),bad=l.filter(([x,y])=>!x||!y||x.k!==y.k),hear=(y,h)=>`<button class="wd" data-a="say" data-t="${esc(y.k)}">${h}</button>`;
  if(!bad.length)return`<p class="fb g"><strong>${plain(fix)===plain(mine)&&ref&&plain(sameForm(ref,mine))!==plain(mine)?'ما لصقته مطابق لما كتبته':'كتبتها صحيحة كلها ✓'}</strong></p>`;
- return`<div class="fx"><h2>أين أخطأت</h2><p class="note"><del>أحمر</del> ما كتبته، و<ins>أخضر</ins> الصحيح، وتحت الحرف الناقص أو المختلف خط. اضغط الكلمة الخضراء لتسمعها.</p><p class="en" lang="en" dir="ltr">${l.map(([x,y])=>(y&&y.nl?'<br>':'')+(!y?`<del>${esc(x.w)}</del>`:!x?`<ins>${hear(y,esc(y.w))}</ins>`:x.k===y.k?esc(y.w):`<del>${esc(x.w)}</del> <ins>${hear(y,letters(x,y))}</ins>`)).join(' ')}</p></div>`};
+ return`<div class="fx"><h2>أين أخطأت</h2><p class="note"><del>أحمر</del> ما كتبته، و<ins>أخضر</ins> الصحيح، وتحت الحرف الناقص أو المختلف خط. اضغط الكلمة الخضراء لتسمعها.</p><p class="en" lang="en" dir="ltr">${l.map(([x,y])=>(y&&y.nl?'<br>':'')+(!y?`<del>${esc(x.w)}</del>`:!x?`<ins>${hear(y,esc(y.w))}</ins>`:x.k===y.k?esc(y.w):`<del>${esc(x.w)}</del> <ins>${hear(y,letters(x,y))}</ins>`)).join(' ')}</p>${lessonsHTML(l)}</div>`};
+// the rule behind each mistake of a written story: [what it is called, the rule]. Grammar first, then words and spelling
+const RULES={
+ be:['لا تترك am وis وare','العربية تقول «هذا أخي» بلا فعل، والإنجليزية تضعه دائمًا: بعد I نضع am، وبعد he وshe وThis وname نضع is، وبعد you نضع are.'],
+ beq:['ابدأ السؤال بالفعل','للسؤال قدّم am أو is أو are إلى أول الجملة: He is a doctor تصير Is he a doctor?'],
+ bev:['لا تجمع am أو is أو are مع فعل آخر','نقول I love وHe loves، بلا am ولا is، لأن love فعل يكفي وحده.'],
+ bex:['لكل ضمير فعله','مع I نقول am، ومع he وshe وThis وname نقول is، ومع you وwe وthey نقول are.'],
+ isn:['مع from والمهنة: is لا do','نفي المدينة والمهنة بـ is not وam not، والسؤال عنهما بـ Is وAre، بلا do ولا don\'t ولا doesn\'t.'],
+ dont:['نفي الأفعال بـ don\'t وdoesn\'t','قبل الفعل نقول I don\'t love، ومع he وshe نقول He doesn\'t love، ولا يكفي not وحده.'],
+ doq:['السؤال عن الأفعال بـ Do','قبل السؤال عن فعل مثل love ضع Do: Do you love tea? ومع he وshe ضع Does.'],
+ dsn:['don\'t أم doesn\'t؟','مع he وshe واسم الشخص الواحد نقول doesn\'t، ومع I وyou وwe وthey نقول don\'t.'],
+ s:['s في آخر الفعل','مع he وshe يأخذ الفعل s مثل He loves. ومع I وyou، وبعد don\'t وdoesn\'t، يبقى بلا s.'],
+ job:['a قبل المهنة','قبل المهنة نضع a: a doctor وa teacher. العربية لا تحتاجها، والإنجليزية لا تتركها.'],
+ a:['a قبل الشيء الواحد','قبل الشيء الواحد غير المعيّن نضع a، ونضع an إن بدأ بصوت علة مثل an apple.'],
+ xa:['a زائدة هنا','لا نضع a قبل اسم الشخص أو المدينة، ولا قبل my وyour، ولا قبل ما لا يُعد مثل tea.'],
+ who:['هو أم هي؟','He هو، وShe هي. وHis للمذكر: His name اسمه، وHer للمؤنث: Her name اسمها.'],
+ his:['He أم His؟','He هو وShe هي، وتأتيان قبل الفعل. أما قبل الشيء المملوك فنقول His أو Her: His name اسمه، وHer name اسمها.'],
+ this:['This تعني هذا وهذه','تقديم شخص يبدأ بـ This: This is my brother. أما His فمعناها ملكه هو.'],
+ mine:['لمن الشيء؟','my لي، وyour لك، وhis له، وher لها. وتأتي قبل الشيء: my brother أخي.'],
+ from:['from قبل المدينة','من أين أنت؟ ضع from قبل المدينة دائمًا، في الإثبات والنفي والسؤال.'],
+ hi:['التحية بحسب الوقت','Good morning في الصباح، وGood evening في المساء عند اللقاء، وGood night عند النوم أو الوداع ليلًا.'],
+ ord:['ترتيب الكلمات','الكلمات صحيحة، ومكانها يختلف. قارن الجملتين واقرأ الصحيحة بصوتك.'],
+ cap:['الحرف الكبير','يبدأ به أول الجملة، وأسماء الناس والمدن، وكلمة I أينما جاءت.'],
+ apo:['الفاصلة العلوية','مكان الحرف المحذوف نضع فاصلة علوية: I am تصير I\'m، وdo not تصير don\'t.'],
+ glue:['كلمتان لا كلمة','a كلمة وحدها، فاترك بعدها مسافة.'],
+ miss:['كلمة ناقصة','هذه الكلمة لا تُترك في الجملة.'],more:['كلمة زائدة','الجملة تتم بدون هذه الكلمة.'],word:['كلمة مكان كلمة','الكلمة موجودة في الإنجليزية، لكن معناها غير المطلوب.'],
+ sp:['الإملاء','اضغط الكلمة الصحيحة لتسمعها، ثم اكتبها مرة واحدة من ذاكرتك.']};
+const mixed=t=>esc(t).replace(/[A-Za-z](?:[A-Za-z']|&#0?39;| (?=[A-Za-z]))*\??/g,w=>`<bdi lang="en">${w}</bdi>`);
+const lessonsOf=l=>{ // l: the pairs of compare(). Returns [rule, the sentences or words it was broken in], the most frequent grammar first
+ const low=w=>w?w.k.toLowerCase():'',ONE=o=>w=>o.split(' ').includes(w),be=ONE('am is are'),DO=ONE("do does don't doesn't"),job=ONE('doctor teacher student'),who=ONE('he she'),own=ONE('my your his her'),day=ONE('morning evening night'),noApo=w=>w.replace(/'/g,''),
+  verb=w=>ONE('love like want need speak have live know eat')(w.replace(/s$/,'')),short=w=>/^(i'm|you're|(he|she|it|what|name|this)'s)$/.test(w);
+ const seg=[[]];for(const p of l){seg.at(-1).push(p);if(p[1]&&/[.?!]["”]?$/.test(p[1].w))seg.push([])}
+ if(!seg.at(-1).some(p=>p[1])&&seg.length>1)seg.at(-2).push(...seg.pop());
+ const out=new Map(),add=(k,g,y,x)=>{if(!out.has(k))out.set(k,[]);const a=out.get(k),v=k==='sp'||k==='cap'||k==='apo'?[x?x.w:'',y?y.w:'',y]:[g.map(p=>p[0]).filter(Boolean).map(w=>w.w).join(' '),g.map(p=>p[1]).filter(Boolean).map(w=>w.w).join(' ')];if(!a.some(b=>b[0]===v[0]&&b[1]===v[1]))a.push(v)};
+ for(const g0 of seg){ // a word dropped beside a word added is one word written for another
+  const g=[];for(const p of g0){const u=g.at(-1);if(u&&(!u[1]&&!p[0]||!u[0]&&!p[1])&&!(low(u[1])==='a'||low(p[1])==='a'))g[g.length-1]=[u[0]||p[0],u[1]||p[1]];else g.push(p)}
+  const A=g.map(p=>low(p[0])).filter(Boolean),B=g.map(p=>low(p[1])).filter(Boolean),aDo=A.some(DO),bDo=B.some(DO),bBe=B.some(w=>be(w)||short(w)),q=g.some(p=>p[1]&&/\?/.test(p[1].w));
+  g.forEach(([X,Y],i)=>{
+   const x=low(X),y=low(Y);if(X&&Y&&X.k===Y.k)return;
+   const nx=low((g.slice(i+1).find(p=>p[1])||[])[1]),pv=low((g.slice(0,i).reverse().find(p=>p[1])||[])[1]);
+   const gl=y&&nx&&!x&&g[i+1]&&low(g[i+1][0])===y+nx||x&&y&&pv&&x===pv+y;
+   const k=()=>{
+    if(gl)return'glue';
+    if(X&&Y&&x===y)return A[0]!==B[0]&&(x===A[0]||y===B[0])&&X.k!=='i'?'':'cap';if(X&&Y&&noApo(x)===noApo(y))return'apo';
+    if(aDo&&!bDo&&bBe&&(DO(x)||DO(y)||be(x)||be(y)||x==='not'||y==='not'))return'isn';
+    if(bDo&&!aDo&&(DO(y)||be(x)||x==='not'))return DO(y)&&/^do(es)?$/.test(y)||q&&be(x)?'doq':'dont';
+    if(DO(x)&&DO(y))return'dsn';if(DO(x)||DO(y))return q?'doq':'dont';
+    if(q&&be(B[0])&&!be(A[0])&&(be(y)||who(x)||who(y)))return'beq';
+    if(!x&&A.filter(w=>w===y).length>=B.filter(w=>w===y).length||!y&&B.filter(w=>w===x).length>=A.filter(w=>w===x).length)return q&&(be(x)||be(y))?'beq':'ord';
+    if(be(x)&&be(y))return'bex';if(be(y)||short(y)&&noApo(y).startsWith(noApo(x))&&x)return'be';if(be(x)&&!y)return verb(nx)||B.some(verb)?'bev':'more';
+    if(short(x)&&y&&x.startsWith(y+"'"))return B.some(verb)?'bev':'more';
+    if((y==='this')&&x)return'this';if(who(x)&&who(y)||/^(his|her)$/.test(x)&&/^(his|her)$/.test(y))return'who';
+    if((who(x)||short(x))&&/^(his|her)$/.test(y)||/^(his|her)$/.test(x)&&(who(y)||short(y)))return'his';if(own(y)&&(!x||own(x)||x==='i'))return'mine';
+    if((y==='a'||y==='an')&&(!x||x==='a'||x==='an'))return job(nx)?'job':'a';if((x==='a'||x==='an')&&!y)return'xa';if(y==='from')return'from';
+    if(day(x)&&day(y))return'hi';if(x&&y&&(x+'s'===y||y+'s'===x)&&verb(y))return's';
+    if(!x)return'miss';if(!y)return'more';
+    return dist(x,y)/Math.max(x.length,y.length)<=.6&&!(means(X.k)&&x!==y)?'sp':'word'};
+   const c=k();if(!c)return;add(c,g,Y,X);
+   if(c==='sp'&&/^[A-Z]/.test(Y.k)&&/^[a-z]/.test(X.k))add('cap',g,Y,X)})}
+ const L=['cap','apo','glue','sp'];return[...out].sort((a,b)=>L.indexOf(a[0])-L.indexOf(b[0])||b[1].length-a[1].length)};
+const lessonsHTML=l=>{const a=lessonsOf(l);return a.length?`<h2>القواعد التي تحتاجها</h2>${a.map(([k,v])=>`<div class="rule why"><p><b>${mixed(RULES[k][0])}</b>${v.length>1?` <small>(${v.length>2?'في ':''}${cnt(v.length,'','في موضعين','مواضع','موضعًا')})</small>`:''}</p><p>${mixed(RULES[k][1])}</p>${v.map(([x,y,w])=>w?`<p class="en" lang="en" dir="ltr">${x?`<del>${esc(bare(x))}</del> `:''}<ins><button class="wd" data-a="say" data-t="${esc(w.k)}">${esc(w.k)}</button></ins></p>`:`<p class="en" lang="en" dir="ltr"><del>${esc(x)}</del><br><ins>${esc(y)}</ins></p>`).join('')}</div>`).join('')}`:''};
 // a story to read, on one page: pictures and text, then the guess, and the translation last and only when asked for
 let rid=0,rtr=false;
 const guessed=(n,w)=>S.rd[n]?.g[w]!==undefined;
@@ -1717,12 +1778,15 @@ const readBody=n=>{const r=READS[n-1],m=Math.ceil(r.l.length/2),nw=r.n.map(x=>x[
  return`${pic(r.p[0])}<div class="rtx" lang="en">${r.l.slice(0,m).map(ln).join('')}</div>${pic(r.p[1])}<div class="rtx" lang="en">${r.l.slice(m).map(ln).join('')}</div>
  <h2>${nw.length>1?'خمّن معنى الكلمتين الجديدتين':'خمّن معنى الكلمة الجديدة'}</h2>${r.n.map(([w,o],i)=>{const a=S.rd[n]?.g[w],t=(n+i)%3;return`<div class="gs"><b class="en" lang="en">${w}</b><div class="opts">${[0,1,2].map(j=>(j+t)%3).map(j=>`<button data-a="rg" data-v="${w}" data-i="${j}" ${a!==undefined?'disabled':''} class="${a===undefined?'':j===0?'r':j===a?'x':''}">${esc(o[j])}</button>`).join('')}</div>${a===undefined?'':`<p role="status">${a?`معناها هنا: ${esc(o[0])}. ارجع إلى جملتها وستراها.`:'أصبت، فهمتها من القصة!'}</p>`}</div>`}).join('')}
  <button data-a="rtr" aria-expanded="${rtr}">${rtr?'أخفِ الترجمة':'لم أفهم بعضها، أظهر الترجمة'}</button>${rtr?`<div class="rule"><p><b>${esc(r.ta)}</b></p>${r.l.map(x=>`<p>${esc(x[1])}</p>`).join('')}</div>`:''}
- <p class="note">وإن أردت، فقل لي في المحادثة: «قصة رقم ${d(n)}»، ثم احكِ لي ما فهمته منها.</p>`};
+ <p class="note">بعدها اكتب لي في محادثة «مناقشة قصص القراءة»: «قصة رقم ${d(n)}»، ثم ما فهمته منها بالعربية.</p>`};
 function vRead(){
- app.innerHTML=`<div class="top sm"><div class="w"><h1>قصة رقم ${d(rid)}</h1><p class="en" lang="en">${esc(READS[rid-1].t)}</p></div></div><div class="w box"><div id="rdb">${readBody(rid)}</div>${S.rd[rid]?.d?'':'<button class="go" data-a="rdone">انتهيت من القراءة</button>'}<button data-a="back">رجوع</button></div>${tabs()}`;
+ app.innerHTML=`<div class="top sm"><div class="w"><h1>قصة رقم ${d(rid)}</h1><p class="en" lang="en">${esc(READS[rid-1].t)}</p></div></div><div class="w box"><h2>المطلوب منك</h2><div id="how">${readSteps(rid)}</div><div id="rdb">${readBody(rid)}</div>${S.rd[rid]?.d?'':'<button class="go" data-a="rdone">انتهيت من القراءة</button>'}<button data-a="back">رجوع</button></div>${tabs()}`;
 }
+const stepsHTML=l=>{const at=l.findIndex(a=>!a[1]);return`<ol class="pln how">${l.map((a,i)=>`<li class="${a[1]?'past':i===at?'on':''}"><span>${d(i+1)}</span><b>${a[0]}</b><i>${a[1]?'✓':''}</i></li>`).join('')}</ol>`};
+const readSteps=n=>{const o=S.rd[n],g=READS[n-1].n.every(x=>guessed(n,x[0]));return stepsHTML([['اقرأ القصة على مهل. اضغط أي كلمة لتسمعها وترى معناها.',g||o?.d],[`خمّن معنى ${READS[n-1].n.length>1?'الكلمتين الجديدتين':'الكلمة الجديدة'} أسفل القصة. الترجمة آخر ما تلجأ إليه.`,g||o?.d],['اضغط «انتهيت من القراءة».',o?.d],['اكتب لي بالعربية ما فهمته، في محادثة «مناقشة قصص القراءة»، وابدأ برقم القصة.',0]])};
+const writeSteps=s=>{const o=S.tr[s[0]]||{};return stepsHTML([['اقرأ القصة بالعربية، واكتب ترجمتها بالإنجليزية في المربع.',o.s],['اضغط «انسخ القصة وترجمتي».',o.s],['الصقها في محادثة «تصحيح ترجمات القصص»، ثم انسخ القصة الصحيحة من ردّي.',o.c],['الصق الصحيحة في مربع التصحيح، لترى أخطاءك والقاعدة خلف كل خطأ.',o.c],['اسمع القصة الصحيحة، وردّد كل جملة بصوتك.',0]])};
 const storyBody=s=>{const o=S.tr[s[0]]||{w:'',s:'',c:''};
- return`<p class="story">${esc(s[2])}</p>
+ return`<h2>المطلوب منك</h2><div id="how">${writeSteps(s)}</div><p class="story">${esc(s[2])}</p>
  <label>ترجمتك بالإنجليزية<textarea id="tr" data-i="${s[0]}" dir="ltr" lang="en" rows="8" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off">${esc(o.w)}</textarea></label>
  <button class="${o.s?'':'go'}" data-a="scopy" data-i="${s[0]}">انسخ القصة وترجمتي</button><p id="sm" role="status"></p>
  <div id="after">${afterHTML(s)}</div>`};
@@ -1733,7 +1797,7 @@ const afterHTML=s=>{const o=S.tr[s[0]];if(!o?.s)return'';
 const tell=s=>{const l=s[3].split('\n').flatMap(sents),b=()=>[...document.querySelectorAll('.tell button')],go=n=>{b().forEach((x,i)=>x.classList.toggle('on',i===n));if(n<l.length)say(l[n],1,()=>go(n+1))};go(0)};
 function vSto(){
  const s=storyOf(story);
- app.innerHTML=`<div class="top sm"><div class="w"><h1>${esc(s[1])}</h1><p>اكتبها بالإنجليزية، ثم انسخها والصقها في المحادثة لأصححها.</p></div></div><div class="w box">${storyBody(s)}<button data-a="back">رجوع</button></div>${tabs()}`;
+ app.innerHTML=`<div class="top sm"><div class="w"><h1>${esc(s[1])}</h1><p>قصة تكتبها بالإنجليزية.</p></div></div><div class="w box">${storyBody(s)}<button data-a="back">رجوع</button></div>${tabs()}`;
 }
 // one turn of the race: a known sentence or word and two meanings
 const deal=()=>{const l=[...known(),...(S.ses.ids||[]).map(X)],o=l.filter(x=>!duel||x!==duel.x),x=o[Math.random()*o.length|0],y=near(x)[0]||l.find(z=>z.ar!==x.ar);duel={x,o:mix([x,y])}};
@@ -1787,7 +1851,7 @@ app.addEventListener('click',e=>{
  else if(a==='read'){hush();rtr=false;from=view;rid=i;view='read';draw();scrollTo(0,0)}
  else if(a==='rw'){const t=b.dataset.t,k=key(t),bx=document.getElementById('rdb'),nw=READS[rid-1].n.some(x=>x[0]===k)&&!guessed(rid,k);bx.querySelectorAll('.wd').forEach(y=>y.classList.toggle('on',y===b));bx.querySelector('.tw')?.remove();
   const p=document.createElement('div');p.className='tw rl';p.setAttribute('role','status');p.innerHTML=`<bdi class="en" lang="en">${esc(t)}</bdi> <span class="p2">${spell(t)}</span><p>${nw?'كلمة جديدة. خمّن معناها من القصة والرسم، ثم اختره أسفل الصفحة.':both(means(t)||'اسم')}</p>`;b.closest('.ln').after(p);say(t)}
- else if(a==='rg'){(S.rd[rid]||={d:'',g:{}}).g[v]=i;save();document.getElementById('rdb').innerHTML=readBody(rid);say(v)}
+ else if(a==='rg'){(S.rd[rid]||={d:'',g:{}}).g[v]=i;save();document.getElementById('rdb').innerHTML=readBody(rid);document.getElementById('how').innerHTML=readSteps(rid);say(v)}
  else if(a==='rtr'){rtr=!rtr;document.getElementById('rdb').innerHTML=readBody(rid);document.querySelector('[data-a=rtr]').focus()}
  else if(a==='rdone'){const o=S.rd[rid]||={d:'',g:{}};if(!o.d){o.d=dkey();READS[rid-1].n.forEach(x=>S.wm[x[0]]=1);S.days[dkey()]=(S.days[dkey()]||0)+1}save();hush();view=from;draw();scrollTo(0,0)}
  else if(a==='story'){hush();from=view;story=b.dataset.i;view='sto';draw();scrollTo(0,0)}
@@ -1796,7 +1860,7 @@ app.addEventListener('click',e=>{
   const say=(m,c)=>{sm.className='fb '+c;sm.textContent=m;sm.scrollIntoView({block:'nearest'})};
   if(!w){say('اكتب ترجمتك أولًا.','b');f.focus();return}
   const t=`قصة «${n}»\n${x}\n\nترجمتي:\n${w}`;
-  const o=S.tr[id];if(!o.s)o.d=dkey();if(o.s!==w){o.s=w;o.c=''}save();document.getElementById('after').innerHTML=afterHTML(y);
+  const o=S.tr[id];if(!o.s)o.d=dkey();if(o.s!==w){o.s=w;o.c=''}save();document.getElementById('after').innerHTML=afterHTML(y);document.getElementById('how').innerHTML=writeSteps(y);
   const nx=document.getElementById('nx');if(nx){nx.textContent='أنهِ الجلسة';nx.className='go';b.className=''}
   const ok=()=>say('نُسخت القصة وترجمتك. الصقها في المحادثة.','g');
   const no=()=>{const c=document.createElement('textarea');c.value=t;document.body.append(c);c.select();let k=false;try{k=document.execCommand('copy')}catch(e){}c.remove();k?ok():say('لم يسمح المتصفح بالنسخ. حدد النص وانسخه بيدك.','b')};
@@ -1824,7 +1888,7 @@ app.addEventListener('submit',e=>{e.preventDefault();
 });
 app.addEventListener('input',e=>{const t=e.target;if(t.id==='q'){q=t.value;document.getElementById('list').innerHTML=listHTML()}else if(t.id==='tr'){const k=t.dataset.i,o=S.tr[k];if(o)o.w=t.value;else S.tr[k]={w:t.value,s:'',c:'',d:''};if(!S.tr[k].s&&!t.value.trim())delete S.tr[k];save()}
  else if(t.id==='fx'){const y=storyOf(t.dataset.i),o=S.tr[y[0]],m=document.getElementById('fm'),v=t.value.trim(),c=/ترجمتي:/.test(v)?'':fixIn(v,y,o.s);m.className='';m.textContent='';if(!v)return;
-  if(c){o.c=c;save();const f=document.getElementById('after');f.innerHTML=afterHTML(y);f.scrollIntoView({block:'start'})}
+  if(c){o.c=c;save();const f=document.getElementById('after');f.innerHTML=afterHTML(y);document.getElementById('how').innerHTML=writeSteps(y);f.scrollIntoView({block:'start'})}
   else{m.className='fb b';m.textContent=/ترجمتي:/.test(v)?'هذه ترجمتك أنت. الصق ردّي الذي فيه القصة صحيحة.':'لم أجد فيه القصة الصحيحة. انسخ ردّي كاملًا والصقه.'}}else if(t.id==='ty')heard=t.value;else if(t.id==='fEn')form.en=t.value;else if(t.id==='fAr')form.ar=t.value;else if(t.id==='fPr')form.pr=t.value});
 app.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='q'&&filt==='real'){e.preventDefault();findReal()}});
 setInterval(()=>{const s=S.ses;if(view!=='ses'||!s||s.end||document.hidden)return;s.sec++;const t=document.getElementById('tm');if(t)t.textContent=left();if(s.sec%5===0)save()},1000);
