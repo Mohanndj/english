@@ -105,6 +105,7 @@ button:disabled{cursor:default}
 .nb{padding-bottom:84px}
 .fx .en{font-size:21px;line-height:2.1;text-align:left}.fx .en ins,.fx .en del{border-radius:6px;padding:1px 5px}del{color:var(--no);background:var(--nobg);text-decoration-thickness:2px}ins{color:var(--ok);background:var(--okbg);text-decoration:none;font-weight:700}ins .wd{min-height:0;padding:0;border:0;background:none;color:inherit;font:inherit;display:inline}ins u{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
 #after{display:grid;gap:14px}#after:empty,#sm:empty,#fm:empty{display:none}.tell{display:grid;gap:8px;direction:ltr}.tell button{display:flex;gap:12px;align-items:center;text-align:left;font-weight:400}.tell svg{flex:none}.tell .en{font-size:19px}.tell .on{background:var(--soft);border-color:var(--blue)}
+.rtx{direction:ltr;text-align:left;font-family:Andika,Verdana,sans-serif;font-size:23px;line-height:1.9;display:grid;gap:6px}#rdb{display:grid;gap:14px}#rdb svg{width:100%;height:auto;border-radius:18px;display:block}.rtx .nw{border-bottom:3px dotted var(--blue);border-radius:0}.rtx .wd.on{color:#101935}.rtx .tw{direction:rtl;font-family:inherit;font-size:18px;text-align:center;margin:0}.gs{display:grid;gap:8px}.gs>.en{font-size:24px;text-align:center}.gs .opts{grid-template-columns:repeat(3,1fr)}.gs p{text-align:center}.bub .rl{background:#e9eefc;color:#101a3a}.bub .rl .p2{color:#1f3f9e}
 .story{white-space:pre-line;font-size:21px;line-height:2}#tr{text-align:left;font-family:Andika,Verdana,sans-serif;font-size:19px;line-height:1.7}.ver{color:var(--mute);font-size:15px}
 nav{position:fixed;inset-inline:0;bottom:0;display:flex;background:var(--bg);border-top:1px solid var(--line);padding:6px max(12px,calc(50vw - 300px))}
 nav button{flex:1;border:0;border-radius:12px;font-weight:700;color:var(--mute)}nav [aria-current]{background:var(--soft);color:var(--ink)}
@@ -457,7 +458,54 @@ for|لأجل، لـ
 listening|الاستماع`.split('\n').map(r=>{const [w,ar]=r.split('|');return[key(w),{w,ar}]}));
 
 // short forms and the scenes' own words: explained inside the lesson, not listed in the table
-const MORE=Object.fromEntries(`yes|نعم
+const MORE=Object.fromEntries(`and|و
+but|لكن
+apple|تفاحة
+apples|تفاحات
+bag|حقيبة
+beep|صوت بوق السيارة
+big|كبير
+bird|طائر
+blue|أزرق
+book|كتاب
+box|صندوق
+car|سيارة
+cat|قطة
+every|كل
+father's|الذي للأب (my father's: الذي لأبي)
+fly|يطير
+give|يعطي
+grandfather|جدّ
+happy|سعيد
+has|عنده، يملك (مع he وshe وit)
+hot|حار
+key|مفتاح
+kitchen|مطبخ
+meow|مياو، صوت القطة
+milk|حليب
+moon|قمر
+moons|أقمار
+needs|يحتاج (مع he وshe وit)
+nest|عشّ الطائر
+night|ليل
+old|قديم، أو كبير السن
+poor|فقير
+rain|مطر
+shirt|قميص
+shoe|حذاء
+shoes|أحذية
+sings|يغرّد، ينشد
+sky|سماء
+small|صغير
+sugar|سكر
+sun|شمس
+sweet|حلو الطعم
+tree|شجرة
+tweet|صوت الطائر
+umbrella|مظلة
+under|تحت
+wait|ينتظر
+yes|نعم
 love|يحب
 loves|يحب (مع he وshe)
 doesn't|لا، قبل الفعل مع he وshe (اختصار does not)
@@ -678,7 +726,53 @@ We love tea.|نحن نحب الشاي.|are is
 They speak Arabic.|هم يتكلمون العربية.|are is`]}).map(([p,[t,why,w,l]])=>({p,t,why,w,items:l.split('\n').map((r,i)=>{const[e,ar,x]=r.split('|');return{id:'x'+p+i,en:e,ar,trap:x.split(' '),p}})}));
 const EXTRA={};SCENES.forEach(s=>s.l.forEach((l,i)=>EXTRA['r'+s.id+i]={id:'r'+s.id+i,...l,sc:s,i}));EARS.forEach(e=>EXTRA[e.id]=e);ERRS.forEach(k=>k.items.forEach(x=>EXTRA[x.id]=x));
 // how the words that no deck sentence spells are pronounced
-const SPELL=Object.fromEntries(`very|ڤِ-رِي
+const SPELL=Object.fromEntries(`and|أَنْدْ
+but|بَتْ
+apple|أَ-پِلْ
+apples|أَ-پِلْزْ
+bag|بَاقْ
+beep|بِيپْ
+big|بِقْ
+bird|بَرْدْ
+blue|بْلُو
+book|بُكْ
+box|بَاكْسْ
+car|كَارْ
+cat|كَاتْ
+every|إِڤْ-رِي
+father's|فَا-ذَرْزْ
+fly|فْلَايْ
+give|قِڤْ
+grandfather|قْرَانْدْ-فَا-ذَرْ
+happy|هَا-پِي
+has|هَازْ
+hot|هَاتْ
+key|كِي
+kitchen|كِتْ-شِنْ
+meow|مْيَاوْ
+moon|مُونْ
+moons|مُونْزْ
+needs|نِيدْزْ
+nest|نِسْتْ
+night|نَايْتْ
+old|أُولْدْ
+poor|پُورْ
+rain|رَيْنْ
+shirt|شَرْتْ
+shoe|شُو
+shoes|شُوزْ
+sings|سِنْقْزْ
+sky|سْكَايْ
+small|سْمُولْ
+sugar|شُ-قَرْ
+sun|سَنْ
+sweet|سْوِيتْ
+tree|تْرِي
+tweet|تْوِيتْ
+umbrella|أَمْ-بْرِ-لَ
+under|أَنْ-دَرْ
+wait|وَيْتْ
+very|ڤِ-رِي
 oranges|أُو-رِنْ-جِزْ
 any|إِ-نِي
 brothers|بْرَ-ذَرْزْ
@@ -737,14 +831,15 @@ const spell=s=>s.split(/\s+/).map(w=>SPELL[key(w)]||'؟').join(' ');
 // ---- state
 const KEY='english-v2',IV=[1,3,7,14,30,60,120],GOAL=1800,NEW=5,CAP=15;
 // the lesson's parts in their order: id, name, about how many minutes, and what the teacher says as it opens
-const PH=[['review','المراجعة',5,'نبدأ بما كدت تنساه. حاول أن تتذكره قبل أن تجيب، فهذه المحاولة هي التي تثبّته.'],
+const PH=[['review','المراجعة',4,'نبدأ بما كدت تنساه. حاول أن تتذكره قبل أن تجيب، فهذه المحاولة هي التي تثبّته.'],
 ['ear','السماع',5,'المتحدثون يدمجون الكلمات: I am تصير I\'m. اسمع ولا تقلق مما يفوتك، وسأعيده لك ببطء.'],
 ['learn','الجديد',3,'اسمع الجديد واحدة واحدة، ثم قل كلًّا منها بصوتك مرتين.'],
 ['drill','التمرين',2,'الآن استعملها من ذاكرتك.'],
-['fix','أخطاؤك',3,'اخترت لك هذه الجمل من أخطائك أنت، ومعها ما تتقنه حتى لا تنساه.'],
+['fix','أخطاؤك',2,'اخترت لك هذه الجمل من أخطائك أنت، ومعها ما تتقنه حتى لا تنساه.'],
 ['role','الكلام',3,'دورك الآن في مشهد اليوم: الرجل يكلّمك وأنت ترد عليه بصوتك.'],
 ['test','الاختبار',2,'نختبر الجديد بعد أن ابتعدت عنه قليلًا.'],
 ['race','سباق الدقيقة',1,'دقيقة واحدة بما تعرفه، لتفهم بسرعة دون أن تترجم في رأسك.'],
+['read','القراءة',3,'اقرأ القصة بنفسك على مهل. فيها كلمة جديدة أو كلمتان، فخمّن معناها من القصة والرسم، واجعل الترجمة آخر ما تلجأ إليه.'],
 ['story','القصة',5,'آخر خطوة: اكتب القصة بالإنجليزية، ثم انسخها لأصححها لك.']];
 const dkey=(n=0)=>{const t=new Date();t.setHours(12,0,0,0);t.setDate(t.getDate()+n);return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
 // stories to translate in writing, in the order of the lessons: each one gathers what came before it. [id, title, Arabic, English].
@@ -889,6 +984,194 @@ const PAST=[
 هذا أخي. اسمه عمر. هو طبيب. هو يحب الشاي، لكنه لا يحب القهوة.
 هذه أختي. اسمها سارة. هي ليست طبيبة، هي معلمة. هي لا تحب الشاي.
 وأنت، هل أنت معلم؟ هل تحب القهوة؟`,'']];
+// drawings for the reading stories, put together from small pieces. Each piece stands on its own point (0,0), the middle of its base
+const face=(y,r,mood)=>`<circle cx="${-r*.36}" cy="${y}" r="1.7"/><circle cx="${r*.36}" cy="${y}" r="1.7"/><path d="M${-r*.35} ${y+r*.42+(mood?3:0)}q${r*.35} ${mood?-r*.35:r*.38} ${r*.7} 0" fill="none" stroke="#2b2b2b" stroke-width="1.6" stroke-linecap="round"/>`;
+const ART={
+night:()=>`<rect width="320" height="180" fill="#25356b"/><rect y="146" width="320" height="34" fill="#2f5d50"/>${[[30,22],[90,38],[150,18],[205,44],[262,20],[298,58]].map(s=>`<circle cx="${s[0]}" cy="${s[1]}" r="1.8" fill="#ffe9a8"/>`).join('')}`,
+day:()=>'<rect width="320" height="180" fill="#bfe3f7"/><rect y="146" width="320" height="34" fill="#8cc97a"/>',
+grey:()=>`<rect width="320" height="180" fill="#b9c7d3"/><rect y="146" width="320" height="34" fill="#7fae78"/>`,
+room:()=>'<rect width="320" height="180" fill="#fbe9cf"/><rect y="146" width="320" height="34" fill="#d8a673"/><path d="M0 146h320" stroke="#b98755" stroke-width="3"/>',
+kitchen:()=>'<rect width="320" height="180" fill="#e6f2ee"/><path d="M0 40h320M0 72h320M0 104h320M40 0v146M88 0v146M136 0v146M184 0v146M232 0v146M280 0v146" stroke="#cfe3dc"/><rect y="146" width="320" height="34" fill="#c9b59a"/>',
+sun:()=>`${[0,45,90,135,180,225,270,315].map(a=>`<path d="M0-24v-9" transform="rotate(${a})" stroke="#f6b21b" stroke-width="4" stroke-linecap="round"/>`).join('')}<circle r="19" fill="#ffd34d"/>${face(-3,16)}`,
+moon:()=>`<circle r="19" fill="#fff3c4"/><circle cx="8" cy="-9" r="2.6" fill="#eadb9c"/><circle cx="-11" cy="9" r="2" fill="#eadb9c"/>${face(-2,15)}`,
+cloud:()=>'<path d="M-34 10a13 13 0 0 1 4-25 19 19 0 0 1 35-6 16 16 0 0 1 27 13 10 10 0 0 1-2 18z" fill="#f4f8fb"/>',
+rain:()=>`<g stroke="#4a8fd0" stroke-width="2.4" stroke-linecap="round">${[...Array(26)].map((_,i)=>`<path d="M${(i*47+13)%320} ${(i*31)%125+22}l-4 12"/>`).join('')}</g>`,
+door:()=>'<rect x="-27" y="-94" width="54" height="94" rx="3" fill="#6b4226"/><rect x="-22" y="-89" width="44" height="89" fill="#ffe2a3"/><path d="M-22-89L4-80V8L-22 0z" fill="#a5683a"/><circle cx="-2" cy="-38" r="2.6" fill="#ffd34d"/>',
+shut:()=>'<rect x="-27" y="-94" width="54" height="94" rx="3" fill="#6b4226"/><rect x="-22" y="-89" width="44" height="89" fill="#a5683a"/><rect x="-15" y="-80" width="30" height="30" rx="2" fill="#8d5630"/><rect x="-15" y="-42" width="30" height="32" rx="2" fill="#8d5630"/><circle cx="15" cy="-44" r="3" fill="#ffd34d"/>',
+lamp:()=>'<path d="M0-40v30" stroke="#7a5c3e" stroke-width="3"/><path d="M-16 6L-9-12H9L16 6z" fill="#ffcf5c"/>',
+boy:c=>`<g><path d="M-8-2v-20M8-2v-20" stroke="#33415c" stroke-width="9" stroke-linecap="round"/><path d="M-11 0h8M5 0h8" stroke="#5a3a22" stroke-width="6" stroke-linecap="round"/><path d="M-15-22q-1-30 15-30t15 30z" fill="${c||'#2f7fd1'}"/><path d="M-13-42q-9 8-8 18M13-42q9 8 8 18" stroke="#e8b48c" stroke-width="6" fill="none" stroke-linecap="round"/><circle cy="-66" r="17" fill="#f0c19b"/><path d="M-17-67q-1-19 17-19t17 19q-7-9-17-9t-17 9z" fill="#3a2618"/>${face(-65,16)}</g>`,
+man:c=>`<g><path d="M-19 0q1-66 19-66t19 66z" fill="#fbfbf7" stroke="#d9d5c8"/><path d="M-15-50q-10 12-9 26M15-50q10 12 9 26" stroke="#efece2" stroke-width="8" fill="none" stroke-linecap="round"/><circle cy="-78" r="17" fill="#e3ad84"/><path d="M-19-52q-5-24 1-36 6-12 18-12t18 12q6 12 1 36-8-6-7-26-12-9-24 0 1 20-7 26z" fill="${c||'#d8483f'}"/><path d="M-17-89q17-9 34 0" stroke="#222" stroke-width="4" fill="none"/>${face(-77,14)}<path d="M-9-68q9 12 18 0-1 11-9 11t-9-11z" fill="${c?'#e9e9e9':'#3a2618'}"/><path d="M-4-69q4 3 8 0" stroke="#2b2b2b" stroke-width="1.5" fill="none"/></g>`,
+cat:()=>`<path d="M20-8q18 0 14-24" stroke="#e8943a" stroke-width="7" fill="none" stroke-linecap="round"/><ellipse cy="-15" rx="21" ry="16" fill="#f0a24a"/><path d="M-32-52l3-17 12 8zM-4-52l-3-17-12 8z" fill="#e8943a"/><circle cx="-18" cy="-44" r="17" fill="#f0a24a"/><g transform="translate(-18 0)">${face(-46,16)}<path d="M-2-40h4l-2 3z" fill="#c4543c"/><path d="M-9-39l-13-2M-9-36l-13 2M9-39l13-2M9-36l13 2" stroke="#8a5420"/></g><path d="M-10-2h1M6-2h1" stroke="#e8943a" stroke-width="8" stroke-linecap="round"/>`,
+bird:c=>`<path d="M-24-14l-15-7 2 12z" fill="#2e75b5"/><ellipse cy="-15" rx="24" ry="15" fill="${c||'#4a9be0'}"/><circle cx="18" cy="-28" r="12" fill="${c||'#4a9be0'}"/><circle cx="21" cy="-30" r="2"/><path d="M29-29l12 4-12 3z" fill="#f5a623"/><path d="M-12-20q12 16 22-2z" fill="#2e75b5"/><path d="M-3-1v7M6-1v7" stroke="#f5a623" stroke-width="2.5"/>`,
+flying:()=>'<path d="M-24-14l-15-7 2 12z" fill="#2e75b5"/><ellipse cy="-15" rx="24" ry="13" fill="#4a9be0"/><path d="M-10-20q-14-30 4-38 6 18 16 36z" fill="#2e75b5"/><circle cx="20" cy="-24" r="11" fill="#4a9be0"/><circle cx="23" cy="-26" r="2"/><path d="M30-26l12 4-12 3z" fill="#f5a623"/>',
+notes:()=>'<g fill="#7a3fa8" stroke="#7a3fa8" stroke-width="2.5"><ellipse rx="5" ry="3.6"/><path d="M4 0v-20l12 4" fill="none"/><ellipse cx="26" cy="-14" rx="5" ry="3.6"/><path d="M30-14v-18" fill="none"/></g>',
+table:()=>'<path d="M-62 0v-34M62 0v-34" stroke="#8d5630" stroke-width="8"/><rect x="-74" y="-44" width="148" height="11" rx="3" fill="#a5683a"/>',
+cup:()=>'<path d="M15-20q15 0 12 11-3 8-14 6" stroke="#fff" stroke-width="5" fill="none"/><path d="M-17-26h34l-4 22q-1 4-6 4H-7q-5 0-6-4z" fill="#fff" stroke="#cfd6dd"/><ellipse cy="-26" rx="17" ry="4.5" fill="#a5561d"/>',
+steam:()=>'<path d="M-9 0q-6-8 0-15t0-14M3 0q-6-8 0-15t0-14M15 0q-6-8 0-15t0-14" stroke="#9aa9b5" stroke-width="3" fill="none" stroke-linecap="round"/>',
+sugar:()=>[[-13,0],[4,0],[-5,-14]].map(p=>`<g transform="translate(${p})"><rect x="-1" y="-14" width="15" height="14" rx="2" fill="#fff" stroke="#b9c3cc" stroke-width="1.5"/></g>`).join(''),
+umbrella:c=>`<path d="M0-62v60q0 7 7 7t7-6" stroke="#5a3a22" stroke-width="3.6" fill="none" stroke-linecap="round"/><path d="M-46-44q4-38 46-38t46 38q-8-8-15 0-8-8-16 0-8-8-15 0-8-8-15 0-8-8-16 0-7-8-15 0z" fill="${c||'#d8483f'}"/><path d="M0-82v-7" stroke="#5a3a22" stroke-width="3"/>`,
+apple:()=>'<path d="M0-21q-5-4-11-1-9 5-5 15 4 8 10 7 6-1 12 0 6 1 10-7 4-10-5-15-6-3-11 1z" fill="#d8342f"/><path d="M0-20q0-6 3-9" stroke="#5a3a22" stroke-width="2.4" fill="none"/><path d="M3-24q7-7 12-3-5 6-12 3z" fill="#4e9a3c"/>',
+shoe:()=>'<path d="M-24-22q6 4 14 1 8 9 22 11 13 2 12 8H-24z" fill="#2f7fd1"/><rect x="-25" y="-4" width="51" height="5" rx="2" fill="#fff" stroke="#c5ccd3"/><path d="M-6-18l6-5M0-14l6-5" stroke="#fff" stroke-width="2.4"/>',
+box:()=>'<rect x="-34" y="-42" width="68" height="42" fill="#c99355"/><rect x="-38" y="-52" width="76" height="13" fill="#b67f43"/><path d="M-6-52h12v52H-6z" fill="#e6c08c"/>',
+boxopen:()=>'<path d="M-34-42l-19-12 18-9 9 14zM34-42l19-12-18-9-9 14z" fill="#b67f43"/><rect x="-34" y="-46" width="68" height="46" fill="#c99355"/><path d="M-34-46h68" stroke="#8d6030" stroke-width="4"/>',
+bag:c=>`<path d="M-16-64q0-20 16-20t16 20" stroke="#5a3a22" stroke-width="6" fill="none"/><rect x="-36" y="-66" width="72" height="66" rx="13" fill="${c||'#2e8b6f'}"/><rect x="-24" y="-34" width="48" height="25" rx="6" fill="#ffffff55"/><path d="M-36-48h72" stroke="#ffffff88" stroke-width="3"/>`,
+book:()=>'<path d="M0-6q-24-13-52-6v-52q28-8 52 6 24-14 52-6v52q-28-7-52 6z" fill="#fff" stroke="#8b5fbf" stroke-width="4"/><path d="M0-6v-52" stroke="#c9b3e3" stroke-width="2"/><path d="M12-46h28M12-36h28M12-26h20" stroke="#c9b3e3" stroke-width="3"/><g transform="translate(-18 -16) scale(.55)"><path d="M-32-52l3-17 12 8zM-4-52l-3-17-12 8z" fill="#e8943a"/><ellipse cx="-6" cy="-12" rx="19" ry="12" fill="#f0a24a"/><circle cx="-18" cy="-44" r="17" fill="#f0a24a"/><circle cx="-24" cy="-46" r="2"/><circle cx="-12" cy="-46" r="2"/></g>',
+car:()=>'<path d="M-56-14q-2-18 14-20l10-20q3-6 10-6h32q7 0 11 6l11 19q20 2 19 21z" fill="#c25a3c"/><path d="M-26-36l8-16h16v16zM4-36v-16h15l9 16z" fill="#d6ecf7"/><path d="M-10-24h9M20-24h9" stroke="#8c3b24" stroke-width="3"/><path d="M-40-20l9 7M36-9l8-9" stroke="#8c3b24" stroke-width="2"/><rect x="-60" y="-16" width="116" height="7" rx="3" fill="#8f9aa5"/><circle cx="-32" cy="-8" r="11" fill="#333"/><circle cx="-32" cy="-8" r="4.5" fill="#ccc"/><circle cx="32" cy="-8" r="11" fill="#333"/><circle cx="32" cy="-8" r="4.5" fill="#ccc"/><circle cx="50" cy="-23" r="4.5" fill="#ffe28a"/>',
+key:()=>'<g fill="none" stroke="#d9a514" stroke-width="6"><circle cx="-16" cy="-9" r="8"/><path d="M-8-9h32M14-9v9M22-9v7"/></g>',
+tree:()=>'<path d="M-8 0q4-26 0-52h16q-4 26 0 52z" fill="#8d5630"/><circle cy="-84" r="34" fill="#4e9a3c"/><circle cx="-24" cy="-64" r="23" fill="#5aab46"/><circle cx="25" cy="-65" r="23" fill="#459036"/>',
+sapling:()=>'<path d="M0 0v-30" stroke="#8d5630" stroke-width="4"/><ellipse cx="-8" cy="-30" rx="9" ry="5" transform="rotate(28 -8 -30)" fill="#5aab46"/><ellipse cx="8" cy="-34" rx="9" ry="5" transform="rotate(-28 8 -34)" fill="#4e9a3c"/><ellipse cy="-41" rx="5" ry="9" fill="#5aab46"/><path d="M-16 1q16-9 32 0z" fill="#8a5a36"/>',
+can:()=>'<path d="M-4-20l-16-8" stroke="#2f7fd1" stroke-width="5"/><rect x="-8" y="-26" width="25" height="26" rx="4" fill="#2f7fd1"/><path d="M17-22q13 2 0 17" stroke="#2f7fd1" stroke-width="4" fill="none"/><path d="M-24-24l-5 12M-20-22l-3 13" stroke="#4a8fd0" stroke-width="2.4"/>',
+shelf:()=>'<rect x="-60" y="-4" width="120" height="7" fill="#a5683a"/>',
+counter:()=>'<rect x="-80" y="-50" width="160" height="50" fill="#d6b48a"/><rect x="-85" y="-58" width="170" height="10" rx="3" fill="#8d6b4a"/><path d="M-27-48v48M27-48v48" stroke="#b08c60" stroke-width="2"/><path d="M-60-26h12M-6-26h12M46-26h12" stroke="#8d6b4a" stroke-width="4"/>',
+pot:()=>'<rect x="-20" y="-22" width="40" height="22" rx="5" fill="#7b8794"/><path d="M-23-22h46M-28-14h8M20-14h8" stroke="#55606b" stroke-width="4"/>',
+bread:()=>'<path d="M-24 0q-6-22 24-22t24 22z" fill="#d99a4e"/><path d="M-10-17l5 8M2-19l5 8M13-15l4 7" stroke="#b87732" stroke-width="2.6"/>',
+milk:()=>'<path d="M-11-32h22l-2 32H-9z" fill="#ffffff" stroke="#a9bcc9" stroke-width="2"/><path d="M-10-25h20" stroke="#dbe6ee" stroke-width="2"/>',
+dish:()=>'<ellipse cy="-4" rx="42" ry="8" fill="#fff" stroke="#c5ccd3"/><path d="M-28-6q4-17 28-17t28 17z" fill="#fff7e0" stroke="#e8d9a8"/><path d="M-14-16q5-14 20-11 12 4 7 13-9 7-27-2z" fill="#c9793a"/><path d="M17-22l12-8" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/>',
+shirt:c=>`<path d="M-14-58l-24 14 9 17 9-5v32h40v-32l9 5 9-17-24-14q-14 11-28 0z" fill="${c||'#2f7fd1'}"/><path d="M0-50v48" stroke="#ffffff88" stroke-width="2"/><circle cx="4" cy="-38" r="1.6" fill="#fff"/><circle cx="4" cy="-24" r="1.6" fill="#fff"/><circle cx="4" cy="-10" r="1.6" fill="#fff"/>`,
+nest:()=>'<path d="M-30-16h60q-3 20-30 20t-30-20z" fill="#a9743d"/><path d="M-30-14l50 10M-24-4l48-10M-27-9h54" stroke="#7c5226" stroke-width="2"/>',
+house:()=>'<path d="M-50 0v-60h100V0z" fill="#f4dcb4"/><path d="M-60-58L0-98l60 40z" fill="#b5533c"/><rect x="-12" y="-36" width="24" height="36" fill="#8d5630"/><rect x="-40" y="-46" width="20" height="18" fill="#bfe3f7" stroke="#fff" stroke-width="2"/><rect x="20" y="-46" width="20" height="18" fill="#bfe3f7" stroke="#fff" stroke-width="2"/>'};
+// "piece x y size colour; ..." -> a picture; a minus size turns the piece the other way
+const pic=s=>`<svg viewBox="0 0 320 180" aria-hidden="true">${s.split(';').map(p=>{const[n,x,y,z,c]=p.trim().split(/\s+/),k=+z||1;return x===undefined?ART[n]():`<g transform="translate(${x} ${y}) scale(${k} ${Math.abs(k)})">${ART[n](c)}</g>`}).join('')}</svg>`;
+// stories to read, one a day, by number (the first is 1): title, its Arabic, two pictures, the new words with three meanings (the first is right), and the lines.
+// Each holds only words of the lessons and of the stories before it, besides its new ones. The number is what he calls a story by: append only
+const READS=[{t:"The Cat",ta:"القطة",p:["night;house 90 150 1.1;moon 270 38;cat 215 158", "room;shut 270 148 1.1;boy 110 160 1.2 #7a3fa8;cat 190 162"],n:[["cat",["قطة","باب","بيت"]]],l:`I am at home. The door is open.|أنا في البيت. الباب مفتوح.
+It is cold.|الجو بارد.
+A cat is at the door. “Meow!”|قطة عند الباب. «مياو!»
+Good evening, cat. Are you cold?|مساء الخير يا قطة. هل أنت بردانة؟
+You are not late. My home is your home.|لم تتأخري. بيتي بيتك.
+I love my cat.|أنا أحب قطتي.`},
+{t:"My Tea",ta:"شايي",p:["room;table 160 164 1.2;cup 130 111 1.2;steam 126 74;sugar 200 111 1.1", "room;boy 70 162 1.2 #2f7fd1;table 165 164 1;cup 160 120 1.3;boy 265 162 1.2 #2e8b6f"],n:[["sugar",["سكر","ماء","قهوة"]],["sweet",["حلو","بارد","غالٍ"]]],l:`Good morning. My tea is ready.|صباح الخير. شايي جاهز.
+But my tea is not good. It is not sweet.|لكن شايي ليس طيبًا. هو ليس حلوًا.
+This is sugar.|هذا سكر.
+Sugar, sugar, sugar!|سكر، سكر، سكر!
+My tea is sweet!|شايي حلو!
+Ali is here. He is my brother. He loves sweet tea.|علي هنا. هو أخي. هو يحب الشاي الحلو.
+No, Ali! This is my tea, not your tea.|لا يا علي! هذا شايي، ليس شايك.`},
+{t:"The Umbrella",ta:"المظلة",p:["grey;rain;door 245 150;boy 150 160 1.1 #2f7fd1;cloud 70 38;cloud 170 30 .8", "grey;cloud 60 36;cloud 250 32;rain;umbrella 158 128 1.45;boy 132 164 1 #2f7fd1;boy 186 164 1 #2e8b6f"],n:[["rain",["مطر","ثلج","ضجيج"]],["umbrella",["مظلة","باب","كوب"]]],l:`I am at the door. It is cold.|أنا عند الباب. الجو بارد.
+Rain! Water, water, water!|مطر! ماء، ماء، ماء!
+I don't like rain. I need my umbrella.|لا أحب المطر. أحتاج مظلتي.
+But my umbrella is not here.|لكن مظلتي ليست هنا.
+Ali is my friend. “Do you want my umbrella?”|علي صديقي. «هل تريد مظلتي؟»
+Thank you, Ali. We are ready.|شكرًا يا علي. نحن جاهزان.
+Good morning, rain!|صباح الخير يا مطر!`},
+{t:"The Bird",ta:"الطائر",p:["day;sun 284 32 .8;shut 80 150 1.1;bird 190 146 1.2;notes 222 96 .8", "day;sun 40 38;boy 110 162 1.2 #2e8b6f;bird 210 146 1.2;notes 250 92"],n:[["bird",["طائر","أخ","قطة"]],["sings",["يغرّد","ينام","يتأخر"]]],l:`Good morning. A bird is at my door.|صباح الخير. طائر عند بابي.
+It sings, “Tweet, tweet!”|يغرّد: «تويت، تويت!»
+My brother is not ready. He doesn't like noise.|أخي ليس جاهزًا. هو لا يحب الضجيج.
+The bird sings and sings.|الطائر يغرّد ويغرّد.
+My brother is ready! He is not late.|أخي جاهز! هو ليس متأخرًا.
+Thank you, bird. You are a good friend.|شكرًا يا طائر. أنت صديق طيب.`},
+{t:"Five Apples",ta:"خمس تفاحات",p:["room;table 160 164 1.6;apple 80 93 1.1;apple 120 93 1.1;apple 160 93 1.1;apple 200 93 1.1;apple 240 93 1.1", "room;boy 80 162 1.2 #7a3fa8;boy 245 162 1.2 #2e8b6f;apple 226 122;table 162 166 .8;apple 128 131 .8;apple 150 131 .8;apple 172 131 .8;apple 194 131 .8"],n:[["have",["عندي","أريد","أحب"]],["apples",["تفاحات","كتب","أصدقاء"]]],l:`I have five apples.|عندي خمس تفاحات.
+One, two, three, four, five.|واحدة، اثنتان، ثلاث، أربع، خمس.
+My friend Ali is here. He loves apples.|صديقي علي هنا. هو يحب التفاح.
+“Ali, do you want one apple?”|«يا علي، هل تريد تفاحة واحدة؟»
+“No, I want four apples!”|«لا، أريد أربع تفاحات!»
+“No, Ali. One!”|«لا يا علي. واحدة!»
+“Thank you!”|«شكرًا!»
+I have four apples. One, two, three, four.|عندي أربع تفاحات. واحدة، اثنتان، ثلاث، أربع.`},
+{t:"Two Moons",ta:"قمران",p:["night;moon 240 44 1.3;boy 90 162 1.1 #7a3fa8;boy 146 162 .9 #2e8b6f", "night;moon 250 48 1.5;house 100 152 1.1"],n:[["night",["ليل","صباح","مطر"]],["moon",["قمر","باب","طائر"]]],l:`It is late. It is night.|الوقت متأخر. إنه الليل.
+My brother Ali is at the door. “What's this?”|أخي علي عند الباب. «ما هذا؟»
+“This is the moon.”|«هذا هو القمر.»
+“I want two moons!”|«أريد قمرين!»
+“No, Ali. We have one moon.”|«لا يا علي. عندنا قمر واحد.»
+“I love the moon. The moon is my friend.”|«أنا أحب القمر. القمر صديقي.»
+Good night, moon. Good night, Ali.|تصبح على خير يا قمر. تصبح على خير يا علي.`},
+{t:"My Shoe",ta:"حذائي",p:["room;boy 95 162 1.2 #2f7fd1;shoe 200 160 1.3", "room;cat 110 160 1.2;shoe 200 162 1.3;shoe 262 162 1.3"],n:[["shoe",["حذاء","تفاحة","مظلة"]],["has",["عنده","يريد","يحتاج"]]],l:`I'm late! I have one shoe.|أنا متأخر! عندي فردة حذاء واحدة.
+I need two shoes.|أحتاج فردتين.
+“Ali, do you have my shoe?” “No, I'm sorry.”|«يا علي، هل عندك حذائي؟» «لا، أنا آسف.»
+My cat is here. What's this?|قطتي هنا. ما هذا؟
+My cat has my shoe!|حذائي عند قطتي!
+“Excuse me, cat. This is my shoe, please.”|«لو سمحتِ يا قطة. هذا حذائي من فضلك.»
+I have two shoes. I'm ready. Goodbye, cat!|عندي الفردتان. أنا جاهز. مع السلامة يا قطة!`},
+{t:"The Box",ta:"الصندوق",p:["room;box 215 162 1.4;boy 90 162 1.2 #7a3fa8", "room;umbrella 215 116 1.1;boxopen 215 164 1.4;boy 90 162 1.2 #7a3fa8"],n:[["box",["صندوق","حذاء","بيت"]],["in",["في","من","مع"]]],l:`Good morning. I have a box from my friend Ali.|صباح الخير. عندي صندوق من صديقي علي.
+What's in the box?|ماذا في الصندوق؟
+Is a cat in the box? No.|هل في الصندوق قطة؟ لا.
+Is a shoe in the box? No.|هل في الصندوق حذاء؟ لا.
+The box is open. An umbrella is in the box!|الصندوق مفتوح. في الصندوق مظلة!
+Thank you, Ali! I need this umbrella.|شكرًا يا علي! أحتاج هذه المظلة.
+Rain, rain, I'm ready!|يا مطر، يا مطر، أنا جاهز!`},
+{t:"The Big Bag",ta:"الحقيبة الكبيرة",p:["day;boy 90 162 1.1 #c25a3c;bag 200 164 1.6", "day;boy 70 162 1.1 #c25a3c;boy 262 162 1.1 #2f7fd1;bag 150 164 1.2;sugar 208 166 1"],n:[["big",["كبير","بارد","متأخر"]],["bag",["حقيبة","قطة","قمر"]]],l:`This is my friend Sami. He has a bag.|هذا صديقي سامي. عنده حقيبة.
+It is a big bag. It is a big, big bag!|هي حقيبة كبيرة. هي حقيبة كبيرة جدًا!
+“Can you help me, please?”|«هل يمكنك مساعدتي من فضلك؟»
+“Yes, I can help you.”|«نعم، يمكنني مساعدتك.»
+“Thank you.” “You're welcome. What's in the bag?”|«شكرًا لك.» «عفوًا. ماذا في الحقيبة؟»
+“Sugar!”|«سكر!»
+Sami loves sweet tea.|سامي يحب الشاي الحلو.`},
+{t:"John's Book",ta:"كتاب جون",p:["room;book 160 154 1.9", "room;boy 70 162 1.2 #7a3fa8;boy 250 162 1.2 #2f7fd1;book 160 156 1"],n:[["book",["كتاب","باب","شاي"]],["happy",["سعيد","متأخر","مشغول"]]],l:`John is from London. He is my friend.|جون من لندن. هو صديقي.
+He doesn't speak Arabic. He is learning Arabic.|هو لا يتكلم العربية. هو يتعلم العربية.
+He has a big book. A cat is in the book.|عنده كتاب كبير. في الكتاب قطة.
+“How do you say this in Arabic?”|«كيف تقول هذه بالعربية؟»
+I say it slowly. John can say it!|أقولها ببطء. جون يستطيع أن يقولها!
+John is happy. I am happy. My cat is happy!|جون سعيد. أنا سعيد. قطتي سعيدة!`},
+{t:"My Father's Car",ta:"سيارة أبي",p:["day;car 180 160 1.5;man 50 162 1.1", "day;sun 275 36;car 110 160 1.2;man 215 164 1.1;boy 270 164 1 #2f7fd1"],n:[["car",["سيارة","كتاب","حقيبة"]],["old",["قديم أو كبير السن","حلو","مفتوح"]]],l:`My father has a car.|عند أبي سيارة.
+It is an old car. My father is old, and the car is old.|هي سيارة قديمة. أبي كبير السن، والسيارة قديمة.
+“Father, do you want a nice car?”|«يا أبي، هل تريد سيارة لطيفة؟»
+“No, my son. I love this car. It is my friend.”|«لا يا بني. أحب هذه السيارة. هي صديقتي.»
+“Good morning, car. Are you ready?”|«صباح الخير يا سيارة. هل أنت جاهزة؟»
+“Beep, beep!” The old car is ready!|«بيب، بيب!» السيارة القديمة جاهزة!
+My father is happy.|أبي سعيد.`},
+{t:"The Key",ta:"المفتاح",p:["day;house 250 150 1.1;shut 250 150 .55;man 130 162 1.1;boy 70 162 1 #2f7fd1", "room;door 280 148 1;cat 150 142 1.4;key 160 170 1.5"],n:[["key",["مفتاح","تفاحة","صديق"]],["under",["تحت","عند","مع"]]],l:`My father is at the door. The door is not open.|أبي عند الباب. الباب ليس مفتوحًا.
+“My son, do you have the key?”|«يا بني، هل عندك المفتاح؟»
+“No, I'm sorry. I don't have the key.”|«لا، أنا آسف. ليس عندي المفتاح.»
+My brother doesn't have the key.|أخي ليس عنده المفتاح.
+Is it in the bag? No. Is it under the car? No.|هل هو في الحقيبة؟ لا. هل هو تحت السيارة؟ لا.
+What's this? The key is under the cat!|ما هذا؟ المفتاح تحت القطة!
+The door is open. My father is happy.|الباب مفتوح. أبي سعيد.`},
+{t:"Friday",ta:"الجمعة",p:["night;house 230 150 1.1;man 120 162 1 #f3f3f3;car 45 170 .6", "room;man 80 164 1.2 #f3f3f3;table 180 166 .9;cup 155 126;apple 190 126;apple 215 126;boy 275 164 1.1 #2f7fd1"],n:[["grandfather",["جدّ","أخ","جار"]],["every",["كل","بعد","ليس"]]],l:`Today is Friday. My father and I are in the car.|اليوم الجمعة. أبي وأنا في السيارة.
+My grandfather is at the door. He is my father's father.|جدي عند الباب. هو والد أبي.
+He is old, but he is happy. “Good evening, my son!”|هو كبير السن، لكنه سعيد. «مساء الخير يا بني!»
+He has sweet tea and apples.|عنده شاي حلو وتفاح.
+“What time is it?” “It is ten. It is late!”|«كم الساعة؟» «العاشرة. الوقت متأخر!»
+“Goodbye, grandfather. See you Friday!”|«مع السلامة يا جدي. أراك الجمعة!»
+We see my grandfather every Friday. I love every Friday!|نرى جدي كل جمعة. أحب كل جمعة!`},
+{t:"The Small Tree",ta:"الشجرة الصغيرة",p:["day;sun 275 38;boy 90 162 1.1 #2e8b6f;sapling 190 156 1.2;can 145 118 1", "day;tree 235 156 1.25;sapling 160 162;man 100 164 1;boy 45 164 .9 #2e8b6f"],n:[["tree",["شجرة","سيارة","مظلة"]],["small",["صغير","قديم","سعيد"]]],l:`Today is Sunday. I have a tree.|اليوم الأحد. عندي شجرة.
+My tree is not big. It is small.|شجرتي ليست كبيرة. هي صغيرة.
+A tree needs water. Monday, water. Tuesday, water. Wednesday, water.|الشجرة تحتاج ماءً. الاثنين ماء. الثلاثاء ماء. الأربعاء ماء.
+“Father, is my tree big now?”|«يا أبي، هل شجرتي كبيرة الآن؟»
+“No, my son. The tree is small, and you are small.”|«لا يا بني. الشجرة صغيرة، وأنت صغير.»
+“See this big tree? It is old. Your tree is not old.”|«أترى هذه الشجرة الكبيرة؟ هي قديمة. شجرتك ليست قديمة.»
+Good night, small tree. See you tomorrow!|تصبحين على خير يا شجرة صغيرة. أراك غدًا!`},
+{t:"The Sun and the Moon",ta:"الشمس والقمر",p:["day;sun 160 62 1.9;cloud 50 50;cloud 275 60 .8", "day;sun 95 70 1.6;moon 225 70 1.6;tree 160 162 .6"],n:[["sun",["شمس","شجرة","ليل"]],["sky",["سماء","صندوق","سيارة"]]],l:`Good morning! The sun is in the sky.|صباح الخير! الشمس في السماء.
+“Hello, sun. Are you happy?”|«مرحبًا يا شمس. هل أنت سعيدة؟»
+“No. I want to see my friend, the moon.”|«لا. أريد أن أرى صديقي القمر.»
+Good evening! The moon is in the sky.|مساء الخير! القمر في السماء.
+“Hello, moon. Are you happy?” “No. I want to see the sun.”|«مرحبًا يا قمر. هل أنت سعيد؟» «لا. أريد أن أرى الشمس.»
+Today is Thursday. It is not night, but the moon is here!|اليوم الخميس. ليس ليلًا، لكن القمر هنا!
+The sun and the moon are in the sky. Now they are happy.|الشمس والقمر في السماء. الآن هما سعيدان.`},
+{t:"The Hungry Cat",ta:"القطة الجائعة",p:["kitchen;counter 160 160 1.4;bread 100 79 1.2;pot 215 79 1.3;cat 60 172 .8", "kitchen;milk 215 160 1.7;cat 130 162 1.3"],n:[["kitchen",["مطبخ","سماء","سيارة"]],["milk",["حليب","أرز","مطر"]]],l:`My cat is hungry. It is in the kitchen.|قطتي جائعة. هي في المطبخ.
+The bread is in the kitchen. The rice is in the kitchen.|الخبز في المطبخ. الأرز في المطبخ.
+“Do you want bread, cat?” No.|«هل تريدين خبزًا يا قطة؟» لا.
+“Do you want rice?” No. “Do you want tea?” No, no, no!|«هل تريدين أرزًا؟» لا. «هل تريدين شايًا؟» لا، لا، لا!
+“I know! You want milk.”|«عرفت! تريدين حليبًا.»
+The cat loves cold milk. “Meow!”|القطة تحب الحليب البارد. «مياو!»
+Now my cat is happy. You're welcome, cat!|الآن قطتي سعيدة. عفوًا يا قطة!`},
+{t:"Hot, Hot, Hot!",ta:"حار، حار، حار!",p:["room;table 160 166 1.4;dish 160 105 1.4;steam 154 62;boy 40 164 1.2 #c25a3c", "room;boy 90 164 1.3 #c25a3c;table 210 166 1.1;dish 210 118 1.1"],n:[["hot",["حار","بارد","صغير"]],["wait",["ينتظر","يتكلم","يساعد"]]],l:`Sami is hungry. The chicken and rice are ready.|سامي جائع. الدجاج والأرز جاهزان.
+“Is it cold?” “No, Sami. It is hot! Please wait.”|«هل هو بارد؟» «لا يا سامي. هو حار! انتظر من فضلك.»
+But Sami doesn't wait.|لكن سامي لا ينتظر.
+“Hot, hot, hot! Water, please!”|«حار، حار، حار! ماء من فضلك!»
+“I'm sorry, father. Now I can wait.”|«أنا آسف يا أبي. الآن يمكنني أن أنتظر.»
+Sami and his father wait. One, two, three. The rice is not hot now.|سامي وأبوه ينتظران. واحد، اثنان، ثلاثة. الأرز ليس حارًا الآن.
+Sami is happy. He loves chicken and rice.|سامي سعيد. هو يحب الدجاج والأرز.`},
+{t:"The Blue Shirt",ta:"القميص الأزرق",p:["room;shirt 150 150 1.9 #c25a3c;shirt 262 150 .9 #2f7fd1;boy 48 164 1.1 #2e8b6f", "day;sun 270 40;boy 160 166 1.5 #2f7fd1"],n:[["shirt",["قميص","كتاب","مفتاح"]],["blue",["أزرق","كبير","غالٍ"]]],l:`Ali needs a shirt for Friday.|علي يحتاج قميصًا ليوم الجمعة.
+“How much is this shirt, please?” “It is ten.”|«بكم هذا القميص من فضلك؟» «بعشرة.»
+The shirt is cheap, but it is too big for Ali!|القميص رخيص، لكنه كبير جدًا على علي!
+“Do you have a small one?” “Yes. This one is small. It is blue.”|«هل عندك واحد صغير؟» «نعم. هذا صغير. هو أزرق.»
+“Blue! I love it. The sky is blue.”|«أزرق! أحبه. السماء زرقاء.»
+“I want this one. Can I pay by card?”|«أريد هذا. هل أدفع بالبطاقة؟»
+Today is Friday. Ali is happy in his blue shirt.|اليوم الجمعة. علي سعيد بقميصه الأزرق.`},
+{t:"The Bread",ta:"الخبز",p:["day;house 250 150 1.1;man 210 164 1 #f3f3f3;bag 75 160 1.1", "day;man 215 164 1.15 #f3f3f3;bag 160 162 .8;boy 95 164 1.2 #2f7fd1"],n:[["poor",["فقير","سعيد","مشغول"]],["give",["يعطي","يأخذ","ينتظر"]]],l:`We have a neighbor. He is old, and he is poor.|لنا جار. هو كبير السن، وهو فقير.
+He doesn't have money. He doesn't have bread.|ليس عنده مال. ليس عنده خبز.
+My father has a bag. Bread, rice, and milk are in the bag.|عند أبي حقيبة. في الحقيبة خبز وأرز وحليب.
+“Give this bag to the neighbor, my son.”|«أعطِ هذه الحقيبة للجار يا بني.»
+I give the bag to the neighbor.|أعطي الحقيبة للجار.
+“Is this for me? Thank you, my son!”|«هل هذه لي؟ شكرًا لك يا بني!»
+He is happy, and I am happy.|هو سعيد، وأنا سعيد.`},
+{t:"The Lost Bird",ta:"الطائر التائه",p:["day;car 70 164 .9;tree 262 156 1.1;bird 180 160 1", "day;tree 200 170 1.6;nest 200 82 1.1;bird 200 68 1;flying 80 60 1"],n:[["nest",["عشّ","مطبخ","كتاب"]],["fly",["يطير","يدفع","يتكلم"]]],l:`A small bird is lost. “Where is my home?”|طائر صغير تائه. «أين بيتي؟»
+“Is your home in the car?” “No.”|«هل بيتك في السيارة؟» «لا.»
+“Is your home in the kitchen?” “No. It is in a tree.”|«هل بيتك في المطبخ؟» «لا. هو في شجرة.»
+“I see a big tree. Go straight. It is not far.”|«أرى شجرة كبيرة. اذهب مستقيمًا. ليست بعيدة.»
+“Thank you! I can fly, fly, fly!” The bird is in the sky now.|«شكرًا! أستطيع أن أطير وأطير وأطير!» الطائر في السماء الآن.
+A nest is in the tree. A big bird is in the nest.|في الشجرة عش. في العش طائر كبير.
+“This is my nest! My father is here. I am home!”|«هذا عشي! أبي هنا. أنا في البيت!»`}].map(r=>({...r,l:r.l.split('\n').map(x=>x.split('|'))}));
 const storyOf=id=>[...STORIES,...PAST].find(s=>s[0]===id);
 const sents=s=>s.replace(/^- /,'').split(/(?<=[.?!])\s+/).filter(Boolean),slug=s=>words(s).map(key).join('-');
 const TOLD=new Set([...STORIES.flatMap(s=>s[3].split('\n')).flatMap(sents),...ERRS.flatMap(k=>k.items.map(x=>x.en))]);
@@ -1012,9 +1295,9 @@ const realHTML=()=>{const g=REAL.map(k=>({t:k.t,l:k.l.filter(x=>hit(x.en,x.ar))}
  <details><summary>مصدر التسجيلات</summary><p>صوت المعلم الأمريكي <bdi lang="en">Charles Kelly</bdi> من <bdi lang="en">www.manythings.org/tatoeba</bdi>، برخصة <a href="https://creativecommons.org/licenses/by-nc-nd/3.0/" lang="en"><bdi>CC BY-NC-ND 3.0</bdi></a>. والجمل من <bdi lang="en">tatoeba.org</bdi> برخصة <a href="https://creativecommons.org/licenses/by/2.0/fr/" lang="en"><bdi>CC BY 2.0 FR</bdi></a>.</p></details>`};
 
 // what each published version brought, newest first; the first line is the version now
-const VERS=['في خطوة السماع من درس اليوم جملتان بصوت رجل أمريكي حقيقي، تسمعهما وتختار معناهما. ومع كل كلمة وجملة تتعلمها زر «متحدث حقيقي»','كل كلمة جديدة في جملة الدرس يظهر معناها تحتها، وإن ضغطت أي كلمة رأيت معناها. وفي «الجدول» قسم «متحدث حقيقي»: تكتب كلمة إنجليزية فتسمعها في جمل بصوت رجل أمريكي، صوتًا بلا صور، زيادةً لمن أراد','التطبيق صار الأستاذ: درس واحد يقودك كل يوم في السماع والكلام والقراءة والكتابة، ولا يتجاوز نصف ساعة','القصة في الجلسة وحدها بلا تبويب، وما كتبته في «الجدول»','القصة ضمن الجلسة، وتلوين الأخطاء من التصحيح، وسماع القصة بعد كتابتها','القصص، ورقم الإصدار','تصحيح تشكيل النطق على المسموع','صفحة «الجدول» جمعت المحفوظات والكلمات','جدول الكلمات','النطق الطبيعي للجمل، وتقطيعها كلمة كلمة','صوت رجل لكل كلمة وجملة','أول إصدار'];
+const VERS=['في درس كل يوم قصة قصيرة تقرؤها، لها رقم ورسوم، وفيها كلمة أو كلمتان جديدتان تخمّن معناهما من القصة، والترجمة مخفية حتى تطلبها. وما قرأته في «الجدول»','في خطوة السماع من درس اليوم جملتان بصوت رجل أمريكي حقيقي، تسمعهما وتختار معناهما. ومع كل كلمة وجملة تتعلمها زر «متحدث حقيقي»','كل كلمة جديدة في جملة الدرس يظهر معناها تحتها، وإن ضغطت أي كلمة رأيت معناها. وفي «الجدول» قسم «متحدث حقيقي»: تكتب كلمة إنجليزية فتسمعها في جمل بصوت رجل أمريكي، صوتًا بلا صور، زيادةً لمن أراد','التطبيق صار الأستاذ: درس واحد يقودك كل يوم في السماع والكلام والقراءة والكتابة، ولا يتجاوز نصف ساعة','القصة في الجلسة وحدها بلا تبويب، وما كتبته في «الجدول»','القصة ضمن الجلسة، وتلوين الأخطاء من التصحيح، وسماع القصة بعد كتابتها','القصص، ورقم الإصدار','تصحيح تشكيل النطق على المسموع','صفحة «الجدول» جمعت المحفوظات والكلمات','جدول الكلمات','النطق الطبيعي للجمل، وتقطيعها كلمة كلمة','صوت رجل لكل كلمة وجملة','أول إصدار'];
 // sc: the day each scene was heard | ear: what he heard right or wrong | err: each kind of mistake, its weight and how often | race: his best minute | les: the day of the last full lesson
-const fresh=()=>({wm:{},mem:{},mine:[],days:{},tr:{},sc:{},ear:{},err:{},race:0,les:'',ses:null,auto:true});
+const fresh=()=>({rd:{},wm:{},mem:{},mine:[],days:{},tr:{},sc:{},ear:{},err:{},race:0,les:'',ses:null,auto:true});
 const sceneOf=id=>SCENES.find(s=>s.id===id);
 const clean=o=>{const s=fresh();if(!o||typeof o!=='object')return s;
  if(Array.isArray(o.mine))s.mine=o.mine.filter(x=>x&&x.en&&x.ar&&x.id).map(x=>({id:String(x.id),en:String(x.en),ar:String(x.ar),pr:String(x.pr||''),d:'mine'}));
@@ -1025,6 +1308,7 @@ const clean=o=>{const s=fresh();if(!o||typeof o!=='object')return s;
  for(const[k,x]of Object.entries(o.sc||{}))if(sceneOf(k)&&/^\d{4}-\d\d-\d\d$/.test(x))s.sc[k]=x;
  for(const[k,x]of Object.entries(o.ear||{}))if((EXTRA[k]||REAL.some(g=>g.l.some(y=>'t'+y.id===k)))&&x)s.ear[k]={ok:x.ok|0,no:x.no|0,d:String(x.d||'')};
  for(const{p}of ERRS){const x=(o.err||{})[p];if(x)s.err[p]={w:Math.min(9,Math.max(1,x.w|0)),ok:x.ok|0,no:x.no|0,n:x.n|0}}
+ for(const[k,x]of Object.entries(o.rd||{}))if(READS[k-1]&&x){const g={};for(const[w]of READS[k-1].n)if([0,1,2].includes(x.g?.[w]))g[w]=x.g[w];s.rd[k]={d:/^\d{4}-\d\d-\d\d$/.test(x.d)?x.d:'',g}} // d the day he finished it, g his guess for each new word (0 is right)
  for(const k of Object.keys(o.wm||{}))if(/^[a-z0-9]{1,20}$/.test(k))s.wm[k]=1;
  s.race=Math.max(0,o.race|0);if(/^\d{4}-\d\d-\d\d$/.test(o.les))s.les=o.les;
  s.auto=o.auto!==false;s.ses=o.ses||null;return s};
@@ -1039,7 +1323,7 @@ const index=()=>{ALL=[...DECKS.flatMap(d=>d.items),...S.mine];IT={};ALL.forEach(
 // the chosen real-speaker sentences as lesson items, 't' and the sentence's number
 const RL=Object.fromEntries(REAL.flatMap(g=>g.l.map(x=>['t'+x.id,{...x,id:'t'+x.id,g}])));
 const X=id=>IT[id]||EXTRA[id]||RL[id];
-if(S.ses&&(!Array.isArray(S.ses.steps)||S.ses.steps.some(s=>s.k==='story'?!storyOf(s.id):s.k==='hear'||s.k==='lines'?!sceneOf(s.id):s.k!=='race'&&!X(s.id))))S.ses=null;
+if(S.ses&&(!Array.isArray(S.ses.steps)||S.ses.steps.some(s=>s.k==='story'?!storyOf(s.id):s.k==='read'?!READS[s.id-1]:s.k==='hear'||s.k==='lines'?!sceneOf(s.id):s.k!=='race'&&!X(s.id))))S.ses=null;
 const stale=()=>{if(S.ses&&S.ses.d&&S.ses.d!==dkey())S.ses=null};stale(); // a new day has its own lesson; what was not tested comes back in it
 if(S.ses){const s=S.ses;while(s.steps[s.i]?.done)s.i++;if(s.i>=s.steps.length)s.end=1} // closed on an answer: it was already counted
 let saved=true;
@@ -1142,6 +1426,8 @@ const mean=(p,x)=>({p,k:'mean',id:x.id,o:mix([x,...near(x)]).map(y=>y.id)});
 const make=(p,x)=>isW(x)?{p,k:'pick',id:x.id,o:mix([x,...near(x)]).map(y=>y.id)}:{p,k:'make',id:x.id,o:mix([...words(x.en),...(x.trap||extra(x))])};
 const recall=x=>{const b=S.mem[x.id].b;return b>=(isW(x)?2:3)?{p:'review',k:'type',id:x.id}:make('review',x)}; // the firmer it is, the less help
 // one story a day: the first whose writing was not copied yet
+// one story a day to read: the first he has not finished, by its number; 0 when today's is read
+const todayRead=()=>Object.values(S.rd).some(x=>x.d===dkey())?0:READS.findIndex((x,i)=>!S.rd[i+1]?.d)+1;
 const todayStory=()=>Object.values(S.tr).some(x=>x.d===dkey())?null:STORIES.find(s=>!S.tr[s[0]]?.s);
 // what he has begun of a deck decides which scenes and sentences he can follow
 const met=n=>n.every(d=>deckOf(d).items.some(x=>S.mem[x.id]));
@@ -1151,9 +1437,9 @@ const todayScene=()=>{const l=byNeed(SCENES);return l.find(s=>!S.sc[s.id])||[...
 // three for the ear: what he misheard first, then what he never heard, then the oldest
 const todayEars=()=>{const v=e=>{const m=S.ear[e.id];return!m?1:m.no>m.ok?0:2};return byNeed(EARS).map((e,i)=>[v(e),v(e)===2?S.ear[e.id].d:'',i,e]).sort((a,b)=>a[0]-b[0]||(a[1]<b[1]?-1:a[1]>b[1]?1:a[2]-b[2])).slice(0,3).map(a=>a[3])};
 const errOf=k=>S.err[k.p]||{w:k.w,ok:0,no:0,n:0};
-// five sentences of five kinds of mistake: four drawn by weight, so what he errs in comes most, and one of what he does best
+// four sentences of four kinds of mistake: three drawn by weight, so what he errs in comes most, and one of what he does best
 const todayErrs=()=>{const l=[...ERRS],out=[];
- while(out.length<4){let c=Math.random()*l.reduce((n,k)=>n+errOf(k).w,0),i=0;while(i<l.length-1&&(c-=errOf(l[i]).w)>0)i++;out.push(...l.splice(i,1))}
+ while(out.length<3){let c=Math.random()*l.reduce((n,k)=>n+errOf(k).w,0),i=0;while(i<l.length-1&&(c-=errOf(l[i]).w)>0)i++;out.push(...l.splice(i,1))}
  out.push(l.sort((a,b)=>errOf(a).w-errOf(b).w)[0]);return mix(out).map(k=>k.items[errOf(k).n%k.items.length])};
 const ear=x=>({p:'ear',k:'ear',id:x.id,o:mix([x.en,...x.o])});
 // two real sentences: what he missed, then the unheard with the fewest new words, then the oldest. Only with the internet
@@ -1165,17 +1451,17 @@ const turns=s=>s.l.flatMap((l,i)=>i%2?[{p:'role',k:'role',id:'r'+s.id+i}]:[]);
 const known=()=>ALL.filter(x=>S.mem[x.id]&&S.mem[x.id].b);
 // a whole lesson, or (from «الأقسام», or for review only) its short form
 function start(k,only,full){
- const old=due().slice(0,full?12:CAP+(only?5:0)),it=only||!k?[]:newIn(k).slice(0,NEW);
+ const old=due().slice(0,full?10:CAP+(only?5:0)),it=only||!k?[]:newIn(k).slice(0,NEW);
  if(!full&&!old.length&&!it.length)return;
  const sc=todayScene(),rl=full?todayReal():[],P=(b,l)=>b?l:[];
  S.ses={d:dkey(),full:!!full,t:full?'درس اليوم':it.length?k.t:'مراجعة',ids:it.map(x=>x.id),old:old.map(x=>x.id),fx:{},i:0,sec:0,ok:{},steps:[...old.map(recall),
   ...P(full,[...todayEars().slice(0,rl.length?2:3).map(ear),...rl.map(real),...sc.q.map((q,n)=>({p:'ear',k:'hear',id:sc.id,n,o:mix([0,1,2])})),{p:'ear',k:'lines',id:sc.id}]),
   ...it.map(x=>({p:'learn',k:'card',id:x.id})),...mix(it).map(x=>mean('drill',x)),...mix(it).map(x=>make('drill',x)),
   ...P(full,[...todayErrs().map(x=>make('fix',x)),...turns(sc)]),...mix(it).map(x=>make('test',x)),
-  ...P(full&&known().length+it.length>=6,[{p:'race',k:'race'}]),...P(full&&todayStory(),[{p:'story',k:'story',id:todayStory()?.[0]}])]};
+  ...P(full&&known().length+it.length>=6,[{p:'race',k:'race'}]),...P(full&&todayRead(),[{p:'read',k:'read',id:todayRead()}]),...P(full&&todayStory(),[{p:'story',k:'story',id:todayStory()?.[0]}])]};
  go();
 }
-function go(){hush();clearTimeout(wait);bad=0;ans=null;shown=0;clearInterval(run);run=0;pick=[];heard='';view='ses';save();draw();scrollTo(0,0);const s=S.ses,st=s.steps[s.i];if(!S.auto||!st)return;const x=X(st.id);
+function go(){hush();rtr=false;clearTimeout(wait);bad=0;ans=null;shown=0;clearInterval(run);run=0;pick=[];heard='';view='ses';save();draw();scrollTo(0,0);const s=S.ses,st=s.steps[s.i];if(!S.auto||!st)return;const x=X(st.id);
  if(st.k==='card'||st.k==='mean')say(x.en);else if(st.k==='ear')say(x.en,1,null,fast(x.en));else if(st.k==='real')playReal(x.a,1);else if(st.k==='hear'&&!st.n)playAll(sceneOf(st.id));else if(st.k==='role'){const l=x.sc.l[x.i-1];say(l.en,1,null,l.f)}}
 // half an hour is the limit: past it the lesson still tests what is new, and leaves the rest
 function next(){const s=S.ses,was=s.steps[s.i];if(bad){s.steps=s.steps.filter((y,j)=>j<=s.i||y.k!=='real')}else meet(was.k!=='role'&&X(was.id)?[X(was.id)]:[]);s.i++;const st=s.steps[s.i];
@@ -1208,12 +1494,12 @@ const why=x=>{const v=ans.val;if(!Array.isArray(v))return'';const f=a=>a.toLower
 const back=x=>{if(!ans)return'';const m=S.mem[x.id],s=S.ses.steps[S.ses.i],p=x.pr||(x.p?spell(x.en):'');
  return`<div class="fb ${ans.good?'g':'b'}" role="status"><strong>${ans.good?'أحسنت، صحيح!':'قريب! والصحيح:'}</strong>${ans.good?'':`<p>${why(x)}</p>`}${tap(x)}${p?`<p class="p">${esc(p)}</p>`:''}<p>${esc(x.ar)}</p>${s.p==='review'&&!s.again&&m?`<p class="nxt">${when(m.due)}</p>`:''}</div>${gloss([x])}${sayBtns(x)}<button class="go" id="nx" data-a="next">${ans.good?'التالي':'كرّرتها بصوتي، التالي'}</button>`};
 const left=()=>{const m=GOAL-S.ses.sec;return m>0?`بقي ${d(Math.floor(m/60))}:${d(String(m%60).padStart(2,'0'))}`:'تمّت نصف الساعة'};
-const tabs=()=>`<nav>${[['home','اليوم'],['decks','الأقسام'],['mem','الجدول']].map(t=>`<button data-a="tab" data-v="${t[0]}" ${(view==='sto'?from:view)===t[0]?'aria-current="page"':''}>${t[1]}</button>`).join('')}</nav>`;
+const tabs=()=>`<nav>${[['home','اليوم'],['decks','الأقسام'],['mem','الجدول']].map(t=>`<button data-a="tab" data-v="${t[0]}" ${(view==='sto'||view==='read'?from:view)===t[0]?'aria-current="page"':''}>${t[1]}</button>`).join('')}</nav>`;
 const rows=(it,s)=>`<div class="sum">${it.map(x=>`<div>${en(x)}<small>${x.pr?esc(x.pr)+' | ':''}${esc(x.ar)}</small><i class="${s.ok[x.id]?'g':'b'}">${s.ok[x.id]?'✓':'نعيدها غدًا'}</i></div>`).join('')}</div>`;
 
 // today's lesson as the teacher laid it out: its parts in order, each with what it holds
 const PLAN=()=>{const n=due().length,nk=nextDeck(),nw=nk?Math.min(NEW,newIn(nk).length):0,sc=todayScene(),y=todayStory();
- return[n?['review',cnt(Math.min(n,12),'جملة واحدة','جملتان','جمل كدت تنساها','جملة كدت تنساها')]:0,['ear',`مشهد «${esc(sc.t)}» ${navigator.onLine?' وجملتان سريعتان وجملتان بصوت رجل أمريكي':' وثلاث جمل سريعة'}`],nw?['learn',`${cnt(nw,'واحدة','اثنتان','جديدة','جديدة')} من «${esc(nk.t)}»`]:0,nw?['drill','تستعمل الجديد من ذاكرتك']:0,['fix','خمس جمل، وأكثرها مما تخطئ فيه'],['role',`ترد على الرجل في «${esc(sc.t)}»`],nw?['test','الجديد وحده']:0,known().length+nw>=6?['race','ستون ثانية بما تعرفه']:0,y?['story',`تكتب «${esc(y[1])}» بالإنجليزية`]:0].filter(Boolean)};
+ return[n?['review',cnt(Math.min(n,10),'جملة واحدة','جملتان','جمل كدت تنساها','جملة كدت تنساها')]:0,['ear',`مشهد «${esc(sc.t)}» ${navigator.onLine?' وجملتان سريعتان وجملتان بصوت رجل أمريكي':' وثلاث جمل سريعة'}`],nw?['learn',`${cnt(nw,'واحدة','اثنتان','جديدة','جديدة')} من «${esc(nk.t)}»`]:0,nw?['drill','تستعمل الجديد من ذاكرتك']:0,['fix','أربع جمل، وأكثرها مما تخطئ فيه'],['role',`ترد على الرجل في «${esc(sc.t)}»`],nw?['test','الجديد وحده']:0,known().length+nw>=6?['race','ستون ثانية بما تعرفه']:0,todayRead()?['read',`قصة رقم ${d(todayRead())} «${esc(READS[todayRead()-1].ta)}»`]:0,y?['story',`تكتب «${esc(y[1])}» بالإنجليزية`]:0].filter(Boolean)};
 const planHTML=(l,s)=>{const now=s&&s.steps[s.i]?.p,at=now?l.findIndex(a=>a[0]===now):-1;
  return`<ol class="pln">${l.map((a,i)=>{const p=PH.find(p=>p[0]===a[0]);return`<li class="${s?i<at?'past':i===at?'on':'':''}"><b>${p[1]}</b><span>${a[1]}</span><i>${s&&i<at?'✓':d(p[2])+' د'}</i></li>`}).join('')}</ol>`};
 function vHome(){
@@ -1226,6 +1512,7 @@ function vHome(){
  ${done?'':`<p class="plan">${open&&!s.full?'':`نحو ${d(min)} دقيقة. قف متى شئت، وأكمل من حيث وقفت.`}</p>`}</div></div>
  <div class="w box">${open&&!s.full||done?'':`<h2>درس اليوم</h2>${planHTML(l,open?s:null)}`}
  ${!open&&(S.days[dkey()]||done)&&todayStory()?`<button data-a="story" data-i="${todayStory()[0]}">اكتب قصة اليوم «${esc(todayStory()[1])}»</button>`:''}
+ ${!open&&(S.days[dkey()]||done)&&todayRead()?`<button data-a="read" data-i="${todayRead()}">اقرأ قصة رقم ${d(todayRead())} «${esc(READS[todayRead()-1].ta)}»</button>`:''}
  ${wait.map(s=>`<button data-a="story" data-i="${s[0]}">الصق تصحيح قصة «${esc(s[1])}»</button>`).join('')}
  <h2>متابعتك</h2><div class="wk">${['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'].map((n,i)=>`<div class="${S.days[dkey(i-wd)]?'on':''} ${i===wd?'td':''} ${i>wd?'fu':''}"><b>${S.days[dkey(i-wd)]?'✓':''}</b>${n}</div>`).join('')}</div>
  <p>${st?`داومت ${cnt(st,'يومًا واحدًا','يومين متتاليين','أيام متتالية','يومًا متتاليًا')}.`:Object.keys(S.days).length?'انقطعت أمس، ودرس اليوم يعيدك.':'ابدأ درسك الأول ويظهر هنا يومك.'}</p>
@@ -1248,17 +1535,19 @@ const listHTML=()=>{
  if(filt==='real')return realHTML();
  if(filt==='s'){const g=[{t:MINE,items:S.mine},...DECKS].map(k=>({t:k.t,l:k.items.filter(x=>!isW(x)&&hit(x.en,x.ar))})).filter(k=>k.l.length);
   return g.length?g.map(k=>`<h2>${esc(k.t)}</h2>${k.l.map(card).join('')}`).join(''):none(miss)}
+ if(filt==='rd'){const l=READS.map((x,i)=>[x,i+1]).filter(a=>S.rd[a[1]]?.d),f=l.filter(([x])=>hit(x.t+' '+x.l.map(y=>y[0]).join(' '),x.ta));
+  return f.length?`<div class="ls">${f.map(([x,n])=>`<button data-a="read" data-i="${n}" class="done"><b>قصة رقم ${d(n)}: ${esc(x.ta)}</b><span class="st">قرأتها ✓</span></button>`).join('')}</div>`:none(l.length?miss:'في درس كل يوم قصة تقرؤها، وما تقرؤه يظهر هنا.')}
  if(filt==='st'){const l=[...STORIES,...PAST].filter(x=>S.tr[x[0]]),f=l.filter(x=>hit(x[3]||'',x[1]+' '+x[2]));
   return f.length?`<div class="ls">${f.map(x=>{const o=S.tr[x[0]];return`<button data-a="story" data-i="${x[0]}" class="${o.c?'done':''}"><b>${esc(x[1])}</b><span class="st">${o.c?'صُحّحت ✓':o.s?'تنتظر التصحيح':'بدأتها'}</span></button>`}).join('')}</div>`:none(l.length?miss:'القصة آخر خطوة في جلسة اليوم، وما تكتبه يظهر هنا.')}
  const at=x=>S.mem[x.id]?S.mem[x.id].due:'',l=ALL.filter(x=>{const m=S.mem[x.id];return filt==='my'?m||x.d==='mine':m&&m.no>=2&&m.b<3}).sort((a,b)=>at(a)<at(b)?-1:at(a)>at(b)?1:0),f=l.filter(x=>hit(x.en,x.ar));
  return f.length?f.map(card).join(''):none(l.length?miss:filt==='my'?'ما تحفظه في الجلسات يظهر هنا بموعد مراجعته.':'لا شيء يتعبك الآن. ما تخطئ فيه مرتين يظهر هنا.')};
-const HEAD={real:'زيادة في السماع: جمل قالها رجل أمريكي، صوتًا بلا صور. تحتاج إلى الإنترنت، وتجدها داخل درس اليوم أيضًا.',w:'كلمات التطبيق كلها. اضغط الكلمة لتسمعها، و✓ لما حفظته أو حفظت جملة فيها.',s:'كل جمل التطبيق، وموعد مراجعة ما حفظته منها.',my:'ما أضفته وما حفظته، والأقرب مراجعةً أولًا.',hard:'ما أخطأت فيه مرتين أو أكثر ولم يثبت بعد.',st:'القصص التي كتبتها. اضغط القصة لترى أخطاءك وتسمعها صحيحة.'};
+const HEAD={real:'زيادة في السماع: جمل قالها رجل أمريكي، صوتًا بلا صور. تحتاج إلى الإنترنت، وتجدها داخل درس اليوم أيضًا.',w:'كلمات التطبيق كلها. اضغط الكلمة لتسمعها، و✓ لما حفظته أو حفظت جملة فيها.',s:'كل جمل التطبيق، وموعد مراجعة ما حفظته منها.',my:'ما أضفته وما حفظته، والأقرب مراجعةً أولًا.',hard:'ما أخطأت فيه مرتين أو أكثر ولم يثبت بعد.',rd:'القصص التي قرأتها بأرقامها. اضغط القصة لتقرأها مرة أخرى.',st:'القصص التي كتبتها. اضغط القصة لترى أخطاءك وتسمعها صحيحة.'};
 function vMem(){
  app.innerHTML=`<div class="top sm"><div class="w"><h1>الجدول</h1><p>${HEAD[filt]}</p></div></div><div class="w box">
  ${adding?`<form id="add"><label>بالإنجليزية<input id="fEn" dir="ltr" lang="en" autocapitalize="off" autocomplete="off" value="${esc(form.en)}"></label><label>معناها بالعربية<input id="fAr" autocomplete="off" value="${esc(form.ar)}"></label><label>نطقها بحروف عربية (اختياري)<input id="fPr" autocomplete="off" value="${esc(form.pr)}"></label><button class="go">احفظها</button><button type="button" data-a="addx">إلغاء</button></form>`:'<button class="go" data-a="add">أضف جملة أو لفظًا</button>'}
  ${msg?`<p class="fb g" role="status">${msg}</p>`:''}
  <input id="q" type="search" placeholder="${filt==='real'?'اكتب كلمة إنجليزية، مثل: teacher':'ابحث'}" aria-label="${filt==='real'?'اكتب كلمة إنجليزية':'ابحث'}" value="${esc(q)}">
- <div class="chips">${[['w','الكلمات'],['s','الجمل'],['my','محفوظاتي'],['hard','تتعبني'],['st','قصصي'],['real','متحدث حقيقي']].map(c=>`<button data-a="filt" data-v="${c[0]}" aria-pressed="${filt===c[0]}">${c[1]}</button>`).join('')}</div>
+ <div class="chips">${[['w','الكلمات'],['s','الجمل'],['my','محفوظاتي'],['hard','تتعبني'],['rd','قصص القراءة'],['st','قصصي'],['real','متحدث حقيقي']].map(c=>`<button data-a="filt" data-v="${c[0]}" aria-pressed="${filt===c[0]}">${c[1]}</button>`).join('')}</div>
  <div id="list">${listHTML()}</div>
  ${filt!=='my'?'':`<details><summary>نسخة احتياطية</summary><p>انسخ حفظك واحتفظ به، ثم الصقه هنا لتستعيده في جهاز آخر أو في النسخة الدائمة.</p><button data-a="copy">انسخ حفظي</button><textarea id="bk" dir="ltr" rows="3" aria-label="النسخة" placeholder="الصق النسخة هنا"></textarea><button data-a="load">استعد من النسخة</button><p id="bm" role="status"></p></details>`}</div>${tabs()}`;
 }
@@ -1287,6 +1576,7 @@ function vSes(){
   ${rest&&!s.full?`<button data-a="rev">راجع ما بقي: ${d(rest)}</button>`:''}<button class="go" data-a="home">تمّ</button></div>`;return}
  const st=s.steps[s.i],x=X(st.id)||{},pi=PH.findIndex(p=>p[0]===st.p),same=s.steps.filter(a=>a.p===st.p),at=same.indexOf(st)+1,show=PH.filter(p=>s.steps.some(a=>a.p===p[0]));
  if(st.k==='story'){const y=storyOf(st.id);app.innerHTML=sesTop(s,pi,at,same,show,`<p class="mean">${esc(y[1])}</p>`)+`<div class="w box">${storyBody(y)}<button class="${S.tr[st.id]?.s?'go':''}" id="nx" data-a="next">${S.tr[st.id]?.s?'أنهِ الجلسة':'أكتبها لاحقًا'}</button></div>`;return}
+ if(st.k==='read'){rid=st.id;app.innerHTML=sesTop(s,pi,at,same,show,readName(rid))+`<div class="w box"><div id="rdb">${readBody(rid)}</div><button class="go" id="nx" data-a="rdone">انتهيت من القراءة</button><button data-a="next">أقرؤها لاحقًا</button></div>`;return}
  const sc=sceneOf(st.id),big=(a,l)=>`<button class="ply big" data-a="${a}" aria-label="${l}">${ic.s}</button><p>${l}</p>`,shell=(bub,body)=>{app.innerHTML=sesTop(s,pi,at,same,show,bub)+`<div class="w box">${body}</div>`};
  if(st.k==='ear'){ // first at the speed of talk, then slowly, with the words that were run together
   const good=ans&&ans.good,f=fast(x.en);
@@ -1367,6 +1657,19 @@ const fixHTML=(mine,fix,ref)=>{
  const l=compare(mine,sameForm(fix,mine)),bad=l.filter(([x,y])=>!x||!y||x.k!==y.k),hear=(y,h)=>`<button class="wd" data-a="say" data-t="${esc(y.k)}">${h}</button>`;
  if(!bad.length)return`<p class="fb g"><strong>${plain(fix)===plain(mine)&&ref&&plain(sameForm(ref,mine))!==plain(mine)?'ما لصقته مطابق لما كتبته':'كتبتها صحيحة كلها ✓'}</strong></p>`;
  return`<div class="fx"><h2>أين أخطأت</h2><p class="note"><del>أحمر</del> ما كتبته، و<ins>أخضر</ins> الصحيح، وتحت الحرف الناقص أو المختلف خط. اضغط الكلمة الخضراء لتسمعها.</p><p class="en" lang="en" dir="ltr">${l.map(([x,y])=>(y&&y.nl?'<br>':'')+(!y?`<del>${esc(x.w)}</del>`:!x?`<ins>${hear(y,esc(y.w))}</ins>`:x.k===y.k?esc(y.w):`<del>${esc(x.w)}</del> <ins>${hear(y,letters(x,y))}</ins>`)).join(' ')}</p></div>`};
+// a story to read, on one page: pictures and text, then the guess, and the translation last and only when asked for
+let rid=0,rtr=false;
+const guessed=(n,w)=>S.rd[n]?.g[w]!==undefined;
+const readBody=n=>{const r=READS[n-1],m=Math.ceil(r.l.length/2),nw=r.n.map(x=>x[0]);
+ const ln=x=>`<p class="ln">${x[0].split(' ').map(w=>{const k=w.replace(/[^A-Za-z']/g,'').replace(/^'|'$/g,'');return`<button class="wd${nw.includes(key(k))&&!guessed(n,key(k))?' nw':''}" data-a="rw" data-t="${esc(k)}">${esc(w)}</button>`}).join(' ')}</p>`;
+ return`${pic(r.p[0])}<div class="rtx" lang="en">${r.l.slice(0,m).map(ln).join('')}</div>${pic(r.p[1])}<div class="rtx" lang="en">${r.l.slice(m).map(ln).join('')}</div>
+ <h2>${nw.length>1?'خمّن معنى الكلمتين الجديدتين':'خمّن معنى الكلمة الجديدة'}</h2>${r.n.map(([w,o],i)=>{const a=S.rd[n]?.g[w],t=(n+i)%3;return`<div class="gs"><b class="en" lang="en">${w}</b><div class="opts">${[0,1,2].map(j=>(j+t)%3).map(j=>`<button data-a="rg" data-v="${w}" data-i="${j}" ${a!==undefined?'disabled':''} class="${a===undefined?'':j===0?'r':j===a?'x':''}">${esc(o[j])}</button>`).join('')}</div>${a===undefined?'':`<p role="status">${a?`معناها هنا: ${esc(o[0])}. ارجع إلى جملتها وستراها.`:'أصبت، فهمتها من القصة!'}</p>`}</div>`}).join('')}
+ <button data-a="rtr" aria-expanded="${rtr}">${rtr?'أخفِ الترجمة':'لم أفهم بعضها، أظهر الترجمة'}</button>${rtr?`<div class="rule"><p><b>${esc(r.ta)}</b></p>${r.l.map(x=>`<p>${esc(x[1])}</p>`).join('')}</div>`:''}
+ <p class="note">وإن أردت، فقل لي في المحادثة: «قصة رقم ${d(n)}»، ثم احكِ لي ما فهمته منها.</p>`};
+const readName=n=>`<p class="mean">قصة رقم ${d(n)}</p><span class="en" lang="en">${esc(READS[n-1].t)}</span>`;
+function vRead(){
+ app.innerHTML=`<div class="top sm"><div class="w"><h1>قصة رقم ${d(rid)}</h1><p class="en" lang="en">${esc(READS[rid-1].t)}</p></div></div><div class="w box"><div id="rdb">${readBody(rid)}</div>${S.rd[rid]?.d?'':'<button class="go" data-a="rdone">انتهيت من القراءة</button>'}<button data-a="back">رجوع</button></div>${tabs()}`;
+}
 const storyBody=s=>{const o=S.tr[s[0]]||{w:'',s:'',c:''};
  return`<p class="story">${esc(s[2])}</p>
  <label>ترجمتك بالإنجليزية<textarea id="tr" data-i="${s[0]}" dir="ltr" lang="en" rows="8" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off">${esc(o.w)}</textarea></label>
@@ -1383,7 +1686,7 @@ function vSto(){
 }
 // one turn of the race: a known sentence or word and two meanings
 const deal=()=>{const l=[...known(),...(S.ses.ids||[]).map(X)],o=l.filter(x=>!duel||x!==duel.x),x=o[Math.random()*o.length|0],y=near(x)[0]||l.find(z=>z.ar!==x.ar);duel={x,o:mix([x,y])}};
-function draw(){({home:vHome,sto:vSto,decks:vDecks,mem:vMem,ses:S.ses?vSes:vHome})[view]();document.body.classList.toggle('nb',view!=='ses')}
+function draw(){({home:vHome,sto:vSto,read:vRead,decks:vDecks,mem:vMem,ses:S.ses?vSes:vHome})[view]();document.body.classList.toggle('nb',view!=='ses')}
 
 // ---- actions
 app.addEventListener('click',e=>{
@@ -1428,8 +1731,14 @@ app.addEventListener('click',e=>{
  else if(a==='addx'){adding=false;form={en:'',ar:'',pr:''};draw()}
  else if(a==='filt'){hush();filt=v;delId='';draw()}
  else if(a==='del'){if(delId!==v){delId=v;b.textContent='متأكد؟';return}delId='';S.mine=S.mine.filter(x=>x.id!==v);delete S.mem[v];if(s&&s.steps.some(x=>x.id===v))S.ses=null;index();save();draw()}
- else if(a==='copy'){const t=JSON.stringify({mem:S.mem,mine:S.mine,days:S.days,tr:S.tr,sc:S.sc,wm:S.wm,ear:S.ear,err:S.err,race:S.race,les:S.les,auto:S.auto}),bm=document.getElementById('bm'),f=document.getElementById('bk');const no=()=>{f.value=t;f.select();bm.textContent='انسخ النص الظاهر في الخانة.'};
+ else if(a==='copy'){const t=JSON.stringify({mem:S.mem,rd:S.rd,mine:S.mine,days:S.days,tr:S.tr,sc:S.sc,wm:S.wm,ear:S.ear,err:S.err,race:S.race,les:S.les,auto:S.auto}),bm=document.getElementById('bm'),f=document.getElementById('bk');const no=()=>{f.value=t;f.select();bm.textContent='انسخ النص الظاهر في الخانة.'};
   try{navigator.clipboard.writeText(t).then(()=>bm.textContent='نُسخ حفظك. الصقه في ملاحظاتك.',no)}catch(e){no()}}
+ else if(a==='read'){hush();rtr=false;from=view;rid=i;view='read';draw();scrollTo(0,0)}
+ else if(a==='rw'){const t=b.dataset.t,k=key(t),bx=document.getElementById('rdb'),nw=READS[rid-1].n.some(x=>x[0]===k)&&!guessed(rid,k);bx.querySelectorAll('.wd').forEach(y=>y.classList.toggle('on',y===b));bx.querySelector('.tw')?.remove();
+  const p=document.createElement('div');p.className='tw rl';p.setAttribute('role','status');p.innerHTML=`<bdi class="en" lang="en">${esc(t)}</bdi> <span class="p2">${spell(t)}</span><p>${nw?'كلمة جديدة. خمّن معناها من القصة والرسم، ثم اختره أسفل الصفحة.':both(means(t)||'اسم')}</p>`;b.closest('.ln').after(p);say(t)}
+ else if(a==='rg'){(S.rd[rid]||={d:'',g:{}}).g[v]=i;save();document.getElementById('rdb').innerHTML=readBody(rid);say(v)}
+ else if(a==='rtr'){rtr=!rtr;document.getElementById('rdb').innerHTML=readBody(rid);document.querySelector('[data-a=rtr]').focus()}
+ else if(a==='rdone'){const o=S.rd[rid]||={d:'',g:{}};if(!o.d){o.d=dkey();READS[rid-1].n.forEach(x=>S.wm[x[0]]=1);S.days[dkey()]=(S.days[dkey()]||0)+1}save();if(view==='ses')next();else{hush();view=from;draw();scrollTo(0,0)}}
  else if(a==='story'){hush();from=view;story=b.dataset.i;view='sto';draw();scrollTo(0,0)}
  else if(a==='back'){hush();view=from;draw();scrollTo(0,0)}
  else if(a==='scopy'){const f=document.getElementById('tr'),sm=document.getElementById('sm'),y=storyOf(b.dataset.i),w=f.value.trim(),[id,n,x]=y;
@@ -1449,6 +1758,7 @@ app.addEventListener('click',e=>{
   for(const k in n.days)S.days[k]=Math.max(S.days[k]||0,n.days[k]);
   for(const k in n.tr)if(!S.tr[k]||!S.tr[k].c&&n.tr[k].c||!S.tr[k].s&&n.tr[k].s)S.tr[k]=n.tr[k];
   for(const k in n.sc)if(!(S.sc[k]>n.sc[k]))S.sc[k]=n.sc[k];
+  for(const k in n.rd)if(!S.rd[k]?.d)S.rd[k]=n.rd[k];
   Object.assign(S.wm,n.wm);
   for(const f of['ear','err'])for(const k in n[f])if(!S[f][k]||n[f][k].ok+n[f][k].no>S[f][k].ok+S[f][k].no)S[f][k]=n[f][k];
   S.race=Math.max(S.race,n.race);if(n.les>S.les)S.les=n.les;
