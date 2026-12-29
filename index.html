@@ -673,7 +673,8 @@ I don't know.|I do not know.|لا أعرف.|I know.|You don't know.|help
 I'd like water, please.|I would like water, please.|أريد ماءً من فضلك.|I like water.|Do you like water?|dont food
 Where's the hotel?|Where is the hotel?|أين الفندق؟|Where's the hospital?|Where's the mosque?|road health
 It's not far.|It is not far.|ليس بعيدًا.|It's far.|Is it far?|road
-That's a good question.|That is a good question.|هذا سؤال جيد.|That's a question.|Is that a good question?|talk`.split('\n').map((r,i)=>{const[e,full,ar,a,b,n]=r.split('|');return{id:'e'+i,en:e,full,ar,o:[a,b],need:(n||'').split(' ').filter(Boolean)}});
+That's a good question.|That is a good question.|هذا سؤال جيد.|That's a question.|Is that a good question?|talk
+I'm at home.|I am at home.|أنا في البيت.|He's at home.|I'm not at home.`.split('\n').map((r,i)=>{const[e,full,ar,a,b,n]=r.split('|');return{id:'e'+i,en:e,full,ar,o:[a,b],need:(n||'').split(' ').filter(Boolean)}});
 // his own mistakes, by kind: what to remember, how much to weigh it at first, then sentence | meaning | the words that tempt him
 const ERRS=Object.entries({
 dsn:['doesn\'t مع he وshe','مع he وshe نقول doesn\'t، وdon\'t مع I وyou وwe وthey.',6,`He doesn't love coffee.|هو لا يحب القهوة.|don't not
@@ -1295,7 +1296,7 @@ const realHTML=()=>{const g=REAL.map(k=>({t:k.t,l:k.l.filter(x=>hit(x.en,x.ar))}
  <details><summary>مصدر التسجيلات</summary><p>صوت المعلم الأمريكي <bdi lang="en">Charles Kelly</bdi> من <bdi lang="en">www.manythings.org/tatoeba</bdi>، برخصة <a href="https://creativecommons.org/licenses/by-nc-nd/3.0/" lang="en"><bdi>CC BY-NC-ND 3.0</bdi></a>. والجمل من <bdi lang="en">tatoeba.org</bdi> برخصة <a href="https://creativecommons.org/licenses/by/2.0/fr/" lang="en"><bdi>CC BY 2.0 FR</bdi></a>.</p></details>`};
 
 // what each published version brought, newest first; the first line is the version now
-const VERS=['في درس كل يوم قصة قصيرة تقرؤها، لها رقم ورسوم، وفيها كلمة أو كلمتان جديدتان تخمّن معناهما من القصة، والترجمة مخفية حتى تطلبها. وما قرأته في «الجدول»','في خطوة السماع من درس اليوم جملتان بصوت رجل أمريكي حقيقي، تسمعهما وتختار معناهما. ومع كل كلمة وجملة تتعلمها زر «متحدث حقيقي»','كل كلمة جديدة في جملة الدرس يظهر معناها تحتها، وإن ضغطت أي كلمة رأيت معناها. وفي «الجدول» قسم «متحدث حقيقي»: تكتب كلمة إنجليزية فتسمعها في جمل بصوت رجل أمريكي، صوتًا بلا صور، زيادةً لمن أراد','التطبيق صار الأستاذ: درس واحد يقودك كل يوم في السماع والكلام والقراءة والكتابة، ولا يتجاوز نصف ساعة','القصة في الجلسة وحدها بلا تبويب، وما كتبته في «الجدول»','القصة ضمن الجلسة، وتلوين الأخطاء من التصحيح، وسماع القصة بعد كتابتها','القصص، ورقم الإصدار','تصحيح تشكيل النطق على المسموع','صفحة «الجدول» جمعت المحفوظات والكلمات','جدول الكلمات','النطق الطبيعي للجمل، وتقطيعها كلمة كلمة','صوت رجل لكل كلمة وجملة','أول إصدار'];
+const VERS=['صوت الإنسان هو الأصل: كل جملة سجّلها المعلم الأمريكي كما هي تسمعها بصوته، والبقية بصوت التطبيق. وراجعنا نطق كل تسجيل، وأعدنا تسجيل ما لم يكن واضحًا، ومنه «I am at home»','في درس كل يوم قصة قصيرة تقرؤها، لها رقم ورسوم، وفيها كلمة أو كلمتان جديدتان تخمّن معناهما من القصة، والترجمة مخفية حتى تطلبها. وما قرأته في «الجدول»','في خطوة السماع من درس اليوم جملتان بصوت رجل أمريكي حقيقي، تسمعهما وتختار معناهما. ومع كل كلمة وجملة تتعلمها زر «متحدث حقيقي»','كل كلمة جديدة في جملة الدرس يظهر معناها تحتها، وإن ضغطت أي كلمة رأيت معناها. وفي «الجدول» قسم «متحدث حقيقي»: تكتب كلمة إنجليزية فتسمعها في جمل بصوت رجل أمريكي، صوتًا بلا صور، زيادةً لمن أراد','التطبيق صار الأستاذ: درس واحد يقودك كل يوم في السماع والكلام والقراءة والكتابة، ولا يتجاوز نصف ساعة','القصة في الجلسة وحدها بلا تبويب، وما كتبته في «الجدول»','القصة ضمن الجلسة، وتلوين الأخطاء من التصحيح، وسماع القصة بعد كتابتها','القصص، ورقم الإصدار','تصحيح تشكيل النطق على المسموع','صفحة «الجدول» جمعت المحفوظات والكلمات','جدول الكلمات','النطق الطبيعي للجمل، وتقطيعها كلمة كلمة','صوت رجل لكل كلمة وجملة','أول إصدار'];
 // sc: the day each scene was heard | ear: what he heard right or wrong | err: each kind of mistake, its weight and how often | race: his best minute | les: the day of the last full lesson
 const fresh=()=>({rd:{},wm:{},mem:{},mine:[],days:{},tr:{},sc:{},ear:{},err:{},race:0,les:'',ses:null,auto:true});
 const sceneOf=id=>SCENES.find(s=>s.id===id);
@@ -1357,8 +1358,58 @@ try{window.claude?.use?.('tts').then(t=>{T=t}).catch(()=>{})}catch(e){}
 const MAN=/\b(male|david|mark|guy|james|daniel|george|ryan|alex|fred|aaron|brian|andrew|christopher|eric|roger|steffan)\b/i;
 // where the recording of a sentence is, or of one of its words
 const file=t=>{const a=DECKS.flatMap(k=>k.items),x=a.find(x=>x.en===t)||a.find(x=>isW(x)&&key(x.en)===key(t));return x?x.id:TOLD.has(t)?'s/'+slug(t):isW({en:t})?'w/'+key(t):''};
+// ---- the voice of a person comes first: when the American teacher recorded the very same sentence it is what plays, and the app's own
+// recording is for the rest, and for when there is no internet. HUM: the ones known in advance (audio number|sentence). The phone looks up
+// the others itself, four at a time, once a month, and keeps what it found in english-human
+const HUM=`5103|I am at home.
+30464|Is it true?
+212821|Am I late?
+33902|Excuse me.
+24653|Take care!
+69220|Is it far?
+33887|I understand.
+29423|How are you?
+32367|What's your name?
+16070|I want to go home.
+5250|Have a nice day.
+29733|I don't understand.
+16176|I agree with you.
+305433|I need a taxi.
+122546|I need a doctor.
+624088|Go straight.
+165303|Do you like coffee?
+2799|Do you live here?
+126856|I feel better now.
+49491|Thank you for listening.
+159547|What do you believe?
+4316|Why do you think so?`;
+const same=t=>t.toLowerCase().replace(/[’‘`]/g,"'").replace(/[^a-z'? ]/g,'').replace(/\s+/g,' ').trim(); // a question is not a statement
+const hums=new Map(HUM.split('\n').filter(Boolean).map(r=>{const [a,t]=r.split('|');return[same(t),a]}));REAL.forEach(g=>g.l.forEach(x=>hums.set(same(x.en),x.a)));
+let hx={};try{hx=JSON.parse(localStorage.getItem('english-human'))||{}}catch(e){}
+const hum=t=>hums.get(same(t))||hx[same(t)]?.[0]||'';
+const spoken=()=>[...new Set([...(S.ses?.steps||[]).map(st=>X(st.id)?.en),...DECKS.flatMap(k=>k.items.map(x=>x.en)),...SCENES.flatMap(s=>s.l.map(l=>l.en)),...EARS.map(e=>e.en),...TOLD,...READS.flatMap(r=>r.l.flatMap(l=>sents(l[0])))].filter(Boolean))];
+async function findHumans(){
+ const old=Date.now()-30*864e5,seen=new Set(),l=spoken().filter(t=>{const k=same(t);if(!k||seen.has(k)||hums.has(k)||hx[k]?.[1]>old||k.split(' ').length>9)return false;seen.add(k);return true});let miss=0;
+ for(let i=0;i<l.length&&miss<3;){
+  if(!navigator.onLine)return;
+  const b=[l[i++]];while(b.length<4&&i<l.length&&[...b,l[i]].join('').length<70)b.push(l[i++]);
+  try{const r=await fetch(API+'sentences?'+new URLSearchParams({lang:'eng',q:b.map(t=>'"^'+t.replace(/[’‘`]/g,"'").replace(/[^A-Za-z' ]/g,'')+'$"').join(' | '),has_audio:'yes',owner:'CK',include:'audios',sort:'words',limit:50}));
+   if(!r.ok)throw 0;const j=await r.json();if(!Array.isArray(j.data))throw 0;
+   for(const t of b){const o=j.data.filter(o=>same(String(o.text))===same(t)).sort((a,c)=>/!$/.test(a.text)-/!$/.test(c.text)).map(o=>(o.audios||[]).find(a=>a.author==='CK'&&a.license)).find(Boolean);hx[same(t)]=[o?String(+o.id):'',Date.now()]}
+   miss=0;try{localStorage.setItem('english-human',JSON.stringify(hx))}catch(e){}
+  }catch(e){miss++}
+  await new Promise(r=>setTimeout(r,1500))}}
+setTimeout(findHumans,3000);
+const humOut=new Set(); // a recording that would not start is not waited for again today
+let humWait=0;
 const say=(t,rate=1,end,at)=>{
  hush();
+ const id=hum(t);if(id&&navigator.onLine&&!humOut.has(id)){
+  const p=au=new Audio(API+'audios/'+id+'/file'),no=()=>{clearTimeout(humWait);if(au!==p)return;p.onerror=p.onended=p.onplaying=null;p.pause();au=null;humOut.add(id);sayApp(t,rate,end,at)};
+  p.defaultPlaybackRate=p.playbackRate=rate;p.onerror=no;p.onplaying=()=>clearTimeout(humWait);p.onended=()=>{if(au===p&&end)seq=setTimeout(end,250)};
+  humWait=setTimeout(no,4000);p.play().catch(e=>{if(e&&e.name!=='AbortError'&&e.name!=='NotAllowedError')no();else clearTimeout(humWait)});return}
+ sayApp(t,rate,end,at)};
+const sayApp=(t,rate,end,at)=>{
  const own=()=>{try{const u=new SpeechSynthesisUtterance(t),v=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang)),m=v.find(v=>MAN.test(v.name)),w=m||v.find(v=>/US/.test(v.lang))||v[0];u.lang='en-US';u.rate=rate*.9;if(!m)u.pitch=.75;if(w)u.voice=w;speechSynthesis.speak(u)}catch(e){}};
  const live=()=>{if(end)seq=setTimeout(end,1100);if(T)T.speak(t,{language:'en',rate}).catch(e=>{if(e&&e.code==='not_granted'){T=null;own()}});else own()};
  const f=at||file(t);if(!f)return live();
@@ -1366,7 +1417,7 @@ const say=(t,rate=1,end,at)=>{
 // word by word, each lit in the bubble, then the whole sentence the natural way
 const light=n=>document.querySelectorAll('.bub .wd').forEach((b,i)=>b.classList.toggle('on',i===n));
 const byWord=t=>{const l=words(t),go=n=>{light(n);if(n<l.length)say(l[n],1,()=>go(n+1));else say(t)};go(0)};
-const hush=()=>{clearTimeout(seq);if(au){au.onerror=au.onended=null;au.pause();au=null}try{T?.stop()}catch(e){}try{speechSynthesis.cancel()}catch(e){}try{rec?.abort()}catch(e){}rec=null};
+const hush=()=>{clearTimeout(seq);clearTimeout(humWait);if(au){au.onerror=au.onended=null;au.pause();au=null}try{T?.stop()}catch(e){}try{speechSynthesis.cancel()}catch(e){}try{rec?.abort()}catch(e){}rec=null};
 const ic={s:'<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 0 1 0 7M19 6a9 9 0 0 1 0 12"/></svg>',
  m:'<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>'};
 // the same words from a real speaker, anywhere in the lesson: the chosen sentences first, then a search. No fitting recording exists for these
@@ -1392,7 +1443,7 @@ async function showReal(b){
  const x=r.l[n%r.l.length],p=/\b(read|live|close|use)\b/i.test(x.en)&&x.w?'؟':spell(x.en);
  box.innerHTML=`${r.part?`<p>لا تسجيل للجملة كما هي، وهذه جملة فيها <bdi lang="en">${esc(r.by)}</bdi>:</p>`:''}<p class="en" lang="en">${esc(x.en)}</p>${p.includes('؟')?'':`<p class="p2">${p}</p>`}${x.ar?`<p>${esc(x.ar)}</p>`:''}<div class="snd"><button data-a="real" data-v="${x.a}">${ic.s} أعدها</button><button data-a="rslow" data-v="${x.a}">ببطء</button>${r.l.length>1?`<button data-a="rl2">غيرها</button>`:''}</div><p id="rm" role="status"></p>`;
  playReal(x.a,1)}
-const sayBtns=x=>`<div class="snd"><button data-a="say" data-t="${esc(x.en)}">${ic.s} اسمعها</button><button data-a="slow" data-t="${esc(x.en)}">ببطء</button>${isW(x)?'':`<button data-a="split" data-t="${esc(x.en)}">كلمة كلمة</button>`}${ans||S.ses?.steps[S.ses.i]?.k==='card'?realBtn(x.en):''}</div>`;
+const sayBtns=x=>`<div class="snd"><button data-a="say" data-t="${esc(x.en)}">${ic.s} اسمعها</button><button data-a="slow" data-t="${esc(x.en)}">ببطء</button>${isW(x)?'':`<button data-a="split" data-t="${esc(x.en)}">كلمة كلمة</button>`}${ans||S.ses?.steps[S.ses.i]?.k==='card'?realBtn(x.en):''}</div>${hum(x.en)?'<p class="note">بصوت إنسان</p>':''}`;
 // what a word means. Each word of a sentence is explained the first time the lesson shows it (S.wm), and again whenever it is tapped
 const means=w=>WHOLE[key(w)]?.ar||MEAN[key(w)]?.ar||MORE[key(w)]||'';
 const both=s=>esc(s).replace(/[A-Za-z][A-Za-z ]*[A-Za-z]|\bI\b/g,w=>`<bdi lang="en">${w}</bdi>`);
@@ -1435,7 +1486,7 @@ const byNeed=l=>l.filter(x=>met(x.need));
 // the first scene he has not heard, then the one he heard longest ago
 const todayScene=()=>{const l=byNeed(SCENES);return l.find(s=>!S.sc[s.id])||[...l].sort((a,b)=>S.sc[a.id]<S.sc[b.id]?-1:1)[0]};
 // three for the ear: what he misheard first, then what he never heard, then the oldest
-const todayEars=()=>{const v=e=>{const m=S.ear[e.id];return!m?1:m.no>m.ok?0:2};return byNeed(EARS).map((e,i)=>[v(e),v(e)===2?S.ear[e.id].d:'',i,e]).sort((a,b)=>a[0]-b[0]||(a[1]<b[1]?-1:a[1]>b[1]?1:a[2]-b[2])).slice(0,3).map(a=>a[3])};
+const todayEars=()=>{const v=e=>{const m=S.ear[e.id];return!m?1:m.no>m.ok?0:2};return byNeed(EARS).map((e,i)=>[v(e),v(e)===2?S.ear[e.id].d:'',e.en==="I'm at home."?-1:i,e]).sort((a,b)=>a[0]-b[0]||(a[1]<b[1]?-1:a[1]>b[1]?1:a[2]-b[2])).slice(0,3).map(a=>a[3])};
 const errOf=k=>S.err[k.p]||{w:k.w,ok:0,no:0,n:0};
 // four sentences of four kinds of mistake: three drawn by weight, so what he errs in comes most, and one of what he does best
 const todayErrs=()=>{const l=[...ERRS],out=[];
