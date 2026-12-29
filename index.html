@@ -126,7 +126,7 @@ form{display:grid;gap:12px}label{display:block}
 .you{text-align:center;font-size:21px}.nxt{font-size:15px;margin-top:6px}
 .qt{border:0;color:var(--mute);font-size:15px;justify-self:center}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{min-height:44px;padding:4px 14px}.chips [aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
-.it{display:flex;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding-block:12px}.it>div{flex:1}.it .en{font-weight:700;font-size:19px;text-align:right}.it p{line-height:1.6}.p2{color:light-dark(#1f3f9e,#b9c9ff)}.gls{border:2px solid var(--line);border-radius:18px;padding:12px 16px}.gls p{display:flex;gap:12px;align-items:baseline;line-height:1.7}.gls .en{font-weight:700;font-size:20px;min-width:92px;text-align:right}.tw{margin-top:8px;font-size:18px}.tw .en{font-weight:700;margin-inline-end:8px}.fb .wd.on{color:#101935}.it.on{background:var(--soft);border-radius:14px}.it small{color:var(--mute);font-size:14px}
+.it{display:flex;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding-block:12px}.it>div{flex:1}.it .en{font-weight:700;font-size:19px;text-align:right}.it p{line-height:1.6}.p2{color:light-dark(#1f3f9e,#b9c9ff)}.rl{background:var(--soft);color:var(--ink);border-radius:18px;padding:12px 14px;text-align:center;margin-top:12px}.rl .en{font-weight:700;font-size:20px}.rl .snd{margin-top:8px}.tw .snd{margin-top:8px}.gls{border:2px solid var(--line);border-radius:18px;padding:12px 16px}.gls p{display:flex;gap:12px;align-items:baseline;line-height:1.7}.gls .en{font-weight:700;font-size:20px;min-width:92px;text-align:right}.tw{margin-top:8px;font-size:18px}.tw .en{font-weight:700;margin-inline-end:8px}.fb .wd.on{color:#101935}.it.on{background:var(--soft);border-radius:14px}.it small{color:var(--mute);font-size:14px}
 .ply{border-radius:50%;width:48px;padding:0;display:grid;place-items:center;flex:none;background:var(--soft)}
 details{border-top:1px solid var(--line);padding-top:8px}details>*{margin-block:8px}summary{min-height:44px;cursor:pointer;font-weight:700;padding-block:8px}
 </style>
@@ -987,17 +987,22 @@ const KNOWN=()=>new Set([...DECKS.flatMap(k=>k.items),...Object.values(EXTRA),..
 const pickReal=(l,w)=>{const kn=KNOWN(),seen=new Set(REAL.flatMap(g=>g.l.map(x=>x.id))),un=x=>words(x.en).filter(a=>!kn.has(key(a))).length;
  return l.map(o=>{const a=(o.audios||[]).find(a=>a.author==='CK'&&a.license),tr=(o.translations||[]).find(t=>t.lang==='ara'&&t.is_direct&&!t.is_unapproved);return a&&{id:String(o.id),a:String(a.id),en:String(o.text),ar:tr?String(tr.text):'',w:1}})
   .filter(x=>x&&!BAD.test(x.en)&&!seen.has(x.id)&&seen.add(x.id)).sort((a,b)=>un(a)-un(b)||!a.ar-!b.ar||words(a.en).length-words(b.en).length).slice(0,8)};
+async function fetchReal(w){
+ const get=async o=>{const c=new AbortController(),k=setTimeout(()=>c.abort(),15000);try{const r=await fetch(API+'sentences?'+new URLSearchParams({lang:'eng',q:`"${w.map(a=>'='+a).join(' ')}" -Tom -Mary`,has_audio:'yes',owner:'CK',is_unapproved:'no',word_count:'2-8',include:'audios',sort:'random',limit:50,...o}));if(!r.ok)throw 0;const j=await r.json();if(!Array.isArray(j.data))throw 0;return j.data}finally{clearTimeout(k)}};
+ const r=await Promise.allSettled([get({'trans:lang':'ara','trans:is_direct':'yes'}),get({})]);
+ return{l:pickReal(r.flatMap(a=>a.value||[]),w),fail:r.every(a=>a.status==='rejected'),part:r.some(a=>a.status==='rejected')}}
+
 async function findReal(){
  const w=q.toLowerCase().replace(/[’‘`]/g,"'").replace(/[^a-z' ]/g,' ').trim().split(/\s+/).filter(a=>/[a-z]/.test(a)).slice(0,4),n=++rn,show=()=>{if(n===rn&&view==='mem'&&filt==='real')document.getElementById('list').innerHTML=listHTML()};
  if(!w.length){rq={w:'',l:[],s:'اكتب كلمة بحروف إنجليزية أولًا.'};show();return}
  rq={w:w.join(' '),l:[],s:'أبحث عنها…'};show();
- const get=async o=>{const c=new AbortController(),k=setTimeout(()=>c.abort(),15000);try{const r=await fetch(API+'sentences?'+new URLSearchParams({lang:'eng',q:`"${w.map(a=>'='+a).join(' ')}" -Tom -Mary`,has_audio:'yes',owner:'CK',is_unapproved:'no',word_count:'2-8',include:'audios',sort:'random',limit:50,...o}));if(!r.ok)throw 0;const j=await r.json();if(!Array.isArray(j.data))throw 0;return j.data}finally{clearTimeout(k)}};
- const r=await Promise.allSettled([get({'trans:lang':'ara','trans:is_direct':'yes'}),get({})]);if(n!==rn)return;
- const l=pickReal(r.flatMap(a=>a.value||[]),w);
- rq.l=l;rq.s=l.length?'':r.every(a=>a.status==='rejected')?'تعذّر الوصول إلى التسجيلات. تأكد من الإنترنت، ثم أعد المحاولة.':'لا جملة مناسبة بهذه الكلمة. جرّب كلمة أخرى.';show()}
-const playReal=(id,rate,b)=>{hush();const m=document.getElementById('rm'),p=au=new Audio(API+'audios/'+id+'/file');if(m)m.textContent='';document.querySelectorAll('.it.on').forEach(x=>x.classList.remove('on'));b.closest('.it')?.classList.add('on');
- const no=()=>{if(au===p){au=null;const m=document.getElementById('rm');if(m)m.textContent='تعذّر تشغيل هذا التسجيل. تأكد من الإنترنت، ثم اضغطه مرة أخرى.'}};
- p.defaultPlaybackRate=p.playbackRate=rate;p.onerror=no;p.play().catch(e=>{if(e&&e.name!=='AbortError')no()})};
+ const r=await fetchReal(w);if(n!==rn)return;
+ const l=r.l;
+ rq.l=l;rq.s=l.length?'':r.fail?'تعذّر الوصول إلى التسجيلات. تأكد من الإنترنت، ثم أعد المحاولة.':'لا جملة مناسبة بهذه الكلمة. جرّب كلمة أخرى.';show()}
+let bad=0,wait=0; // bad: today's real recording could not be reached
+const playReal=(id,rate,b)=>{hush();clearTimeout(wait);const m=document.getElementById('rm'),p=au=new Audio(API+'audios/'+id+'/file');if(m)m.textContent='';document.querySelectorAll('.it.on').forEach(x=>x.classList.remove('on'));b?.closest('.it')?.classList.add('on');
+ const no=()=>{clearTimeout(wait);if(au===p){p.pause();au=null;if(view==='ses'&&!ans&&S.ses.steps[S.ses.i]?.k==='real'){bad=1;draw();return}const m=document.getElementById('rm');if(m)m.textContent='تعذّر تشغيل هذا التسجيل. تأكد من الإنترنت، ثم اضغطه مرة أخرى.'}};
+ p.defaultPlaybackRate=p.playbackRate=rate;p.onerror=no;p.onplaying=()=>clearTimeout(wait);wait=setTimeout(no,10000);p.play().catch(e=>{if(e&&e.name!=='AbortError')no()})};
 const realCard=x=>{const p=/\b(read|live|close|use)\b/i.test(x.en)&&x.w?'؟':spell(x.en); // written alike and said in two ways
  return`<div class="it"><button class="ply" data-a="real" data-v="${x.a}" aria-label="اسمع: ${esc(x.en)}">${ic.s}</button><div>${en(x)}${p.includes('؟')?'':`<p class="p2">${p}</p>`}${x.ar?`<p>${esc(x.ar)}</p>`:''}</div><button data-a="rslow" data-v="${x.a}">ببطء</button></div>`};
 const realHTML=()=>{const g=REAL.map(k=>({t:k.t,l:k.l.filter(x=>hit(x.en,x.ar))})).filter(k=>k.l.length),w=rq.w;
@@ -1007,7 +1012,7 @@ const realHTML=()=>{const g=REAL.map(k=>({t:k.t,l:k.l.filter(x=>hit(x.en,x.ar))}
  <details><summary>مصدر التسجيلات</summary><p>صوت المعلم الأمريكي <bdi lang="en">Charles Kelly</bdi> من <bdi lang="en">www.manythings.org/tatoeba</bdi>، برخصة <a href="https://creativecommons.org/licenses/by-nc-nd/3.0/" lang="en"><bdi>CC BY-NC-ND 3.0</bdi></a>. والجمل من <bdi lang="en">tatoeba.org</bdi> برخصة <a href="https://creativecommons.org/licenses/by/2.0/fr/" lang="en"><bdi>CC BY 2.0 FR</bdi></a>.</p></details>`};
 
 // what each published version brought, newest first; the first line is the version now
-const VERS=['كل كلمة جديدة في جملة الدرس يظهر معناها تحتها، وإن ضغطت أي كلمة رأيت معناها. وفي «الجدول» قسم «متحدث حقيقي»: تكتب كلمة إنجليزية فتسمعها في جمل بصوت رجل أمريكي، صوتًا بلا صور، زيادةً لمن أراد','التطبيق صار الأستاذ: درس واحد يقودك كل يوم في السماع والكلام والقراءة والكتابة، ولا يتجاوز نصف ساعة','القصة في الجلسة وحدها بلا تبويب، وما كتبته في «الجدول»','القصة ضمن الجلسة، وتلوين الأخطاء من التصحيح، وسماع القصة بعد كتابتها','القصص، ورقم الإصدار','تصحيح تشكيل النطق على المسموع','صفحة «الجدول» جمعت المحفوظات والكلمات','جدول الكلمات','النطق الطبيعي للجمل، وتقطيعها كلمة كلمة','صوت رجل لكل كلمة وجملة','أول إصدار'];
+const VERS=['في خطوة السماع من درس اليوم جملتان بصوت رجل أمريكي حقيقي، تسمعهما وتختار معناهما. ومع كل كلمة وجملة تتعلمها زر «متحدث حقيقي»','كل كلمة جديدة في جملة الدرس يظهر معناها تحتها، وإن ضغطت أي كلمة رأيت معناها. وفي «الجدول» قسم «متحدث حقيقي»: تكتب كلمة إنجليزية فتسمعها في جمل بصوت رجل أمريكي، صوتًا بلا صور، زيادةً لمن أراد','التطبيق صار الأستاذ: درس واحد يقودك كل يوم في السماع والكلام والقراءة والكتابة، ولا يتجاوز نصف ساعة','القصة في الجلسة وحدها بلا تبويب، وما كتبته في «الجدول»','القصة ضمن الجلسة، وتلوين الأخطاء من التصحيح، وسماع القصة بعد كتابتها','القصص، ورقم الإصدار','تصحيح تشكيل النطق على المسموع','صفحة «الجدول» جمعت المحفوظات والكلمات','جدول الكلمات','النطق الطبيعي للجمل، وتقطيعها كلمة كلمة','صوت رجل لكل كلمة وجملة','أول إصدار'];
 // sc: the day each scene was heard | ear: what he heard right or wrong | err: each kind of mistake, its weight and how often | race: his best minute | les: the day of the last full lesson
 const fresh=()=>({wm:{},mem:{},mine:[],days:{},tr:{},sc:{},ear:{},err:{},race:0,les:'',ses:null,auto:true});
 const sceneOf=id=>SCENES.find(s=>s.id===id);
@@ -1018,7 +1023,7 @@ const clean=o=>{const s=fresh();if(!o||typeof o!=='object')return s;
  for(const[k,x]of Object.entries(o.tr||{}))if(storyOf(k)&&x){const g=n=>typeof x[n]==='string'?x[n]:''; // w written, s as last copied, c the pasted correction, d the day it was copied
   s.tr[k]=typeof x==='string'?{w:x,s:x,c:'',d:''}:{w:g('w'),s:g('s'),c:g('c'),d:g('d')}}
  for(const[k,x]of Object.entries(o.sc||{}))if(sceneOf(k)&&/^\d{4}-\d\d-\d\d$/.test(x))s.sc[k]=x;
- for(const[k,x]of Object.entries(o.ear||{}))if(EXTRA[k]&&x)s.ear[k]={ok:x.ok|0,no:x.no|0,d:String(x.d||'')};
+ for(const[k,x]of Object.entries(o.ear||{}))if((EXTRA[k]||REAL.some(g=>g.l.some(y=>'t'+y.id===k)))&&x)s.ear[k]={ok:x.ok|0,no:x.no|0,d:String(x.d||'')};
  for(const{p}of ERRS){const x=(o.err||{})[p];if(x)s.err[p]={w:Math.min(9,Math.max(1,x.w|0)),ok:x.ok|0,no:x.no|0,n:x.n|0}}
  for(const k of Object.keys(o.wm||{}))if(/^[a-z0-9]{1,20}$/.test(k))s.wm[k]=1;
  s.race=Math.max(0,o.race|0);if(/^\d{4}-\d\d-\d\d$/.test(o.les))s.les=o.les;
@@ -1031,7 +1036,9 @@ try{const raw=localStorage.getItem(KEY);
 }catch(e){}
 let IT={},ALL=[];
 const index=()=>{ALL=[...DECKS.flatMap(d=>d.items),...S.mine];IT={};ALL.forEach(x=>IT[x.id]=x)};index();
-const X=id=>IT[id]||EXTRA[id];
+// the chosen real-speaker sentences as lesson items, 't' and the sentence's number
+const RL=Object.fromEntries(REAL.flatMap(g=>g.l.map(x=>['t'+x.id,{...x,id:'t'+x.id,g}])));
+const X=id=>IT[id]||EXTRA[id]||RL[id];
 if(S.ses&&(!Array.isArray(S.ses.steps)||S.ses.steps.some(s=>s.k==='story'?!storyOf(s.id):s.k==='hear'||s.k==='lines'?!sceneOf(s.id):s.k!=='race'&&!X(s.id))))S.ses=null;
 const stale=()=>{if(S.ses&&S.ses.d&&S.ses.d!==dkey())S.ses=null};stale(); // a new day has its own lesson; what was not tested comes back in it
 if(S.ses){const s=S.ses;while(s.steps[s.i]?.done)s.i++;if(s.i>=s.steps.length)s.end=1} // closed on an answer: it was already counted
@@ -1078,7 +1085,30 @@ const byWord=t=>{const l=words(t),go=n=>{light(n);if(n<l.length)say(l[n],1,()=>g
 const hush=()=>{clearTimeout(seq);if(au){au.onerror=au.onended=null;au.pause();au=null}try{T?.stop()}catch(e){}try{speechSynthesis.cancel()}catch(e){}try{rec?.abort()}catch(e){}rec=null};
 const ic={s:'<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 0 1 0 7M19 6a9 9 0 0 1 0 12"/></svg>',
  m:'<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>'};
-const sayBtns=x=>`<div class="snd"><button data-a="say" data-t="${esc(x.en)}">${ic.s} اسمعها</button><button data-a="slow" data-t="${esc(x.en)}">ببطء</button>${isW(x)?'':`<button data-a="split" data-t="${esc(x.en)}">كلمة كلمة</button>`}</div>`;
+// the same words from a real speaker, anywhere in the lesson: the chosen sentences first, then a search. No fitting recording exists for these
+const NOR=new Set('halal submission quran muhammad saudi arabia islam worship god jesus pork mohannd'.split(' '));
+const SMALL=new Set("i am i'm is are a an the you he she it we they my your do don't to in of not at how what's too by for with so".split(' '));
+const toks=s=>words(s).map(w=>w.toLowerCase().replace(/[’‘`]/g,"'").replace(/[^a-z']/g,'')).filter(Boolean);
+const found=new Map();
+async function realFor(txt){
+ if(found.has(txt))return found.get(txt);
+ const all=Object.values(RL),has=(x,w)=>(' '+toks(x.en).join(' ')+' ').includes(' '+w.join(' ')+' ');let fail=false;
+ const one=async w=>{const near=all.filter(x=>has(x,w));if(near.length>2)return near;const r=await fetchReal(w);fail=fail||r.part;return[...near,...r.l]};
+ const w=toks(txt),whole=w.length>1;let l=w.length>7||w.some(a=>NOR.has(a))?[]:await one(w),by=w.join(' '),part=false;
+ if(!l.length&&whole)for(const a of [...new Set(w)].filter(a=>!NOR.has(a)&&!SMALL.has(a)&&means(a)).sort((a,b)=>b.length-a.length).slice(0,2)){l=await one([a]);by=a;part=true;if(l.length)break}
+ const o={l,by,part,fail};if(l.length||!fail)found.set(txt,o);return o}
+const realBtn=t=>{const w=toks(t);return w.some(a=>!NOR.has(a)&&(w.length<2||!SMALL.has(a)))?`<button data-a="rl" data-t="${esc(t)}">متحدث حقيقي</button>`:''};
+async function showReal(b){
+ const tw=b.closest('.tw'),host=tw||b.closest('.snd');let box=tw?tw.querySelector('.rl'):host.nextElementSibling;
+ if(!box||!box.classList.contains('rl')){box=document.createElement('div');box.className='rl';tw?tw.append(box):host.after(box)}
+ document.querySelectorAll('.rl').forEach(x=>x!==box&&x.remove());hush();
+ const n=box.dataset.t===b.dataset.t?+box.dataset.n+1:0;box.dataset.t=b.dataset.t;box.dataset.n=n;box.innerHTML='<p role="status">أبحث عنها…</p>';
+ const r=await realFor(b.dataset.t);if(!box.isConnected||box.dataset.t!==b.dataset.t||+box.dataset.n!==n)return;
+ if(!r.l.length){box.innerHTML=`<p role="status">${r.fail?'تعذّر الوصول إلى التسجيلات. تأكد من الإنترنت، ثم أعد المحاولة.':'لا تسجيل حقيقي لها. اكتف بصوت التطبيق.'}</p>`;box.dataset.n=-1;return}
+ const x=r.l[n%r.l.length],p=/\b(read|live|close|use)\b/i.test(x.en)&&x.w?'؟':spell(x.en);
+ box.innerHTML=`${r.part?`<p>لا تسجيل للجملة كما هي، وهذه جملة فيها <bdi lang="en">${esc(r.by)}</bdi>:</p>`:''}<p class="en" lang="en">${esc(x.en)}</p>${p.includes('؟')?'':`<p class="p2">${p}</p>`}${x.ar?`<p>${esc(x.ar)}</p>`:''}<div class="snd"><button data-a="real" data-v="${x.a}">${ic.s} أعدها</button><button data-a="rslow" data-v="${x.a}">ببطء</button>${r.l.length>1?`<button data-a="rl2">غيرها</button>`:''}</div><p id="rm" role="status"></p>`;
+ playReal(x.a,1)}
+const sayBtns=x=>`<div class="snd"><button data-a="say" data-t="${esc(x.en)}">${ic.s} اسمعها</button><button data-a="slow" data-t="${esc(x.en)}">ببطء</button>${isW(x)?'':`<button data-a="split" data-t="${esc(x.en)}">كلمة كلمة</button>`}${ans||S.ses?.steps[S.ses.i]?.k==='card'?realBtn(x.en):''}</div>`;
 // what a word means. Each word of a sentence is explained the first time the lesson shows it (S.wm), and again whenever it is tapped
 const means=w=>WHOLE[key(w)]?.ar||MEAN[key(w)]?.ar||MORE[key(w)]||'';
 const both=s=>esc(s).replace(/[A-Za-z][A-Za-z ]*[A-Za-z]|\bI\b/g,w=>`<bdi lang="en">${w}</bdi>`);
@@ -1086,8 +1116,8 @@ const fresh1=l=>{const seen=new Set();return l.flatMap(x=>words(x.en)).filter(w=
 const gloss=l=>{const n=fresh1(l.filter(x=>!isW(x)));return n.length?`<div class="gls"><b>معنى كلمات الجملة</b>${n.map(w=>`<p><span class="en" lang="en">${esc(w)}</span> <span>${both(means(w))}</span></p>`).join('')}</div>`:''};
 const meet=l=>l.forEach(x=>words(x.en).forEach(w=>{if(means(w))S.wm[key(w)]=1}));
 const tapped=b=>{const box=b.closest('.bub,.fb');if(!box)return;box.querySelectorAll('.wd').forEach(y=>y.classList.toggle('on',y===b));
- const st=S.ses?.steps[S.ses.i],m=means(b.dataset.t);box.querySelector('.tw')?.remove();if(!m||!ans&&st?.k!=='card')return; // before he answers, the meaning would give the answer away
- const p=document.createElement('p');p.className='tw';p.setAttribute('role','status');p.innerHTML=`<bdi class="en" lang="en">${esc(b.dataset.t)}</bdi> ${both(m)}`;box.append(p)};
+ const st=S.ses?.steps[S.ses.i],m=means(b.dataset.t);box.querySelector('.tw')?.remove();const rb=realBtn(b.dataset.t);if(!m&&!rb||!ans&&st?.k!=='card')return; // before he answers, the meaning would give the answer away
+ const p=document.createElement('div');p.className='tw';p.setAttribute('role','status');p.innerHTML=`<bdi class="en" lang="en">${esc(b.dataset.t)}</bdi> ${both(m)}${rb?`<div class="snd">${rb}</div>`:''}`;box.append(p)};
 const tap=x=>isW(x)?en(x):`<span class="en" lang="en">${x.en.split(/\s+/).map(w=>`<button class="wd" data-a="word" data-t="${esc(words(w)[0]||w)}">${esc(w)}</button>`).join(' ')}</span>`;
 const micBtn=()=>SR&&!micOff?`<button data-a="mic" id="mic">${ic.m} قلها في الميكروفون</button>`:'';
 function listen(x,typed){
@@ -1126,24 +1156,29 @@ const todayErrs=()=>{const l=[...ERRS],out=[];
  while(out.length<4){let c=Math.random()*l.reduce((n,k)=>n+errOf(k).w,0),i=0;while(i<l.length-1&&(c-=errOf(l[i]).w)>0)i++;out.push(...l.splice(i,1))}
  out.push(l.sort((a,b)=>errOf(a).w-errOf(b).w)[0]);return mix(out).map(k=>k.items[errOf(k).n%k.items.length])};
 const ear=x=>({p:'ear',k:'ear',id:x.id,o:mix([x.en,...x.o])});
+// two real sentences: what he missed, then the unheard with the fewest new words, then the oldest. Only with the internet
+const todayReal=()=>{if(!navigator.onLine)return[];
+ const kn=new Set([...Object.keys(S.wm),...ALL.filter(x=>S.mem[x.id]).flatMap(x=>words(x.en).map(key))]),v=x=>{const m=S.ear[x.id];return!m?1:m.no>m.ok?0:2},un=x=>words(x.en).filter(w=>!kn.has(key(w))).length;
+ return Object.values(RL).map((x,i)=>[v(x),v(x)===1?un(x):0,v(x)===2?S.ear[x.id].d:'',i,x]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]||(a[2]<b[2]?-1:a[2]>b[2]?1:a[3]-b[3])).slice(0,2).map(a=>a[4])};
+const real=x=>{const l=mix(x.g.l.filter(y=>y.ar!==x.ar)).slice(0,2);return{p:'ear',k:'real',id:x.id,o:mix(['t'+l[0].id,'t'+l[1].id,x.id])}};
 const turns=s=>s.l.flatMap((l,i)=>i%2?[{p:'role',k:'role',id:'r'+s.id+i}]:[]);
 const known=()=>ALL.filter(x=>S.mem[x.id]&&S.mem[x.id].b);
 // a whole lesson, or (from «الأقسام», or for review only) its short form
 function start(k,only,full){
  const old=due().slice(0,full?12:CAP+(only?5:0)),it=only||!k?[]:newIn(k).slice(0,NEW);
  if(!full&&!old.length&&!it.length)return;
- const sc=todayScene(),P=(b,l)=>b?l:[];
+ const sc=todayScene(),rl=full?todayReal():[],P=(b,l)=>b?l:[];
  S.ses={d:dkey(),full:!!full,t:full?'درس اليوم':it.length?k.t:'مراجعة',ids:it.map(x=>x.id),old:old.map(x=>x.id),fx:{},i:0,sec:0,ok:{},steps:[...old.map(recall),
-  ...P(full,[...todayEars().map(ear),...sc.q.map((q,n)=>({p:'ear',k:'hear',id:sc.id,n,o:mix([0,1,2])})),{p:'ear',k:'lines',id:sc.id}]),
+  ...P(full,[...todayEars().slice(0,rl.length?2:3).map(ear),...rl.map(real),...sc.q.map((q,n)=>({p:'ear',k:'hear',id:sc.id,n,o:mix([0,1,2])})),{p:'ear',k:'lines',id:sc.id}]),
   ...it.map(x=>({p:'learn',k:'card',id:x.id})),...mix(it).map(x=>mean('drill',x)),...mix(it).map(x=>make('drill',x)),
   ...P(full,[...todayErrs().map(x=>make('fix',x)),...turns(sc)]),...mix(it).map(x=>make('test',x)),
   ...P(full&&known().length+it.length>=6,[{p:'race',k:'race'}]),...P(full&&todayStory(),[{p:'story',k:'story',id:todayStory()?.[0]}])]};
  go();
 }
-function go(){hush();ans=null;shown=0;clearInterval(run);run=0;pick=[];heard='';view='ses';save();draw();scrollTo(0,0);const s=S.ses,st=s.steps[s.i];if(!S.auto||!st)return;const x=X(st.id);
- if(st.k==='card'||st.k==='mean')say(x.en);else if(st.k==='ear')say(x.en,1,null,fast(x.en));else if(st.k==='hear'&&!st.n)playAll(sceneOf(st.id));else if(st.k==='role'){const l=x.sc.l[x.i-1];say(l.en,1,null,l.f)}}
+function go(){hush();clearTimeout(wait);bad=0;ans=null;shown=0;clearInterval(run);run=0;pick=[];heard='';view='ses';save();draw();scrollTo(0,0);const s=S.ses,st=s.steps[s.i];if(!S.auto||!st)return;const x=X(st.id);
+ if(st.k==='card'||st.k==='mean')say(x.en);else if(st.k==='ear')say(x.en,1,null,fast(x.en));else if(st.k==='real')playReal(x.a,1);else if(st.k==='hear'&&!st.n)playAll(sceneOf(st.id));else if(st.k==='role'){const l=x.sc.l[x.i-1];say(l.en,1,null,l.f)}}
 // half an hour is the limit: past it the lesson still tests what is new, and leaves the rest
-function next(){const s=S.ses,was=s.steps[s.i];meet(was.k!=='role'&&X(was.id)?[X(was.id)]:[]);s.i++;const st=s.steps[s.i];
+function next(){const s=S.ses,was=s.steps[s.i];if(bad){s.steps=s.steps.filter((y,j)=>j<=s.i||y.k!=='real')}else meet(was.k!=='role'&&X(was.id)?[X(was.id)]:[]);s.i++;const st=s.steps[s.i];
  if(s.full&&st&&st.p!==was.p&&s.sec>=GOAL){const seen=s.steps.slice(0,s.i),l=seen.some(y=>y.p==='learn')?s.steps.slice(s.i).filter(y=>y.p==='test'):[];if(l.length<s.steps.length-s.i)s.cut=1;s.steps=[...seen,...l]}
  if(s.i>=s.steps.length){s.end=1;if(s.full)S.les=dkey()}go()}
 const fast=t=>'f/'+slug(t);
@@ -1158,10 +1193,10 @@ function judge(good,val){
   if(good){m.b=Math.min(IV.length,m.b+1);m.ok++}else{m.b=Math.max(0,m.b-2);m.no++}
   m.due=dkey(good?IV[m.b-1]:1);S.mem[st.id]=m;s.ok[st.id]=good?1:0}
  if(st.p==='fix'&&!st.again){const k=ERRS.find(k=>k.p===X(st.id).p),m=S.err[k.p]={...errOf(k)};m.n++;s.fx[k.p]=good?1:0;if(good){m.ok++;m.w=Math.max(1,m.w-1)}else{m.no++;m.w=Math.min(9,m.w+2)}}
- if(st.k==='ear'&&!st.again){const m=S.ear[st.id]={ok:0,no:0,...S.ear[st.id],d:dkey()};good?m.ok++:m.no++}
- if(!good&&st.p!=='test'&&!st.again&&st.k!=='hear'){let j=s.i;while(s.steps[j+1]&&s.steps[j+1].p===st.p&&(st.k!=='ear'||s.steps[j+1].k==='ear'))j++;s.steps.splice(j+1,0,{...(st.k==='role'?{p:'role',k:'role',id:st.id}:st.k==='ear'?ear(X(st.id)):(st.k==='mean'?mean:make)(st.p,X(st.id))),again:1})}
+ if((st.k==='ear'||st.k==='real')&&!st.again){const m=S.ear[st.id]={ok:0,no:0,...S.ear[st.id],d:dkey()};good?m.ok++:m.no++}
+ if(!good&&st.p!=='test'&&!st.again&&st.k!=='hear'&&st.k!=='real'){let j=s.i;while(s.steps[j+1]&&s.steps[j+1].p===st.p&&(st.k!=='ear'||s.steps[j+1].k==='ear'))j++;s.steps.splice(j+1,0,{...(st.k==='role'?{p:'role',k:'role',id:st.id}:st.k==='ear'?ear(X(st.id)):(st.k==='mean'?mean:make)(st.p,X(st.id))),again:1})}
  if(st.k==='role'){next();return}
- save();draw();document.getElementById('nx')?.focus({preventScroll:true});document.querySelector('.fb')?.scrollIntoView({block:'nearest'});if(st.k==='hear'){if(!good)playAll(sceneOf(st.id))}else if(S.auto)st.k==='ear'?say(X(st.id).en,.65,null,fast(X(st.id).en)):say(X(st.id).en);
+ save();draw();document.getElementById('nx')?.focus({preventScroll:true});document.querySelector('.fb')?.scrollIntoView({block:'nearest'});if(st.k==='hear'){if(!good)playAll(sceneOf(st.id))}else if(st.k==='real'){if(S.auto)playReal(X(st.id).a,good?1:.7)}else if(S.auto)st.k==='ear'?say(X(st.id).en,.65,null,fast(X(st.id).en)):say(X(st.id).en);
 }
 
 // ---- screens
@@ -1178,7 +1213,7 @@ const rows=(it,s)=>`<div class="sum">${it.map(x=>`<div>${en(x)}<small>${x.pr?esc
 
 // today's lesson as the teacher laid it out: its parts in order, each with what it holds
 const PLAN=()=>{const n=due().length,nk=nextDeck(),nw=nk?Math.min(NEW,newIn(nk).length):0,sc=todayScene(),y=todayStory();
- return[n?['review',cnt(Math.min(n,12),'جملة واحدة','جملتان','جمل كدت تنساها','جملة كدت تنساها')]:0,['ear',`مشهد «${esc(sc.t)}» وثلاث جمل سريعة`],nw?['learn',`${cnt(nw,'واحدة','اثنتان','جديدة','جديدة')} من «${esc(nk.t)}»`]:0,nw?['drill','تستعمل الجديد من ذاكرتك']:0,['fix','خمس جمل، وأكثرها مما تخطئ فيه'],['role',`ترد على الرجل في «${esc(sc.t)}»`],nw?['test','الجديد وحده']:0,known().length+nw>=6?['race','ستون ثانية بما تعرفه']:0,y?['story',`تكتب «${esc(y[1])}» بالإنجليزية`]:0].filter(Boolean)};
+ return[n?['review',cnt(Math.min(n,12),'جملة واحدة','جملتان','جمل كدت تنساها','جملة كدت تنساها')]:0,['ear',`مشهد «${esc(sc.t)}» ${navigator.onLine?' وجملتان سريعتان وجملتان بصوت رجل أمريكي':' وثلاث جمل سريعة'}`],nw?['learn',`${cnt(nw,'واحدة','اثنتان','جديدة','جديدة')} من «${esc(nk.t)}»`]:0,nw?['drill','تستعمل الجديد من ذاكرتك']:0,['fix','خمس جمل، وأكثرها مما تخطئ فيه'],['role',`ترد على الرجل في «${esc(sc.t)}»`],nw?['test','الجديد وحده']:0,known().length+nw>=6?['race','ستون ثانية بما تعرفه']:0,y?['story',`تكتب «${esc(y[1])}» بالإنجليزية`]:0].filter(Boolean)};
 const planHTML=(l,s)=>{const now=s&&s.steps[s.i]?.p,at=now?l.findIndex(a=>a[0]===now):-1;
  return`<ol class="pln">${l.map((a,i)=>{const p=PH.find(p=>p[0]===a[0]);return`<li class="${s?i<at?'past':i===at?'on':'':''}"><b>${p[1]}</b><span>${a[1]}</span><i>${s&&i<at?'✓':d(p[2])+' د'}</i></li>`}).join('')}</ol>`};
 function vHome(){
@@ -1217,7 +1252,7 @@ const listHTML=()=>{
   return f.length?`<div class="ls">${f.map(x=>{const o=S.tr[x[0]];return`<button data-a="story" data-i="${x[0]}" class="${o.c?'done':''}"><b>${esc(x[1])}</b><span class="st">${o.c?'صُحّحت ✓':o.s?'تنتظر التصحيح':'بدأتها'}</span></button>`}).join('')}</div>`:none(l.length?miss:'القصة آخر خطوة في جلسة اليوم، وما تكتبه يظهر هنا.')}
  const at=x=>S.mem[x.id]?S.mem[x.id].due:'',l=ALL.filter(x=>{const m=S.mem[x.id];return filt==='my'?m||x.d==='mine':m&&m.no>=2&&m.b<3}).sort((a,b)=>at(a)<at(b)?-1:at(a)>at(b)?1:0),f=l.filter(x=>hit(x.en,x.ar));
  return f.length?f.map(card).join(''):none(l.length?miss:filt==='my'?'ما تحفظه في الجلسات يظهر هنا بموعد مراجعته.':'لا شيء يتعبك الآن. ما تخطئ فيه مرتين يظهر هنا.')};
-const HEAD={real:'زيادة في السماع: جمل قالها رجل أمريكي، صوتًا بلا صور. تحتاج إلى الإنترنت، ودرس اليوم لا يتغير.',w:'كلمات التطبيق كلها. اضغط الكلمة لتسمعها، و✓ لما حفظته أو حفظت جملة فيها.',s:'كل جمل التطبيق، وموعد مراجعة ما حفظته منها.',my:'ما أضفته وما حفظته، والأقرب مراجعةً أولًا.',hard:'ما أخطأت فيه مرتين أو أكثر ولم يثبت بعد.',st:'القصص التي كتبتها. اضغط القصة لترى أخطاءك وتسمعها صحيحة.'};
+const HEAD={real:'زيادة في السماع: جمل قالها رجل أمريكي، صوتًا بلا صور. تحتاج إلى الإنترنت، وتجدها داخل درس اليوم أيضًا.',w:'كلمات التطبيق كلها. اضغط الكلمة لتسمعها، و✓ لما حفظته أو حفظت جملة فيها.',s:'كل جمل التطبيق، وموعد مراجعة ما حفظته منها.',my:'ما أضفته وما حفظته، والأقرب مراجعةً أولًا.',hard:'ما أخطأت فيه مرتين أو أكثر ولم يثبت بعد.',st:'القصص التي كتبتها. اضغط القصة لترى أخطاءك وتسمعها صحيحة.'};
 function vMem(){
  app.innerHTML=`<div class="top sm"><div class="w"><h1>الجدول</h1><p>${HEAD[filt]}</p></div></div><div class="w box">
  ${adding?`<form id="add"><label>بالإنجليزية<input id="fEn" dir="ltr" lang="en" autocapitalize="off" autocomplete="off" value="${esc(form.en)}"></label><label>معناها بالعربية<input id="fAr" autocomplete="off" value="${esc(form.ar)}"></label><label>نطقها بحروف عربية (اختياري)<input id="fPr" autocomplete="off" value="${esc(form.pr)}"></label><button class="go">احفظها</button><button type="button" data-a="addx">إلغاء</button></form>`:'<button class="go" data-a="add">أضف جملة أو لفظًا</button>'}
@@ -1259,6 +1294,12 @@ function vSes(){
   `<p class="note">${ans?'':'ماذا قال؟'}</p><div class="opts">${st.o.map((o,i)=>`<button data-a="oear" data-i="${i}" ${ans?'disabled':''} class="${ans?(o===x.en?'r':i===ans.val?'x':''):''}"><span class="en" lang="en">${esc(o)}</span></button>`).join('')}</div>
   ${ans?`<div class="fb ${good?'g':'b'}" role="status"><strong>${good?'أذنك التقطتها!':'لا بأس، اسمعها الآن ببطء.'}</strong>${x.full!==x.en?`<p>أصلها كاملة:</p><span class="en" lang="en">${esc(x.full)}</span><p>وفي الكلام السريع تُدمج.</p>`:''}</div>${gloss([x])}
   <div class="snd">${btn('slow',x.en,'ببطء',f)}${btn('say',x.en,ic.s+' بسرعتها',f)}${good||ans.val<0?'':btn('say',st.o[ans.val],'التي اخترتها',fast(st.o[ans.val]))}</div><button class="go" id="nx" data-a="next">التالي</button>`:'<button data-a="dear">لم ألتقطها</button>'}`);return}
+ if(st.k==='real'){ // a real man's voice, for the meaning
+  if(bad){shell('<p class="mean">تعذّر الوصول إلى التسجيل</p>','<p class="note">هذه الجملة تحتاج إلى الإنترنت. أكمل درسك بدونها.</p><button class="go" id="nx" data-a="next">أكمل الدرس</button><button data-a="ragain">أعد المحاولة</button>');return}
+  const good=ans&&ans.good;
+  shell(ans?`${tap(x)}<p class="p">${spell(x.en)}</p><p>${esc(x.ar)}</p>`:`<button class="ply big" data-a="real" data-v="${x.a}" aria-label="اسمعها بصوت رجل أمريكي">${ic.s}</button><p>اسمعها بصوت رجل أمريكي</p>`,
+  `<p class="note">${ans?'':'ما معنى ما قال؟'}</p><div class="opts">${st.o.map((o,i)=>`<button data-a="oreal" data-i="${i}" ${ans?'disabled':''} class="${ans?(o===x.id?'r':i===ans.val?'x':''):''}">${esc(X(o)?.ar||'')}</button>`).join('')}</div>
+  ${ans?`<div class="fb ${good?'g':'b'}" role="status"><strong>${good?'فهمت متحدثًا حقيقيًا!':'لا بأس، اسمعها الآن ببطء.'}</strong></div>${gloss([x])}`:''}<div class="snd"><button data-a="rslow" data-v="${x.a}">ببطء</button>${ans?`<button data-a="real" data-v="${x.a}">${ic.s} بسرعتها</button>`:''}</div><p id="rm" role="status" class="note"></p>${ans?'<button class="go" id="nx" data-a="next">التالي</button>':'<button data-a="dreal">لم أفهمها</button>'}`);return}
  if(st.k==='hear'){const q=sc.q[st.n];
   shell(big('scene',ans?'اسمع المشهد مرة أخرى':st.n?'أعد السماع إن احتجت':'اسمع المشهد كاملًا بلا نص'),
   `<p class="mean">${q[0]}</p><div class="opts">${st.o.map(i=>`<button data-a="ohear" data-i="${i}" ${ans?'disabled':''} class="${ans?(i===0?'r':i===ans.val?'x':''):''}">${q[i+1]}</button>`).join('')}</div>${ans?`<div class="fb ${ans.good?'g':'b'}" role="status"><strong>${ans.good?'فهمت المشهد!':'اسمعه مرة أخرى وستلتقطها.'}</strong></div><button class="go" id="nx" data-a="next">التالي</button>`:''}`);return}
@@ -1351,6 +1392,8 @@ app.addEventListener('click',e=>{
  if(a!=='del')delId='';if(a!=='copy'&&a!=='load'&&a!=='say'&&a!=='word')msg='';
  if(a==='say'||a==='slow'){light(-1);say(b.dataset.t,a==='slow'?.7:1,null,b.dataset.f)}
  else if(a==='tell')tell(storyOf(b.dataset.i));
+ else if(a==='rl')showReal(b);
+ else if(a==='rl2'){const x=b.closest('.rl');showReal(x.closest('.tw')?x.closest('.tw').querySelector('[data-a=rl]'):x.previousElementSibling.querySelector('[data-a=rl]'))}
  else if(a==='real'||a==='rslow')playReal(v,a==='rslow'?.7:1,b);
  else if(a==='rfind'||a==='rmore')findReal();
  else if(a==='split')byWord(b.dataset.t);
@@ -1362,7 +1405,9 @@ app.addEventListener('click',e=>{
  else if(a==='fast')say(X(st.id).en,1,null,fast(X(st.id).en));
  else if(a==='scene')playAll(sceneOf(st.id));
  else if(a==='oear')judge(st.o[i]===X(st.id).en,i);
- else if(a==='dear')judge(false,-1);
+ else if(a==='dear'||a==='dreal')judge(false,-1);
+ else if(a==='oreal')judge(st.o[i]===st.id,i);
+ else if(a==='ragain'){bad=0;draw();playReal(X(st.id).a,1)}
  else if(a==='ohear')judge(i===0,i);
  else if(a==='heard'){S.sc[st.id]=dkey();S.days[dkey()]=(S.days[dkey()]||0)+1;st.done=1;next()}
  else if(a==='rshow'){const h=document.getElementById('heard');heard=h?h.innerHTML:'';shown=1;hush();draw();const x=X(st.id);say(x.en,1,null,x.f)}
@@ -1383,7 +1428,7 @@ app.addEventListener('click',e=>{
  else if(a==='addx'){adding=false;form={en:'',ar:'',pr:''};draw()}
  else if(a==='filt'){hush();filt=v;delId='';draw()}
  else if(a==='del'){if(delId!==v){delId=v;b.textContent='متأكد؟';return}delId='';S.mine=S.mine.filter(x=>x.id!==v);delete S.mem[v];if(s&&s.steps.some(x=>x.id===v))S.ses=null;index();save();draw()}
- else if(a==='copy'){const t=JSON.stringify({mem:S.mem,mine:S.mine,days:S.days,tr:S.tr,sc:S.sc,ear:S.ear,err:S.err,race:S.race,les:S.les,auto:S.auto}),bm=document.getElementById('bm'),f=document.getElementById('bk');const no=()=>{f.value=t;f.select();bm.textContent='انسخ النص الظاهر في الخانة.'};
+ else if(a==='copy'){const t=JSON.stringify({mem:S.mem,mine:S.mine,days:S.days,tr:S.tr,sc:S.sc,wm:S.wm,ear:S.ear,err:S.err,race:S.race,les:S.les,auto:S.auto}),bm=document.getElementById('bm'),f=document.getElementById('bk');const no=()=>{f.value=t;f.select();bm.textContent='انسخ النص الظاهر في الخانة.'};
   try{navigator.clipboard.writeText(t).then(()=>bm.textContent='نُسخ حفظك. الصقه في ملاحظاتك.',no)}catch(e){no()}}
  else if(a==='story'){hush();from=view;story=b.dataset.i;view='sto';draw();scrollTo(0,0)}
  else if(a==='back'){hush();view=from;draw();scrollTo(0,0)}
@@ -1404,6 +1449,7 @@ app.addEventListener('click',e=>{
   for(const k in n.days)S.days[k]=Math.max(S.days[k]||0,n.days[k]);
   for(const k in n.tr)if(!S.tr[k]||!S.tr[k].c&&n.tr[k].c||!S.tr[k].s&&n.tr[k].s)S.tr[k]=n.tr[k];
   for(const k in n.sc)if(!(S.sc[k]>n.sc[k]))S.sc[k]=n.sc[k];
+  Object.assign(S.wm,n.wm);
   for(const f of['ear','err'])for(const k in n[f])if(!S[f][k]||n[f][k].ok+n[f][k].no>S[f][k].ok+S[f][k].no)S[f][k]=n[f][k];
   S.race=Math.max(S.race,n.race);if(n.les>S.les)S.les=n.les;
   index();save();msg='استُعيد حفظك.';draw()}
