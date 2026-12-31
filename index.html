@@ -144,7 +144,7 @@ details{border-top:1px solid var(--line);padding-top:8px}.req{border:0;padding:0
 {
 // ---- content: English | pronunciation | Arabic. An item's id is its deck id plus its place, so only add at the end of a deck.
 const RAW={
-greet:['التحية',`Hello|هِـ-لُوْ|مرحبًا
+greet:['التحية',`Hello|هِ-لُو|مرحبًا
 Good morning|قُودْ مُورْ-نِينْقْ|صباح الخير
 Good evening|قُودْ إِيڤْ-نِينْقْ|مساء الخير
 How are you?|هَاوْ آرْ يُو|كيف حالك؟
@@ -164,7 +164,7 @@ They are here.|ذَيْ آرْ هِيرْ|هم هنا.
 My language is Arabic.|مَايْ لَانْقْ-وِدْجْ إِزْ أَ-رَ-بِكْ|لغتي العربية.
 The door is open.|ذَ دُورْ إِزْ أُو-پِنْ|الباب مفتوح.
 I am at home.|آيْ آمْ آتْ هُومْ|أنا في البيت.`,'العربية تقول «أنا جاهز» بلا فعل، والإنجليزية تحتاج فعلًا في الوسط: I معها am، وHe وShe وIt وكل اسم مفرد معها is، وYou وWe وThey معها are.'],
-ask:['القواعد: النفي والسؤال',`I am not busy.|آيْ آمْ نَاتْ بِـ-زِي|لست مشغولًا.
+ask:['القواعد: النفي والسؤال',`I am not busy.|آيْ آمْ نَاتْ بِ-زِي|لست مشغولًا.
 He is not here.|هِي إِزْ نَاتْ هِيرْ|هو ليس هنا.
 It is not easy.|إِتْ إِزْ نَاتْ إِي-زِي|إنه ليس سهلًا.
 They are not ready.|ذَيْ آرْ نَاتْ رِ-دِي|هم ليسوا جاهزين.
@@ -179,7 +179,7 @@ I don't like noise.|آيْ دُونْتْ لَايْكْ نُويْزْ|لا أ�
 We don't eat pork.|وِي دُونْتْ إِيتْ پُورْكْ|لا نأكل لحم الخنزير.
 They don't speak Arabic.|ذَيْ دُونْتْ سْپِيكْ أَ-رَ-بِكْ|هم لا يتكلمون العربية.
 You don't need this.|يُو دُونْتْ نِيدْ ذِسْ|لا تحتاج هذا.
-Do you like coffee?|دُو يُو لَايْكْ كُـ-فِي|هل تحب القهوة؟
+Do you like coffee?|دُو يُو لَايْكْ كُ-فِي|هل تحب القهوة؟
 Do you want water?|دُو يُو وَانْتْ وُ-تَرْ|هل تريد ماءً؟
 Do you live here?|دُو يُو لِڤْ هِيرْ|هل تسكن هنا؟
 Do you speak Arabic?|دُو يُو سْپِيكْ أَ-رَ-بِكْ|هل تتكلم العربية؟
@@ -190,7 +190,7 @@ Three|ثْرِي|ثلاثة
 Four|فُورْ|أربعة
 Five|فَايْڤْ|خمسة
 Six|سِكْسْ|ستة
-Seven|سِـ-ڤِنْ|سبعة
+Seven|سِ-ڤِنْ|سبعة
 Eight|أَيْتْ|ثمانية
 Nine|نَايْنْ|تسعة
 Ten|تِنْ|عشرة`],
@@ -200,13 +200,13 @@ You're welcome.|يُورْ وِلْ-كَمْ|عفوًا.
 Excuse me.|إِكْسْ-كْيُوزْ مِي|لو سمحت.
 I'm sorry.|آيْمْ سَا-رِي|أنا آسف.
 No problem.|نُو پْرَابْ-لِمْ|لا مشكلة.
-See you tomorrow.|سِي يُو تِـ-مَا-رُو|أراك غدًا.
+See you tomorrow.|سِي يُو تِ-مَا-رُو|أراك غدًا.
 Have a nice day.|هَاڤْ أَ نَايْسْ دَيْ|طاب يومك.
 Take care.|تَيْكْ كَيْرْ|اعتنِ بنفسك.
 Goodbye|قُودْ-بَايْ|مع السلامة`],
 help:['حين لا تفهم',`I don't understand.|آيْ دُونْتْ أَنْ-دَرْ-سْتَانْدْ|لا أفهم.
 Please speak slowly.|پْلِيزْ سْپِيكْ سْلُو-لِي|تكلّم ببطء من فضلك.
-Can you repeat that?|كَانْ يُو رِـ-پِيتْ ذَاتْ|هل يمكنك إعادة ذلك؟
+Can you repeat that?|كَانْ يُو رِ-پِيتْ ذَاتْ|هل يمكنك إعادة ذلك؟
 What does this mean?|وَتْ دَزْ ذِسْ مِينْ|ماذا يعني هذا؟
 I'm learning English.|آيْمْ لَرْ-نِينْقْ إِنْقْ-لِشْ|أنا أتعلم الإنجليزية.
 Can you help me?|كَانْ يُو هِلْپْ مِي|هل يمكنك مساعدتي؟
@@ -224,8 +224,8 @@ Wife|وَايْفْ|زوجة
 Husband|هَزْ-بِنْدْ|زوج
 Friend|فْرِنْدْ|صديق
 Neighbor|نَيْ-بَرْ|جار`],
-days:['الأيام والوقت',`Today|تِـ-دَيْ|اليوم
-Tomorrow|تِـ-مَا-رُو|غدًا
+days:['الأيام والوقت',`Today|تِ-دَيْ|اليوم
+Tomorrow|تِ-مَا-رُو|غدًا
 Yesterday|يِسْ-تَرْ-دَيْ|أمس
 Now|نَاوْ|الآن
 Sunday|سَنْ-دَيْ|الأحد
@@ -239,21 +239,21 @@ What time is it?|وَتْ تَايْمْ إِزْ إِتْ|كم الساعة؟`]
 food:['الطعام والمطعم',`Water|وُ-تَرْ|ماء
 Bread|بْرِدْ|خبز
 Rice|رَايْسْ|أرز
-Chicken|تْشِـ-كِنْ|دجاج
-Coffee|كُـ-فِي|قهوة
+Chicken|تْشِ-كِنْ|دجاج
+Coffee|كُ-فِي|قهوة
 Tea|تِي|شاي
 I'm hungry.|آيْمْ هَنْقْ-رِي|أنا جائع.
 I would like water, please.|آيْ وُودْ لَايْكْ وُ-تَرْ پْلِيزْ|أريد ماءً من فضلك.
-Is this halal?|إِزْ ذِسْ هِـ-لَالْ|هل هذا حلال؟
+Is this halal?|إِزْ ذِسْ هِ-لَالْ|هل هذا حلال؟
 The bill, please.|ذَ بِلْ پْلِيزْ|الحساب من فضلك.`],
 shop:['السوق',`How much is this?|هَاوْ مَتْشْ إِزْ ذِسْ|بكم هذا؟
 It is too expensive.|إِتْ إِزْ تُو إِكْسْ-پِنْ-سِڤْ|إنه غالٍ جدًا.
 I want this one.|آيْ وَانْتْ ذِسْ وَنْ|أريد هذا.
-Do you have a bigger size?|دُو يُو هَاڤْ أَ بِـ-قَرْ سَايْزْ|هل عندك مقاس أكبر؟
+Do you have a bigger size?|دُو يُو هَاڤْ أَ بِ-قَرْ سَايْزْ|هل عندك مقاس أكبر؟
 Can I pay by card?|كَانْ آيْ پَيْ بَايْ كَارْدْ|هل أدفع بالبطاقة؟
 I'm just looking.|آيْمْ جَسْتْ لُ-كِينْقْ|أنا أتفرج فقط.
 Cheap|تْشِيپْ|رخيص
-Money|مَـ-نِي|مال
+Money|مَ-نِي|مال
 Open|أُو-پِنْ|مفتوح
 Closed|كْلُوزْدْ|مغلق`],
 road:['الطريق والسفر',`Where is the mosque?|وَيْرْ إِزْ ذَ مَاسْكْ|أين المسجد؟
@@ -280,32 +280,32 @@ health:['الصحة',`I feel sick.|آيْ فِيلْ سِكْ|أشعر أني م
 I need a doctor.|آيْ نِيدْ أَ دَاكْ-تَرْ|أحتاج طبيبًا.
 My head hurts.|مَايْ هِدْ هَرْتْسْ|رأسي يؤلمني.
 Call an ambulance.|كُولْ آنْ آمْ-بْيُو-لَنْسْ|اتصل بالإسعاف.
-Where is the pharmacy?|وَيْرْ إِزْ ذَ فَارْ-مِـ-سِي|أين الصيدلية؟
-Medicine|مِـ-دِ-سِنْ|دواء
-Hospital|هَاسْ-پِـ-تَلْ|مستشفى
+Where is the pharmacy?|وَيْرْ إِزْ ذَ فَارْ-مِ-سِي|أين الصيدلية؟
+Medicine|مِ-دِ-سِنْ|دواء
+Hospital|هَاسْ-پِ-تَلْ|مستشفى
 Pain|پَيْنْ|ألم
 Tired|تَا-يَرْدْ|متعب
-I feel better now.|آيْ فِيلْ بِـ-تَرْ نَاوْ|أشعر بتحسن الآن.`],
+I feel better now.|آيْ فِيلْ بِ-تَرْ نَاوْ|أشعر بتحسن الآن.`],
 faith:['الدعوة: التعريف بالإسلام',`I am a Muslim.|آيْ آمْ أَ مُزْ-لِمْ|أنا مسلم.
-I believe in one God.|آيْ بِـ-لِيڤْ إِنْ وَنْ قَادْ|أؤمن بإله واحد.
+I believe in one God.|آيْ بِ-لِيڤْ إِنْ وَنْ قَادْ|أؤمن بإله واحد.
 God created everything.|قَادْ كْرِي-أَيْ-تِدْ إِڤْ-رِي-ثِينْقْ|الله خلق كل شيء.
 The Quran is the word of God.|ذَ قُرْ-آنْ إِزْ ذَ وَرْدْ أَڤْ قَادْ|القرآن كلام الله.
-Muhammad is the Messenger of God.|مُ-حَمَّدْ إِزْ ذَ مِـ-سِنْ-جَرْ أَڤْ قَادْ|محمد رسول الله.
+Muhammad is the Messenger of God.|مُ-حَمَّدْ إِزْ ذَ مِ-سِنْ-جَرْ أَڤْ قَادْ|محمد رسول الله.
 Jesus is a prophet of God.|جِي-زَسْ إِزْ أَ پْرَا-فِتْ أَڤْ قَادْ|عيسى نبي من أنبياء الله.
-Islam means submission to God.|إِسْ-لَامْ مِينْزْ سَبْ-مِـ-شِنْ تُو قَادْ|الإسلام يعني الاستسلام لله.
+Islam means submission to God.|إِسْ-لَامْ مِينْزْ سَبْ-مِ-شِنْ تُو قَادْ|الإسلام يعني الاستسلام لله.
 We worship God alone.|وِي وَرْ-شِپْ قَادْ أَ-لُونْ|نعبد الله وحده.
 Mercy|مَرْ-سِي|رحمة
 Truth|تْرُوثْ|حقيقة`],
 talk:['الدعوة: أدب النقاش',`Can I ask you a question?|كَانْ آيْ آسْكْ يُو أَ كْوِسْ-تْشِنْ|هل يمكنني أن أسألك سؤالًا؟
-What do you believe?|وَتْ دُو يُو بِـ-لِيڤْ|بماذا تؤمن؟
+What do you believe?|وَتْ دُو يُو بِ-لِيڤْ|بماذا تؤمن؟
 Why do you think so?|وَايْ دُو يُو ثِنْكْ سُو|لماذا تظن ذلك؟
-What is your evidence?|وَتْ إِزْ يُورْ إِـ-ڤِـ-دِنْسْ|ما دليلك؟
+What is your evidence?|وَتْ إِزْ يُورْ إِ-ڤِ-دِنْسْ|ما دليلك؟
 I respect your opinion.|آيْ رِسْ-پِكْتْ يُورْ أَ-پِنْ-يِنْ|أحترم رأيك.
 I agree with you.|آيْ أَ-قْرِي وِذْ يُو|أتفق معك.
 I disagree with this idea.|آيْ دِسْ-أَ-قْرِي وِذْ ذِسْ آيْ-دِي-يَا|لا أتفق مع هذه الفكرة.
 Let me explain.|لِتْ مِي إِكْسْ-پْلَيْنْ|دعني أشرح.
 That is a good question.|ذَاتْ إِزْ أَ قُودْ كْوِسْ-تْشِنْ|هذا سؤال جيد.
-Thank you for listening.|ثَانْكْ يُو فُورْ لِـ-سِـ-نِينْقْ|شكرًا على استماعك.`]};
+Thank you for listening.|ثَانْكْ يُو فُورْ لِ-سِ-نِينْقْ|شكرًا على استماعك.`]};
 const DECKS=Object.entries(RAW).map(([id,[t,s,rule]])=>({id,t,rule,items:s.split('\n').map((r,i)=>{const [en,pr,ar]=r.split('|');return{id:id+i,en,pr,ar,d:id}})}));
 
 const key=w=>w.toLowerCase().replace(/[^a-z0-9]/g,'');
@@ -889,14 +889,14 @@ brothers|بْرَ-ذَرْزْ
 fish|فِشْ
 lunch|لَنْتْشْ
 yet|يِتْ
-alcohol|أَلْ-كِـ-هُولْ
+alcohol|أَلْ-كِ-هُولْ
 who|هُو
 family|فَامْ-لِي
 child|تْشَايْلْدْ
 doctors|دَاكْ-تَرْزْ
 was|وَزْ
 milk|مِلْكْ
-coffees|كُـ-فِيزْ
+coffees|كُ-فِيزْ
 slower|سْلُو-وَرْ
 louder|لَاوْ-دَرْ
 fast|فَاسْتْ
@@ -906,7 +906,7 @@ nearby|نِيرْ-بَايْ
 bank|بَانْكْ
 library|لَايْ-بْرِ-رِي
 toilet|تُويْ-لِتْ
-totally|تُو-تَـ-لِي
+totally|تُو-تَ-لِي
 ok|أُو-كَيْ
 nearest|نِي-رِسْتْ
 yes|يِسْ
@@ -1701,7 +1701,7 @@ const realHTML=()=>{const g=REAL.map(k=>({t:k.t,l:k.l.filter(x=>hit(x.en,x.ar))}
  <details><summary>مصدر التسجيلات</summary><p>صوت المعلم الأمريكي <bdi lang="en">Charles Kelly</bdi> من <bdi lang="en">www.manythings.org/tatoeba</bdi>، برخصة <a href="https://creativecommons.org/licenses/by-nc-nd/3.0/" lang="en"><bdi>CC BY-NC-ND 3.0</bdi></a>. والجمل من <bdi lang="en">tatoeba.org</bdi> برخصة <a href="https://creativecommons.org/licenses/by/2.0/fr/" lang="en"><bdi>CC BY 2.0 FR</bdi></a>.</p></details>`};
 
 // what each published version brought, newest first; the first line is the version now
-const VERS=['حفظ تلقائي لتقدّمك في حسابك في GitHub بعد كل درس، بلا ملفات في الجوال. تربطه مرة واحدة من أسفل «اليوم»، وإن مُسح المتصفح يرجع تقدّمك بالربط نفسه','عادت الأقسام الأربعة التي بدأتها قبل مسح بيانات المتصفح، وتأتيك للمراجعة. وكل جملة تمر عليها في الدرس تُحفظ فورًا ولو لم تكمله. وفي «اليوم» زر يحفظ نسخة من تقدّمك في الجوال، وترجعها إن مُسح','أربعون قصة جديدة للقراءة وخمس عشرة قصيرة للكتابة، وكل القصص مفتوحة تختار منها ما تشاء، وصور القراءة مطوية حتى تطلبها','قصص القراءة العشرون صارت مسموعة: القصة كاملة، أو ببطء، أو كل سطر وحده','زر المحادثة في كل قصص القراءة والكتابة يفتح المحادثة نفسها، لا المشروع','القصص في مربعات مرتبة: القراءة والاستماع والكتابة، وكل قصة في إطارها، وما أنهيته بعلامة ✓ تدخله متى شئت، وزر يفتح محادثة القصة','بعد لصق تصحيح القصة ترى القاعدة خلف كل خطأ، مع جملتك والجملة الصحيحة. وفي «القصص» خطوات مرقمة تبيّن المطلوب منك في قصة القراءة وقصة الكتابة كل يوم','القصص خرجت من درس اليوم إلى تبويب وحدها «القصص»: قصة اليوم التي تقرؤها، والقصة التي تكتبها ولصق تصحيحها، وكل ما قرأته وكتبته','صوت الإنسان هو الأصل: كل جملة سجّلها المعلم الأمريكي كما هي تسمعها بصوته، والبقية بصوت التطبيق. وراجعنا نطق كل تسجيل، وأعدنا تسجيل ما لم يكن واضحًا، ومنه «I am at home»','في درس كل يوم قصة قصيرة تقرؤها، لها رقم ورسوم، وفيها كلمة أو كلمتان جديدتان تخمّن معناهما من القصة، والترجمة مخفية حتى تطلبها. وما قرأته في «الجدول»','في خطوة السماع من درس اليوم جملتان بصوت رجل أمريكي حقيقي، تسمعهما وتختار معناهما. ومع كل كلمة وجملة تتعلمها زر «متحدث حقيقي»','كل كلمة جديدة في جملة الدرس يظهر معناها تحتها، وإن ضغطت أي كلمة رأيت معناها. وفي «الجدول» قسم «متحدث حقيقي»: تكتب كلمة إنجليزية فتسمعها في جمل بصوت رجل أمريكي، صوتًا بلا صور، زيادةً لمن أراد','التطبيق صار الأستاذ: درس واحد يقودك كل يوم في السماع والكلام والقراءة والكتابة، ولا يتجاوز نصف ساعة','القصة في الجلسة وحدها بلا تبويب، وما كتبته في «الجدول»','القصة ضمن الجلسة، وتلوين الأخطاء من التصحيح، وسماع القصة بعد كتابتها','القصص، ورقم الإصدار','تصحيح تشكيل النطق على المسموع','صفحة «الجدول» جمعت المحفوظات والكلمات','جدول الكلمات','النطق الطبيعي للجمل، وتقطيعها كلمة كلمة','صوت رجل لكل كلمة وجملة','أول إصدار'];
+const VERS=['خيارات الأسئلة صارت مما درسته أنت، ومن القسم نفسه أولًا، فلا تظهر لك كلمة لم تتعلمها. ونطق Hello صار «هِ-لُو»، ومثله كل مقطع قصير، بلا خط زائد بعد الحرف','حفظ تلقائي لتقدّمك في حسابك في GitHub بعد كل درس، بلا ملفات في الجوال. تربطه مرة واحدة من أسفل «اليوم»، وإن مُسح المتصفح يرجع تقدّمك بالربط نفسه','عادت الأقسام الأربعة التي بدأتها قبل مسح بيانات المتصفح، وتأتيك للمراجعة. وكل جملة تمر عليها في الدرس تُحفظ فورًا ولو لم تكمله. وفي «اليوم» زر يحفظ نسخة من تقدّمك في الجوال، وترجعها إن مُسح','أربعون قصة جديدة للقراءة وخمس عشرة قصيرة للكتابة، وكل القصص مفتوحة تختار منها ما تشاء، وصور القراءة مطوية حتى تطلبها','قصص القراءة العشرون صارت مسموعة: القصة كاملة، أو ببطء، أو كل سطر وحده','زر المحادثة في كل قصص القراءة والكتابة يفتح المحادثة نفسها، لا المشروع','القصص في مربعات مرتبة: القراءة والاستماع والكتابة، وكل قصة في إطارها، وما أنهيته بعلامة ✓ تدخله متى شئت، وزر يفتح محادثة القصة','بعد لصق تصحيح القصة ترى القاعدة خلف كل خطأ، مع جملتك والجملة الصحيحة. وفي «القصص» خطوات مرقمة تبيّن المطلوب منك في قصة القراءة وقصة الكتابة كل يوم','القصص خرجت من درس اليوم إلى تبويب وحدها «القصص»: قصة اليوم التي تقرؤها، والقصة التي تكتبها ولصق تصحيحها، وكل ما قرأته وكتبته','صوت الإنسان هو الأصل: كل جملة سجّلها المعلم الأمريكي كما هي تسمعها بصوته، والبقية بصوت التطبيق. وراجعنا نطق كل تسجيل، وأعدنا تسجيل ما لم يكن واضحًا، ومنه «I am at home»','في درس كل يوم قصة قصيرة تقرؤها، لها رقم ورسوم، وفيها كلمة أو كلمتان جديدتان تخمّن معناهما من القصة، والترجمة مخفية حتى تطلبها. وما قرأته في «الجدول»','في خطوة السماع من درس اليوم جملتان بصوت رجل أمريكي حقيقي، تسمعهما وتختار معناهما. ومع كل كلمة وجملة تتعلمها زر «متحدث حقيقي»','كل كلمة جديدة في جملة الدرس يظهر معناها تحتها، وإن ضغطت أي كلمة رأيت معناها. وفي «الجدول» قسم «متحدث حقيقي»: تكتب كلمة إنجليزية فتسمعها في جمل بصوت رجل أمريكي، صوتًا بلا صور، زيادةً لمن أراد','التطبيق صار الأستاذ: درس واحد يقودك كل يوم في السماع والكلام والقراءة والكتابة، ولا يتجاوز نصف ساعة','القصة في الجلسة وحدها بلا تبويب، وما كتبته في «الجدول»','القصة ضمن الجلسة، وتلوين الأخطاء من التصحيح، وسماع القصة بعد كتابتها','القصص، ورقم الإصدار','تصحيح تشكيل النطق على المسموع','صفحة «الجدول» جمعت المحفوظات والكلمات','جدول الكلمات','النطق الطبيعي للجمل، وتقطيعها كلمة كلمة','صوت رجل لكل كلمة وجملة','أول إصدار'];
 // sc: the day each scene was heard | ear: what he heard right or wrong | err: each kind of mistake, its weight and how often | race: his best minute | les: the day of the last full lesson
 const fresh=()=>({rd:{},wm:{},mem:{},mine:[],days:{},tr:{},sc:{},ear:{},err:{},race:0,les:'',ses:null,auto:true,beg:0});
 const sceneOf=id=>SCENES.find(s=>s.id===id);
@@ -1923,9 +1923,13 @@ function listen(x,typed){
 // ---- building a session
 const app=document.getElementById('app');
 let view='home',from='home',ans=null,pick=[],filt='w',q='',msg='',adding=false,form={en:'',ar:'',pr:''},delId='';
-const near=x=>{const same=ALL.filter(y=>y.id!==x.id&&y.d===x.d&&y.ar!==x.ar&&isW(y)===isW(x)),far=mix(ALL.filter(y=>y.d!==x.d&&y.ar!==x.ar&&isW(y)===isW(x)));
- const out=[];for(const y of[...mix(same),...far])if(out.length<3&&!out.some(z=>z.ar===y.ar||norm(z.en)===norm(y.en))&&norm(y.en)!==norm(x.en))out.push(y);return out};
-const extra=x=>{const w=words(x.en).map(a=>a.toLowerCase());const o=[];for(const a of mix(DECKS.flatMap(k=>k.items).filter(y=>!isW(y)).flatMap(y=>words(y.en).slice(1)).filter(a=>a.length<7)))if(o.length<2&&!w.includes(a.toLowerCase())&&!o.includes(a))o.push(a);return o};
+// what he may be asked to tell apart: only what he has begun, or meets in this lesson; the same section first, since that is what gets mixed up
+let inLes=[];
+const pool=()=>ALL.filter(y=>S.mem[y.id]||inLes.includes(y.id));
+const near=x=>{const v=y=>(y.d===x.d?2:0)+(isW(y)===isW(x)?1:0),by=l=>mix(l).sort((a,b)=>v(b)-v(a)),mine=pool(),out=[];
+ // too little begun yet: what comes next in his own section, then the greetings
+ for(const y of[...by(mine),...ALL.filter(y=>y.d===x.d),...DECKS[0].items])if(out.length<3&&y.id!==x.id&&y.ar!==x.ar&&norm(y.en)!==norm(x.en)&&!out.some(z=>z.ar===y.ar||norm(z.en)===norm(y.en)))out.push(y);return out};
+const extra=x=>{const w=words(x.en).map(a=>a.toLowerCase()),o=[],of=l=>mix(l.filter(y=>!isW(y)&&y.d!=='mine').flatMap(y=>words(y.en).slice(1)).filter(a=>a.length<7));for(const a of[...of(pool()),...of(DECKS[0].items)])if(o.length<2&&!w.includes(a.toLowerCase())&&!o.some(b=>b.toLowerCase()===a.toLowerCase()))o.push(a);return o};
 const mean=(p,x)=>({p,k:'mean',id:x.id,o:mix([x,...near(x)]).map(y=>y.id)});
 const make=(p,x)=>isW(x)?{p,k:'pick',id:x.id,o:mix([x,...near(x)]).map(y=>y.id)}:{p,k:'make',id:x.id,o:mix([...words(x.en),...(x.trap||extra(x))])};
 const recall=x=>{const b=S.mem[x.id].b;return b>=(isW(x)?2:3)?{p:'review',k:'type',id:x.id}:make('review',x)}; // the firmer it is, the less help
@@ -1954,8 +1958,9 @@ const known=()=>ALL.filter(x=>S.mem[x.id]&&S.mem[x.id].b);
 function start(k,only,full){
  const it=only||!k?[]:full?newIn(k).slice(0,NEW):[...newIn(k),...weak(k).filter(x=>S.mem[x.id])].slice(0,NEW),old=due().filter(x=>!it.includes(x)).slice(0,full?10:CAP+(only?5:0));
  if(!full&&!old.length&&!it.length)return;
+ inLes=it.map(x=>x.id);
  const sc=todayScene(),rl=full?todayReal():[],P=(b,l)=>b?l:[];
- S.ses={d:dkey(),full:!!full,t:full?'درس اليوم':it.length?k.t:'مراجعة',ids:it.map(x=>x.id),old:old.map(x=>x.id),fx:{},i:0,sec:0,ok:{},steps:[...old.map(recall),
+ S.ses={d:dkey(),v:23,full:!!full,t:full?'درس اليوم':it.length?k.t:'مراجعة',ids:it.map(x=>x.id),old:old.map(x=>x.id),fx:{},i:0,sec:0,ok:{},steps:[...old.map(recall),
   ...P(full,[...todayEars().slice(0,rl.length?2:3).map(ear),...rl.map(real),...sc.q.map((q,n)=>({p:'ear',k:'hear',id:sc.id,n,o:mix([0,1,2])})),{p:'ear',k:'lines',id:sc.id}]),
   ...it.map(x=>({p:'learn',k:'card',id:x.id})),...mix(it).map(x=>mean('drill',x)),...mix(it).map(x=>make('drill',x)),
   ...P(full,[...todayErrs().map(x=>make('fix',x)),...turns(sc)]),...mix(it).map(x=>make('test',x)),
@@ -2371,6 +2376,8 @@ app.addEventListener('input',e=>{const t=e.target;if(t.id==='q'){q=t.value;docum
 app.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='q'&&filt==='real'){e.preventDefault();findReal()}});
 setInterval(()=>{const s=S.ses;if(view!=='ses'||!s||s.end||document.hidden)return;s.sec++;const t=document.getElementById('tm');if(t)t.textContent=left();if(s.sec%5===0)save()},1000);
 let day=dkey();document.addEventListener('visibilitychange',()=>{if(document.hidden){save();hush();if(cloud.on())cloud.sync()}else{cloud.sync();if(day!==dkey()){day=dkey();if(view==='home'){stale();draw()}}}});
+inLes=S.ses?.ids||[];
+if(S.ses&&!S.ses.v){S.ses.steps.forEach((s,j)=>{const x=IT[s.id];if(j<S.ses.i||!x)return;if(s.k==='mean'||s.k==='pick')s.o=mix([x,...near(x)]).map(y=>y.id);else if(s.k==='make'&&!x.trap)s.o=mix([...words(x.en),...extra(x)])});S.ses.v=23;save()} // a lesson left open by an older version
 draw();
 cloud.sync();addEventListener('online',()=>cloud.sync());
 }
