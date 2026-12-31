@@ -100,7 +100,7 @@ button:disabled{cursor:default}
 .mean{font-size:27px;font-weight:700;text-align:center;line-height:1.5}
 .to{display:block;margin:8px 0;padding:11px 14px;border:2px solid var(--line);border-radius:14px;color:light-dark(#1f4fd8,#b9c9ff);font-weight:700;text-align:center;text-decoration:none}.to:active{background:var(--soft)}
 .sks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.sks button{display:grid;justify-items:center;padding:10px 4px;line-height:1.5}.sks b{font-size:20px}.sks span,.sks small{font-size:15px;color:var(--mute)}.sks [aria-pressed=true]{background:var(--soft);border-color:var(--blue)}
-.frs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.fr{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;align-items:baseline;align-content:start;text-align:start;padding:12px;border-radius:18px}.fr .no{color:var(--mute);font-weight:700}.fr b{font-size:19px;line-height:1.45}.fr small{grid-column:1/3;font-size:15px;color:var(--mute)}.fr.ok{border-color:var(--ok);background:var(--okbg)}.fr.ok small{color:var(--ok);font-weight:700}.fr.wait{border-color:var(--no)}.fr.wait small{color:var(--no);font-weight:700}.sks .dn{color:var(--ok);font-weight:700}
+.frs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.fr{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;align-items:baseline;align-content:start;text-align:start;padding:12px;border-radius:18px}.fr .no{color:var(--mute);font-weight:700}.fr b{font-size:19px;line-height:1.45}.fr small{grid-column:1/3;font-size:15px;color:var(--mute)}.fr.ok{border-color:var(--ok);background:var(--okbg)}.fr.ok small{color:var(--ok);font-weight:700}.fr.wait{border-color:var(--no)}.fr.wait small{color:var(--no);font-weight:700}.fl{display:block;text-align:center;border:2px solid var(--line);border-radius:14px;padding:12px;margin:8px 0;cursor:pointer}.fl input{position:absolute;opacity:0;width:1px;height:1px}.fl:focus-within{outline:3px solid var(--sun)}.sks .dn{color:var(--ok);font-weight:700}
 .req summary{cursor:pointer;padding:8px 0;line-height:1.7}
 .rtx .sp{min-height:0;padding:4px 6px;border:0;background:none;color:light-dark(#1f4fd8,#b9c9ff);vertical-align:-5px}#rdb .snd svg,#rdb .sp svg{width:22px;border-radius:0;display:inline-block}.rtx .ln{border-radius:12px;padding:0 4px;scroll-margin:90px}.rtx .ln.on{background:var(--soft)}
 .how li{grid-template-columns:22px 1fr auto}.how i{grid-column:3;grid-row:1}.how b{font-weight:500}.how .on b{font-weight:700}.why{margin:12px 0}.why p{margin:4px 0}.why small{color:var(--mute)}.why .en{font-size:18px;line-height:1.9}
@@ -1701,9 +1701,9 @@ const realHTML=()=>{const g=REAL.map(k=>({t:k.t,l:k.l.filter(x=>hit(x.en,x.ar))}
  <details><summary>مصدر التسجيلات</summary><p>صوت المعلم الأمريكي <bdi lang="en">Charles Kelly</bdi> من <bdi lang="en">www.manythings.org/tatoeba</bdi>، برخصة <a href="https://creativecommons.org/licenses/by-nc-nd/3.0/" lang="en"><bdi>CC BY-NC-ND 3.0</bdi></a>. والجمل من <bdi lang="en">tatoeba.org</bdi> برخصة <a href="https://creativecommons.org/licenses/by/2.0/fr/" lang="en"><bdi>CC BY 2.0 FR</bdi></a>.</p></details>`};
 
 // what each published version brought, newest first; the first line is the version now
-const VERS=['أربعون قصة جديدة للقراءة وخمس عشرة قصيرة للكتابة، وكل القصص مفتوحة تختار منها ما تشاء، وصور القراءة مطوية حتى تطلبها','قصص القراءة العشرون صارت مسموعة: القصة كاملة، أو ببطء، أو كل سطر وحده','زر المحادثة في كل قصص القراءة والكتابة يفتح المحادثة نفسها، لا المشروع','القصص في مربعات مرتبة: القراءة والاستماع والكتابة، وكل قصة في إطارها، وما أنهيته بعلامة ✓ تدخله متى شئت، وزر يفتح محادثة القصة','بعد لصق تصحيح القصة ترى القاعدة خلف كل خطأ، مع جملتك والجملة الصحيحة. وفي «القصص» خطوات مرقمة تبيّن المطلوب منك في قصة القراءة وقصة الكتابة كل يوم','القصص خرجت من درس اليوم إلى تبويب وحدها «القصص»: قصة اليوم التي تقرؤها، والقصة التي تكتبها ولصق تصحيحها، وكل ما قرأته وكتبته','صوت الإنسان هو الأصل: كل جملة سجّلها المعلم الأمريكي كما هي تسمعها بصوته، والبقية بصوت التطبيق. وراجعنا نطق كل تسجيل، وأعدنا تسجيل ما لم يكن واضحًا، ومنه «I am at home»','في درس كل يوم قصة قصيرة تقرؤها، لها رقم ورسوم، وفيها كلمة أو كلمتان جديدتان تخمّن معناهما من القصة، والترجمة مخفية حتى تطلبها. وما قرأته في «الجدول»','في خطوة السماع من درس اليوم جملتان بصوت رجل أمريكي حقيقي، تسمعهما وتختار معناهما. ومع كل كلمة وجملة تتعلمها زر «متحدث حقيقي»','كل كلمة جديدة في جملة الدرس يظهر معناها تحتها، وإن ضغطت أي كلمة رأيت معناها. وفي «الجدول» قسم «متحدث حقيقي»: تكتب كلمة إنجليزية فتسمعها في جمل بصوت رجل أمريكي، صوتًا بلا صور، زيادةً لمن أراد','التطبيق صار الأستاذ: درس واحد يقودك كل يوم في السماع والكلام والقراءة والكتابة، ولا يتجاوز نصف ساعة','القصة في الجلسة وحدها بلا تبويب، وما كتبته في «الجدول»','القصة ضمن الجلسة، وتلوين الأخطاء من التصحيح، وسماع القصة بعد كتابتها','القصص، ورقم الإصدار','تصحيح تشكيل النطق على المسموع','صفحة «الجدول» جمعت المحفوظات والكلمات','جدول الكلمات','النطق الطبيعي للجمل، وتقطيعها كلمة كلمة','صوت رجل لكل كلمة وجملة','أول إصدار'];
+const VERS=['عادت الأقسام الأربعة التي بدأتها قبل مسح بيانات المتصفح، وتأتيك للمراجعة. وكل جملة تمر عليها في الدرس تُحفظ فورًا ولو لم تكمله. وفي «اليوم» زر يحفظ نسخة من تقدّمك في الجوال، وترجعها إن مُسح','أربعون قصة جديدة للقراءة وخمس عشرة قصيرة للكتابة، وكل القصص مفتوحة تختار منها ما تشاء، وصور القراءة مطوية حتى تطلبها','قصص القراءة العشرون صارت مسموعة: القصة كاملة، أو ببطء، أو كل سطر وحده','زر المحادثة في كل قصص القراءة والكتابة يفتح المحادثة نفسها، لا المشروع','القصص في مربعات مرتبة: القراءة والاستماع والكتابة، وكل قصة في إطارها، وما أنهيته بعلامة ✓ تدخله متى شئت، وزر يفتح محادثة القصة','بعد لصق تصحيح القصة ترى القاعدة خلف كل خطأ، مع جملتك والجملة الصحيحة. وفي «القصص» خطوات مرقمة تبيّن المطلوب منك في قصة القراءة وقصة الكتابة كل يوم','القصص خرجت من درس اليوم إلى تبويب وحدها «القصص»: قصة اليوم التي تقرؤها، والقصة التي تكتبها ولصق تصحيحها، وكل ما قرأته وكتبته','صوت الإنسان هو الأصل: كل جملة سجّلها المعلم الأمريكي كما هي تسمعها بصوته، والبقية بصوت التطبيق. وراجعنا نطق كل تسجيل، وأعدنا تسجيل ما لم يكن واضحًا، ومنه «I am at home»','في درس كل يوم قصة قصيرة تقرؤها، لها رقم ورسوم، وفيها كلمة أو كلمتان جديدتان تخمّن معناهما من القصة، والترجمة مخفية حتى تطلبها. وما قرأته في «الجدول»','في خطوة السماع من درس اليوم جملتان بصوت رجل أمريكي حقيقي، تسمعهما وتختار معناهما. ومع كل كلمة وجملة تتعلمها زر «متحدث حقيقي»','كل كلمة جديدة في جملة الدرس يظهر معناها تحتها، وإن ضغطت أي كلمة رأيت معناها. وفي «الجدول» قسم «متحدث حقيقي»: تكتب كلمة إنجليزية فتسمعها في جمل بصوت رجل أمريكي، صوتًا بلا صور، زيادةً لمن أراد','التطبيق صار الأستاذ: درس واحد يقودك كل يوم في السماع والكلام والقراءة والكتابة، ولا يتجاوز نصف ساعة','القصة في الجلسة وحدها بلا تبويب، وما كتبته في «الجدول»','القصة ضمن الجلسة، وتلوين الأخطاء من التصحيح، وسماع القصة بعد كتابتها','القصص، ورقم الإصدار','تصحيح تشكيل النطق على المسموع','صفحة «الجدول» جمعت المحفوظات والكلمات','جدول الكلمات','النطق الطبيعي للجمل، وتقطيعها كلمة كلمة','صوت رجل لكل كلمة وجملة','أول إصدار'];
 // sc: the day each scene was heard | ear: what he heard right or wrong | err: each kind of mistake, its weight and how often | race: his best minute | les: the day of the last full lesson
-const fresh=()=>({rd:{},wm:{},mem:{},mine:[],days:{},tr:{},sc:{},ear:{},err:{},race:0,les:'',ses:null,auto:true});
+const fresh=()=>({rd:{},wm:{},mem:{},mine:[],days:{},tr:{},sc:{},ear:{},err:{},race:0,les:'',ses:null,auto:true,beg:0,bk:''});
 const sceneOf=id=>SCENES.find(s=>s.id===id);
 const clean=o=>{const s=fresh();if(!o||typeof o!=='object')return s;
  if(Array.isArray(o.mine))s.mine=o.mine.filter(x=>x&&x.en&&x.ar&&x.id).map(x=>({id:String(x.id),en:String(x.en),ar:String(x.ar),pr:String(x.pr||''),d:'mine'}));
@@ -1717,7 +1717,7 @@ const clean=o=>{const s=fresh();if(!o||typeof o!=='object')return s;
  for(const[k,x]of Object.entries(o.rd||{}))if(READS[k-1]&&x){const g={};for(const[w]of READS[k-1].n)if([0,1,2].includes(x.g?.[w]))g[w]=x.g[w];s.rd[k]={d:/^\d{4}-\d\d-\d\d$/.test(x.d)?x.d:'',g}} // d the day he finished it, g his guess for each new word (0 is right)
  for(const k of Object.keys(o.wm||{}))if(/^[a-z0-9]{1,20}$/.test(k))s.wm[k]=1;
  s.race=Math.max(0,o.race|0);if(/^\d{4}-\d\d-\d\d$/.test(o.les))s.les=o.les;
- s.auto=o.auto!==false;s.ses=o.ses||null;return s};
+ s.auto=o.auto!==false;s.beg=o.beg?1:0;if(/^\d{4}-\d\d-\d\d$/.test(o.bk))s.bk=o.bk;s.ses=o.ses||null;return s};
 let S=fresh();
 try{const raw=localStorage.getItem(KEY);
  if(raw)S=clean(JSON.parse(raw));
@@ -1732,9 +1732,30 @@ const X=id=>IT[id]||EXTRA[id]||RL[id];
 // the stories left the lesson in version 15: one begun before then goes on without them
 if(Array.isArray(S.ses?.steps)){const o=S.ses,tale=x=>x.k==='story'||x.k==='read',n=o.steps.filter(tale).length;if(n){o.i-=o.steps.slice(0,o.i).filter(tale).length;o.steps=o.steps.filter(x=>!tale(x));if(o.plan)o.plan=o.plan.filter(a=>a[0]!=='read'&&a[0]!=='story');if(o.i>=o.steps.length&&!o.end){o.end=1;if(o.full)S.les=o.d}}}
 if(S.ses&&(!Array.isArray(S.ses.steps)||S.ses.steps.some(s=>s.k==='hear'||s.k==='lines'?!sceneOf(s.id):s.k!=='race'&&!X(s.id))))S.ses=null;
+// an item he was shown is begun: b 0, back tomorrow; the test then raises it. Until version 21 only the test at the end counted, and a lesson left before it was lost
+const begin=id=>{if(IT[id]&&!S.mem[id])S.mem[id]={b:0,due:dkey(1),ok:0,no:0}};
+S.ses?.steps.slice(0,S.ses.i).forEach(x=>x.k==='card'&&begin(x.id));
+// sections begun elsewhere or lost: what is not counted of them comes to review, at most six more a day
+const had=k=>k.items.filter(x=>!S.mem[x.id]&&!S.ses?.ids?.includes(x.id)).forEach(x=>{let i=0;while(Object.values(S.mem).filter(m=>i?m.due===dkey(i):m.due<=dkey()).length>5)i++;S.mem[x.id]={b:0,due:dkey(i),ok:0,no:0}});
+// he had begun these four when he cleared the browser's data on 30 December 2026, and had finished the first story: once
+if(!S.beg){DECKS.filter(k=>['greet','intro','be','ask'].includes(k.id)).forEach(had);S.rd[1]||={d:'2026-12-29',g:{}};S.beg=1}
 const stale=()=>{if(S.ses&&S.ses.d&&S.ses.d!==dkey())S.ses=null};stale(); // a new day has its own lesson; what was not tested comes back in it
 if(S.ses){const s=S.ses;while(s.steps[s.i]?.done)s.i++;if(s.i>=s.steps.length)s.end=1} // closed on an answer: it was already counted
 let saved=true;
+const pack=()=>JSON.stringify({mem:S.mem,rd:S.rd,mine:S.mine,days:S.days,tr:S.tr,sc:S.sc,wm:S.wm,ear:S.ear,err:S.err,race:S.race,les:S.les,auto:S.auto});
+const join=o=>{
+  const n=clean(o); // joins with what is here: the later of the two stays
+  for(const k in n.mem)if(!S.mem[k]||n.mem[k].ok+n.mem[k].no>S.mem[k].ok+S.mem[k].no)S.mem[k]=n.mem[k];
+  for(const x of n.mine)if(!S.mine.some(y=>y.id===x.id))S.mine.push(x);
+  for(const k in n.days)S.days[k]=Math.max(S.days[k]||0,n.days[k]);
+  for(const k in n.tr)if(!S.tr[k]||!S.tr[k].c&&n.tr[k].c||!S.tr[k].s&&n.tr[k].s)S.tr[k]=n.tr[k];
+  for(const k in n.sc)if(!(S.sc[k]>n.sc[k]))S.sc[k]=n.sc[k];
+  for(const k in n.rd)if(!S.rd[k]?.d)S.rd[k]=n.rd[k];
+  Object.assign(S.wm,n.wm);
+  for(const f of['ear','err'])for(const k in n[f])if(!S[f][k]||n[f][k].ok+n[f][k].no>S[f][k].ok+S[f][k].no)S[f][k]=n[f][k];
+  S.race=Math.max(S.race,n.race);if(n.les>S.les)S.les=n.les;
+  index();save()};
+try{navigator.storage?.persist?.().catch(()=>{})}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));saved=true}catch(e){saved=false}};
 
 // ---- helpers
@@ -1752,6 +1773,7 @@ const norm=s=>s.toLowerCase().replace(/[’‘`]/g,"'").replace(/\bcan't\b/g,'ca
 const due=()=>ALL.filter(x=>S.mem[x.id]&&S.mem[x.id].due<=dkey()).sort((a,b)=>S.mem[a.id].due<S.mem[b.id].due?-1:S.mem[a.id].due>S.mem[b.id].due?1:S.mem[a.id].b-S.mem[b.id].b);
 const deckOf=id=>id==='mine'?{id,t:MINE,items:S.mine}:DECKS.find(k=>k.id===id);
 const newIn=k=>k.items.filter(x=>!S.mem[x.id]);
+const weak=k=>k.items.filter(x=>!S.mem[x.id]?.b); // not begun, or begun and not yet recalled
 const nextDeck=()=>due().length>CAP?null:[deckOf('mine'),...DECKS].find(k=>newIn(k).length);
 const streak=()=>{let n=0,i=S.days[dkey()]?0:-1;while(S.days[dkey(i)]){n++;i--}return n};
 const when=k=>{const n=Math.round((new Date(k+'T12:00')-new Date(dkey()+'T12:00'))/864e5);return n<=0?'مراجعتها اليوم':n===1?'مراجعتها غدًا':n===2?'مراجعتها بعد يومين':'مراجعتها بعد '+cnt(n,'','','أيام','يومًا')};
@@ -1906,7 +1928,7 @@ const turns=s=>s.l.flatMap((l,i)=>i%2?[{p:'role',k:'role',id:'r'+s.id+i}]:[]);
 const known=()=>ALL.filter(x=>S.mem[x.id]&&S.mem[x.id].b);
 // a whole lesson, or (from «الأقسام», or for review only) its short form
 function start(k,only,full){
- const old=due().slice(0,full?10:CAP+(only?5:0)),it=only||!k?[]:newIn(k).slice(0,NEW);
+ const it=only||!k?[]:full?newIn(k).slice(0,NEW):[...newIn(k),...weak(k).filter(x=>S.mem[x.id])].slice(0,NEW),old=due().filter(x=>!it.includes(x)).slice(0,full?10:CAP+(only?5:0));
  if(!full&&!old.length&&!it.length)return;
  const sc=todayScene(),rl=full?todayReal():[],P=(b,l)=>b?l:[];
  S.ses={d:dkey(),full:!!full,t:full?'درس اليوم':it.length?k.t:'مراجعة',ids:it.map(x=>x.id),old:old.map(x=>x.id),fx:{},i:0,sec:0,ok:{},steps:[...old.map(recall),
@@ -1919,7 +1941,7 @@ function start(k,only,full){
 function go(){hush();rtr=false;clearTimeout(wait);bad=0;ans=null;shown=0;clearInterval(run);run=0;pick=[];heard='';view='ses';save();draw();scrollTo(0,0);const s=S.ses,st=s.steps[s.i];if(!S.auto||!st)return;const x=X(st.id);
  if(st.k==='card'||st.k==='mean')say(x.en);else if(st.k==='ear')say(x.en,1,null,fast(x.en));else if(st.k==='real')playReal(x.a,1);else if(st.k==='hear'&&!st.n)playAll(sceneOf(st.id));else if(st.k==='role'){const l=x.sc.l[x.i-1];say(l.en,1,null,l.f)}}
 // half an hour is the limit: past it the lesson still tests what is new, and leaves the rest
-function next(){const s=S.ses,was=s.steps[s.i];if(bad){s.steps=s.steps.filter((y,j)=>j<=s.i||y.k!=='real')}else meet(was.k!=='role'&&X(was.id)?[X(was.id)]:[]);s.i++;const st=s.steps[s.i];
+function next(){const s=S.ses,was=s.steps[s.i];if(was.k==='card')begin(was.id);if(bad){s.steps=s.steps.filter((y,j)=>j<=s.i||y.k!=='real')}else meet(was.k!=='role'&&X(was.id)?[X(was.id)]:[]);s.i++;const st=s.steps[s.i];
  if(s.full&&st&&st.p!==was.p&&s.sec>=GOAL){const seen=s.steps.slice(0,s.i),l=seen.some(y=>y.p==='learn')?s.steps.slice(s.i).filter(y=>y.p==='test'):[];if(l.length<s.steps.length-s.i)s.cut=1;s.steps=[...seen,...l]}
  if(s.i>=s.steps.length){s.end=1;if(s.full)S.les=dkey()}go()}
 const fast=t=>'f/'+slug(t);
@@ -1957,6 +1979,9 @@ const PLAN=()=>{const n=due().length,nk=nextDeck(),nw=nk?Math.min(NEW,newIn(nk).
  return[n?['review',cnt(Math.min(n,10),'جملة واحدة','جملتان','جمل كدت تنساها','جملة كدت تنساها')]:0,['ear',`مشهد «${esc(sc.t)}» ${navigator.onLine?' وجملتان سريعتان وجملتان بصوت رجل أمريكي':' وثلاث جمل سريعة'}`],nw?['learn',`${cnt(nw,'واحدة','اثنتان','جديدة','جديدة')} من «${esc(nk.t)}»`]:0,nw?['drill','تستعمل الجديد من ذاكرتك']:0,['fix','أربع جمل، وأكثرها مما تخطئ فيه'],['role',`ترد على الرجل في «${esc(sc.t)}»`],nw?['test','الجديد وحده']:0,known().length+nw>=6?['race','ستون ثانية بما تعرفه']:0].filter(Boolean)};
 const planHTML=(l,s)=>{const now=s&&s.steps[s.i]?.p,at=now?l.findIndex(a=>a[0]===now):-1;
  return`<ol class="pln">${l.map((a,i)=>{const p=PH.find(p=>p[0]===a[0]);return`<li class="${s?i<at?'past':i===at?'on':'':''}"><b>${p[1]}</b><span>${a[1]}</span><i>${s&&i<at?'✓':d(p[2])+' د'}</i></li>`}).join('')}</ol>`};
+const old=()=>!S.bk||S.bk<=dkey(-7); // a week since the last copy
+let bkm='';
+const keep=()=>`<h2>حماية تقدّمك</h2><p>مسح بيانات المتصفح يمسح تقدّمك. النسخة ملف في جوالك، ترجعه منها.</p><button class="${old()?'go':''}" data-a="fsave">احفظ نسخة في الجوال</button><label class="fl">أرجع تقدّمي من نسخة<input type="file" id="ff" accept=".json,application/json,text/plain"></label><p id="fm" role="status">${bkm||(S.bk?`آخر نسخة: ${S.bk===dkey()?'اليوم ✓':S.bk===dkey(-1)?'أمس ✓':'قبل '+cnt(Math.round((new Date(dkey()+'T12:00')-new Date(S.bk+'T12:00'))/864e5),'','يومين','أيام','يومًا')}`:'لم تحفظ نسخة بعد.')}</p>`;
 function vHome(){
  const du=due().length,nk=nextDeck(),s=S.ses,m=Object.values(S.mem),wd=new Date().getDay(),st=streak(),open=s&&!s.end,done=S.les===dkey()&&!open;
  const x=du?due()[0]:nk?newIn(nk)[0]:null;
@@ -1970,12 +1995,13 @@ function vHome(){
  <p>${st?`داومت ${cnt(st,'يومًا واحدًا','يومين متتاليين','أيام متتالية','يومًا متتاليًا')}.`:Object.keys(S.days).length?'انقطعت أمس، ودرس اليوم يعيدك.':'ابدأ درسك الأول ويظهر هنا يومك.'}</p>
  <div class="tri">${[['جديدة الحفظ',m.filter(a=>a.b<3).length],['ثابتة',m.filter(a=>a.b>=3&&a.b<5).length],['راسخة',m.filter(a=>a.b>=5).length]].map(a=>`<div><b>${a[1]?d(a[1]):'صفر'}</b>${a[0]}</div>`).join('')}</div>
  ${saved?'':'<p class="fb b">هذا المتصفح لا يحفظ تقدّمك.</p>'}
+ ${keep()}
  <details class="ver"><summary>الإصدار ${d(VERS.length)}</summary>${VERS.map((v,i)=>`<p>الإصدار ${d(VERS.length-i)}: ${v}</p>`).join('')}</details></div>${tabs()}`;
 }
 function vDecks(){
  const l=[...(S.mine.length?[deckOf('mine')]:[]),...DECKS];
- app.innerHTML=`<div class="top sm"><div class="w"><h1>الأقسام</h1><p>درس اليوم يأخذ منها بالترتيب. وإن أردت زيادة فاختر قسمًا.</p></div></div><div class="w ls">${l.map(k=>{const n=k.items.length-newIn(k).length,all=n===k.items.length;
-  return`<button data-a="deck" data-v="${k.id}" class="${all?'done':''}" ${all?'disabled':''}><b>${esc(k.t)}</b><span class="pg"><i style="width:${n/k.items.length*100}%"></i></span><span class="st">${all?'حفظته ✓':!n?'لم تبدأه':d(n)+' من '+d(k.items.length)}</span></button>`}).join('')}</div>${tabs()}`;
+ app.innerHTML=`<div class="top sm"><div class="w"><h1>الأقسام</h1><p>درس اليوم يأخذ منها بالترتيب. وإن أردت زيادة فاختر قسمًا.</p></div></div><div class="w ls">${l.map(k=>{const n=k.items.length-weak(k).length,all=n===k.items.length,b=newIn(k).length<k.items.length;
+  return`<button data-a="deck" data-v="${k.id}" class="${all?'done':''}" ${all?'disabled':''}><b>${esc(k.t)}</b><span class="pg"><i style="width:${n/k.items.length*100}%"></i></span><span class="st">${all?'حفظته ✓':!b?'لم تبدأه':n?'حفظت '+d(n)+' من '+d(k.items.length):'بدأته'}</span></button>`}).join('')}${l.some(k=>k.id!=='mine'&&newIn(k).length===k.items.length)?`<details><summary>درست قسمًا ولم يُحسب لك؟</summary><p>اضغط اسمه، فيصير مما بدأته، وتأتيك جمله للمراجعة.</p><div class="chips">${l.filter(k=>k.id!=='mine'&&newIn(k).length===k.items.length).map(k=>`<button data-a="had" data-v="${k.id}">${esc(k.t)}</button>`).join('')}</div></details>`:''}</div>${tabs()}`;
 }
 // one page for everything to memorize: the words, the sentences, and what is already memorized with its review date
 const fold=s=>s.toLowerCase().replace(/[أإآ]/g,'ا').replace(/’/g,"'").replace(/[\u064b-\u0652]/g,''),hit=(a,b)=>{const f=fold(q.trim());return!f||fold(a).includes(f)||fold(b).includes(f)};
@@ -2230,7 +2256,7 @@ function draw(){({home:vHome,sto:vSto,read:vRead,tales:vTales,hear:vHear,decks:v
 app.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b||b.disabled)return;
  const a=b.dataset.a,v=b.dataset.v,i=+b.dataset.i,s=S.ses,st=s&&s.steps[s.i];
- if(a!=='del')delId='';if(a!=='copy'&&a!=='load'&&a!=='say'&&a!=='word')msg='';
+ if(a!=='del'&&a!=='had')delId='';if(a!=='copy'&&a!=='load'&&a!=='say'&&a!=='word')msg='';
  if(a==='say'||a==='slow'){light(-1);say(b.dataset.t,a==='slow'?.7:1,null,b.dataset.f)}
  else if(a==='tell')tell(storyOf(b.dataset.i));
  else if(a==='rl')showReal(b);
@@ -2269,7 +2295,9 @@ app.addEventListener('click',e=>{
  else if(a==='addx'){adding=false;form={en:'',ar:'',pr:''};draw()}
  else if(a==='filt'){hush();filt=v;delId='';draw()}
  else if(a==='del'){if(delId!==v){delId=v;b.textContent='متأكد؟';return}delId='';S.mine=S.mine.filter(x=>x.id!==v);delete S.mem[v];if(s&&s.steps.some(x=>x.id===v))S.ses=null;index();save();draw()}
- else if(a==='copy'){const t=JSON.stringify({mem:S.mem,rd:S.rd,mine:S.mine,days:S.days,tr:S.tr,sc:S.sc,wm:S.wm,ear:S.ear,err:S.err,race:S.race,les:S.les,auto:S.auto}),bm=document.getElementById('bm'),f=document.getElementById('bk');const no=()=>{f.value=t;f.select();bm.textContent='انسخ النص الظاهر في الخانة.'};
+ else if(a==='fsave'){const l=document.createElement('a'),u=URL.createObjectURL(new Blob([pack()],{type:'application/json'}));l.href=u;l.download=`english-${dkey()}.json`;document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4);S.bk=dkey();save();bkm='حُفظ الملف في «التنزيلات» ✓';const y=scrollY;draw();scrollTo(0,y)}
+ else if(a==='had'){if(delId!==v){delId=v;b.textContent='متأكد؟';return}delId='';had(deckOf(v));save();draw()}
+ else if(a==='copy'){const t=pack(),bm=document.getElementById('bm'),f=document.getElementById('bk');const no=()=>{f.value=t;f.select();bm.textContent='انسخ النص الظاهر في الخانة.'};
   try{navigator.clipboard.writeText(t).then(()=>bm.textContent='نُسخ حفظك. الصقه في ملاحظاتك.',no)}catch(e){no()}}
  else if(a==='rpic'){hush();telling=0;rpic=!rpic;document.getElementById('rdb').innerHTML=readBody(rid);document.querySelector('[data-a=rpic]').focus()}
  else if(a==='read'){hush();rtr=rpic=false;from=view;rid=i;view='read';draw();scrollTo(0,0)}
@@ -2298,18 +2326,10 @@ app.addEventListener('click',e=>{
   try{navigator.clipboard.writeText(t).then(ok,no)}catch(e){no()}}
  else if(a==='load'){const bm=document.getElementById('bm');let o=null;try{o=JSON.parse(document.getElementById('bk').value)}catch(e){}
   if(!o||typeof o!=='object'||!o.mem){bm.textContent='هذا النص ليس نسخة صحيحة.';return}
-  const n=clean(o); // joins with what is here: the later of the two stays
-  for(const k in n.mem)if(!S.mem[k]||n.mem[k].ok+n.mem[k].no>S.mem[k].ok+S.mem[k].no)S.mem[k]=n.mem[k];
-  for(const x of n.mine)if(!S.mine.some(y=>y.id===x.id))S.mine.push(x);
-  for(const k in n.days)S.days[k]=Math.max(S.days[k]||0,n.days[k]);
-  for(const k in n.tr)if(!S.tr[k]||!S.tr[k].c&&n.tr[k].c||!S.tr[k].s&&n.tr[k].s)S.tr[k]=n.tr[k];
-  for(const k in n.sc)if(!(S.sc[k]>n.sc[k]))S.sc[k]=n.sc[k];
-  for(const k in n.rd)if(!S.rd[k]?.d)S.rd[k]=n.rd[k];
-  Object.assign(S.wm,n.wm);
-  for(const f of['ear','err'])for(const k in n[f])if(!S[f][k]||n[f][k].ok+n[f][k].no>S[f][k].ok+S[f][k].no)S[f][k]=n[f][k];
-  S.race=Math.max(S.race,n.race);if(n.les>S.les)S.les=n.les;
-  index();save();msg='استُعيد حفظك.';draw()}
+  join(o);msg='استُعيد حفظك.';draw()}
 });
+app.addEventListener('change',async e=>{if(e.target.id!=='ff'||!e.target.files[0])return;let o=null;try{o=JSON.parse(await e.target.files[0].text())}catch(x){}
+ if(o&&typeof o==='object'&&o.mem){join(o);bkm='رجع تقدّمك ✓'}else bkm='هذا الملف ليس نسخة من التطبيق.';const y=scrollY;draw();scrollTo(0,y)});
 app.addEventListener('submit',e=>{e.preventDefault();
  if(e.target.id==='tf'){const t=document.getElementById('ty').value;if(!t.trim())return;judge(norm(t)===norm(IT[S.ses.steps[S.ses.i].id].en),words(t))}
  else{const n={en:form.en.trim(),ar:form.ar.trim(),pr:form.pr.trim()};
