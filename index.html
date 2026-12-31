@@ -100,7 +100,7 @@ button:disabled{cursor:default}
 .mean{font-size:27px;font-weight:700;text-align:center;line-height:1.5}
 .to{display:block;margin:8px 0;padding:11px 14px;border:2px solid var(--line);border-radius:14px;color:light-dark(#1f4fd8,#b9c9ff);font-weight:700;text-align:center;text-decoration:none}.to:active{background:var(--soft)}
 .sks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.sks button{display:grid;justify-items:center;padding:10px 4px;line-height:1.5}.sks b{font-size:20px}.sks span,.sks small{font-size:15px;color:var(--mute)}.sks [aria-pressed=true]{background:var(--soft);border-color:var(--blue)}
-.frs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.fr{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;align-items:baseline;align-content:start;text-align:start;padding:12px;border-radius:18px}.fr .no{color:var(--mute);font-weight:700}.fr b{font-size:19px;line-height:1.45}.fr small{grid-column:1/3;font-size:15px;color:var(--mute)}.fr.ok{border-color:var(--ok);background:var(--okbg)}.fr.ok small{color:var(--ok);font-weight:700}.fr.wait{border-color:var(--no)}.fr.wait small{color:var(--no);font-weight:700}.fl{display:block;text-align:center;border:2px solid var(--line);border-radius:14px;padding:12px;margin:8px 0;cursor:pointer}.fl input{position:absolute;opacity:0;width:1px;height:1px}.fl:focus-within{outline:3px solid var(--sun)}.sks .dn{color:var(--ok);font-weight:700}
+.frs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.fr{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;align-items:baseline;align-content:start;text-align:start;padding:12px;border-radius:18px}.fr .no{color:var(--mute);font-weight:700}.fr b{font-size:19px;line-height:1.45}.fr small{grid-column:1/3;font-size:15px;color:var(--mute)}.fr.ok{border-color:var(--ok);background:var(--okbg)}.fr.ok small{color:var(--ok);font-weight:700}.fr.wait{border-color:var(--no)}.fr.wait small{color:var(--no);font-weight:700}@counter-style ar{system:extends arabic-indic;suffix:'- '}.kst{list-style:ar;margin:0;padding:0 22px 0 0}.kst li{margin:0 0 14px}.kst+#cs:empty{display:none}.kst p{margin:0 0 6px}.kst input{width:100%}.lk{display:block;text-align:center;border:2px solid var(--line);border-radius:14px;padding:12px;color:inherit;text-decoration:none;font-weight:700}#cs .b{color:var(--no);font-weight:700}.sks .dn{color:var(--ok);font-weight:700}
 .req summary{cursor:pointer;padding:8px 0;line-height:1.7}
 .rtx .sp{min-height:0;padding:4px 6px;border:0;background:none;color:light-dark(#1f4fd8,#b9c9ff);vertical-align:-5px}#rdb .snd svg,#rdb .sp svg{width:22px;border-radius:0;display:inline-block}.rtx .ln{border-radius:12px;padding:0 4px;scroll-margin:90px}.rtx .ln.on{background:var(--soft)}
 .how li{grid-template-columns:22px 1fr auto}.how i{grid-column:3;grid-row:1}.how b{font-weight:500}.how .on b{font-weight:700}.why{margin:12px 0}.why p{margin:4px 0}.why small{color:var(--mute)}.why .en{font-size:18px;line-height:1.9}
@@ -1701,9 +1701,9 @@ const realHTML=()=>{const g=REAL.map(k=>({t:k.t,l:k.l.filter(x=>hit(x.en,x.ar))}
  <details><summary>مصدر التسجيلات</summary><p>صوت المعلم الأمريكي <bdi lang="en">Charles Kelly</bdi> من <bdi lang="en">www.manythings.org/tatoeba</bdi>، برخصة <a href="https://creativecommons.org/licenses/by-nc-nd/3.0/" lang="en"><bdi>CC BY-NC-ND 3.0</bdi></a>. والجمل من <bdi lang="en">tatoeba.org</bdi> برخصة <a href="https://creativecommons.org/licenses/by/2.0/fr/" lang="en"><bdi>CC BY 2.0 FR</bdi></a>.</p></details>`};
 
 // what each published version brought, newest first; the first line is the version now
-const VERS=['عادت الأقسام الأربعة التي بدأتها قبل مسح بيانات المتصفح، وتأتيك للمراجعة. وكل جملة تمر عليها في الدرس تُحفظ فورًا ولو لم تكمله. وفي «اليوم» زر يحفظ نسخة من تقدّمك في الجوال، وترجعها إن مُسح','أربعون قصة جديدة للقراءة وخمس عشرة قصيرة للكتابة، وكل القصص مفتوحة تختار منها ما تشاء، وصور القراءة مطوية حتى تطلبها','قصص القراءة العشرون صارت مسموعة: القصة كاملة، أو ببطء، أو كل سطر وحده','زر المحادثة في كل قصص القراءة والكتابة يفتح المحادثة نفسها، لا المشروع','القصص في مربعات مرتبة: القراءة والاستماع والكتابة، وكل قصة في إطارها، وما أنهيته بعلامة ✓ تدخله متى شئت، وزر يفتح محادثة القصة','بعد لصق تصحيح القصة ترى القاعدة خلف كل خطأ، مع جملتك والجملة الصحيحة. وفي «القصص» خطوات مرقمة تبيّن المطلوب منك في قصة القراءة وقصة الكتابة كل يوم','القصص خرجت من درس اليوم إلى تبويب وحدها «القصص»: قصة اليوم التي تقرؤها، والقصة التي تكتبها ولصق تصحيحها، وكل ما قرأته وكتبته','صوت الإنسان هو الأصل: كل جملة سجّلها المعلم الأمريكي كما هي تسمعها بصوته، والبقية بصوت التطبيق. وراجعنا نطق كل تسجيل، وأعدنا تسجيل ما لم يكن واضحًا، ومنه «I am at home»','في درس كل يوم قصة قصيرة تقرؤها، لها رقم ورسوم، وفيها كلمة أو كلمتان جديدتان تخمّن معناهما من القصة، والترجمة مخفية حتى تطلبها. وما قرأته في «الجدول»','في خطوة السماع من درس اليوم جملتان بصوت رجل أمريكي حقيقي، تسمعهما وتختار معناهما. ومع كل كلمة وجملة تتعلمها زر «متحدث حقيقي»','كل كلمة جديدة في جملة الدرس يظهر معناها تحتها، وإن ضغطت أي كلمة رأيت معناها. وفي «الجدول» قسم «متحدث حقيقي»: تكتب كلمة إنجليزية فتسمعها في جمل بصوت رجل أمريكي، صوتًا بلا صور، زيادةً لمن أراد','التطبيق صار الأستاذ: درس واحد يقودك كل يوم في السماع والكلام والقراءة والكتابة، ولا يتجاوز نصف ساعة','القصة في الجلسة وحدها بلا تبويب، وما كتبته في «الجدول»','القصة ضمن الجلسة، وتلوين الأخطاء من التصحيح، وسماع القصة بعد كتابتها','القصص، ورقم الإصدار','تصحيح تشكيل النطق على المسموع','صفحة «الجدول» جمعت المحفوظات والكلمات','جدول الكلمات','النطق الطبيعي للجمل، وتقطيعها كلمة كلمة','صوت رجل لكل كلمة وجملة','أول إصدار'];
+const VERS=['حفظ تلقائي لتقدّمك في حسابك في GitHub بعد كل درس، بلا ملفات في الجوال. تربطه مرة واحدة من أسفل «اليوم»، وإن مُسح المتصفح يرجع تقدّمك بالربط نفسه','عادت الأقسام الأربعة التي بدأتها قبل مسح بيانات المتصفح، وتأتيك للمراجعة. وكل جملة تمر عليها في الدرس تُحفظ فورًا ولو لم تكمله. وفي «اليوم» زر يحفظ نسخة من تقدّمك في الجوال، وترجعها إن مُسح','أربعون قصة جديدة للقراءة وخمس عشرة قصيرة للكتابة، وكل القصص مفتوحة تختار منها ما تشاء، وصور القراءة مطوية حتى تطلبها','قصص القراءة العشرون صارت مسموعة: القصة كاملة، أو ببطء، أو كل سطر وحده','زر المحادثة في كل قصص القراءة والكتابة يفتح المحادثة نفسها، لا المشروع','القصص في مربعات مرتبة: القراءة والاستماع والكتابة، وكل قصة في إطارها، وما أنهيته بعلامة ✓ تدخله متى شئت، وزر يفتح محادثة القصة','بعد لصق تصحيح القصة ترى القاعدة خلف كل خطأ، مع جملتك والجملة الصحيحة. وفي «القصص» خطوات مرقمة تبيّن المطلوب منك في قصة القراءة وقصة الكتابة كل يوم','القصص خرجت من درس اليوم إلى تبويب وحدها «القصص»: قصة اليوم التي تقرؤها، والقصة التي تكتبها ولصق تصحيحها، وكل ما قرأته وكتبته','صوت الإنسان هو الأصل: كل جملة سجّلها المعلم الأمريكي كما هي تسمعها بصوته، والبقية بصوت التطبيق. وراجعنا نطق كل تسجيل، وأعدنا تسجيل ما لم يكن واضحًا، ومنه «I am at home»','في درس كل يوم قصة قصيرة تقرؤها، لها رقم ورسوم، وفيها كلمة أو كلمتان جديدتان تخمّن معناهما من القصة، والترجمة مخفية حتى تطلبها. وما قرأته في «الجدول»','في خطوة السماع من درس اليوم جملتان بصوت رجل أمريكي حقيقي، تسمعهما وتختار معناهما. ومع كل كلمة وجملة تتعلمها زر «متحدث حقيقي»','كل كلمة جديدة في جملة الدرس يظهر معناها تحتها، وإن ضغطت أي كلمة رأيت معناها. وفي «الجدول» قسم «متحدث حقيقي»: تكتب كلمة إنجليزية فتسمعها في جمل بصوت رجل أمريكي، صوتًا بلا صور، زيادةً لمن أراد','التطبيق صار الأستاذ: درس واحد يقودك كل يوم في السماع والكلام والقراءة والكتابة، ولا يتجاوز نصف ساعة','القصة في الجلسة وحدها بلا تبويب، وما كتبته في «الجدول»','القصة ضمن الجلسة، وتلوين الأخطاء من التصحيح، وسماع القصة بعد كتابتها','القصص، ورقم الإصدار','تصحيح تشكيل النطق على المسموع','صفحة «الجدول» جمعت المحفوظات والكلمات','جدول الكلمات','النطق الطبيعي للجمل، وتقطيعها كلمة كلمة','صوت رجل لكل كلمة وجملة','أول إصدار'];
 // sc: the day each scene was heard | ear: what he heard right or wrong | err: each kind of mistake, its weight and how often | race: his best minute | les: the day of the last full lesson
-const fresh=()=>({rd:{},wm:{},mem:{},mine:[],days:{},tr:{},sc:{},ear:{},err:{},race:0,les:'',ses:null,auto:true,beg:0,bk:''});
+const fresh=()=>({rd:{},wm:{},mem:{},mine:[],days:{},tr:{},sc:{},ear:{},err:{},race:0,les:'',ses:null,auto:true,beg:0});
 const sceneOf=id=>SCENES.find(s=>s.id===id);
 const clean=o=>{const s=fresh();if(!o||typeof o!=='object')return s;
  if(Array.isArray(o.mine))s.mine=o.mine.filter(x=>x&&x.en&&x.ar&&x.id).map(x=>({id:String(x.id),en:String(x.en),ar:String(x.ar),pr:String(x.pr||''),d:'mine'}));
@@ -1717,7 +1717,7 @@ const clean=o=>{const s=fresh();if(!o||typeof o!=='object')return s;
  for(const[k,x]of Object.entries(o.rd||{}))if(READS[k-1]&&x){const g={};for(const[w]of READS[k-1].n)if([0,1,2].includes(x.g?.[w]))g[w]=x.g[w];s.rd[k]={d:/^\d{4}-\d\d-\d\d$/.test(x.d)?x.d:'',g}} // d the day he finished it, g his guess for each new word (0 is right)
  for(const k of Object.keys(o.wm||{}))if(/^[a-z0-9]{1,20}$/.test(k))s.wm[k]=1;
  s.race=Math.max(0,o.race|0);if(/^\d{4}-\d\d-\d\d$/.test(o.les))s.les=o.les;
- s.auto=o.auto!==false;s.beg=o.beg?1:0;if(/^\d{4}-\d\d-\d\d$/.test(o.bk))s.bk=o.bk;s.ses=o.ses||null;return s};
+ s.auto=o.auto!==false;s.beg=o.beg?1:0;s.ses=o.ses||null;return s};
 let S=fresh();
 try{const raw=localStorage.getItem(KEY);
  if(raw)S=clean(JSON.parse(raw));
@@ -1756,7 +1756,31 @@ const join=o=>{
   S.race=Math.max(S.race,n.race);if(n.les>S.les)S.les=n.les;
   index();save()};
 try{navigator.storage?.persist?.().catch(()=>{})}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));saved=true}catch(e){saved=false}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));saved=true}catch(e){saved=false}cloud.soon()};
+// his progress in a secret gist of his own GitHub account, by itself: a wiped browser takes it back with a new key
+const cloud=(()=>{
+ const K='english-cloud',F='english.json',D='English app progress (kept by the app, do not edit)';
+ let c={},tm=0,on=null,er='';try{c=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+ const put=()=>{try{localStorage.setItem(K,JSON.stringify(c))}catch(e){}};
+ const show=()=>{const e=document.getElementById('cs');if(e)e.innerHTML=state()};
+ const api=async(p,o={})=>{let r;try{r=await fetch('https://api.github.com'+p,{...o,cache:'no-store',headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+c.t}})}catch(e){throw Error('net')}
+  if(!r.ok)throw Error(r.status===401?'key':r.status===404?'gone':r.status===403&&r.headers.get('x-ratelimit-remaining')!=='0'?'scope':'net');return r.json()};
+ const body=x=>JSON.stringify({description:D,public:false,files:{[F]:{content:x}}});
+ const take=async g=>{const f=g.files?.[F];if(!f)return;const x=f.truncated?await(await fetch(f.raw_url)).text():f.content;let o=null;try{o=JSON.parse(x)}catch(e){}if(o&&o.mem){join(o);return 1}};
+ const find=async()=>{for(let n=1;n<11;n++){const l=await api('/gists?per_page=100&page='+n),h=l.find(g=>g.description===D&&g.files?.[F]);if(h)return h.id;if(l.length<100)return''}return''};
+ // what is there is joined first when something else wrote it; then what is here goes up, if it differs
+ const work=async()=>{let got=0;
+  if(!c.g){c.g=await find();c.u='';put()}
+  if(c.g){const g=await api('/gists/'+c.g).catch(e=>{if(e.message!=='gone')throw e;c.g='';c.u=c.h='';return null});if(g&&g.updated_at!==c.u){got=await take(g);c.h=''}}
+  const x=pack();if(!c.g||c.h!==x){const g=await api(c.g?'/gists/'+c.g:'/gists',{method:c.g?'PATCH':'POST',body:body(x)});c.g=g.id;c.u=g.updated_at;c.h=x}
+  c.at=Date.now();put();return got};
+ const sync=()=>{clearTimeout(tm);if(!c.t)return Promise.resolve();return on||=work().then(g=>{er='';if(g&&view==='home'&&!document.activeElement?.matches('input,textarea'))draw()},e=>{er=e.message||'net'}).finally(()=>{on=null;show()})};
+ const state=()=>on&&!c.at?'يربط…':er==='key'?'<span class="b">لم يعد المفتاح صالحًا. اضغط «غيّر المفتاح» والصق مفتاحًا جديدًا.</span>':er==='scope'?'<span class="b">المفتاح لا يملك إذن gist. اصنع مفتاحًا جديدًا من الخطوة الأولى.</span>':er?`تعذّر الوصول الآن. سيُحفظ وحده حين يعود الإنترنت.${c.at?' آخر حفظ '+ago():''}`:c.at?`محفوظ في حسابك ✓ آخر حفظ ${ago()}`:'لم يُحفظ بعد.';
+ const ago=()=>{const y=new Date(c.at),k=dkey();let n=0;while(n<400&&dkey(-n)!==`${y.getFullYear()}-${String(y.getMonth()+1).padStart(2,0)}-${String(y.getDate()).padStart(2,0)}`)n++;return n?n===1?'أمس.':'قبل '+cnt(n,'','يومين','أيام','يومًا')+'.':`اليوم ${d(y.getHours()%12||12)}:${d(String(y.getMinutes()).padStart(2,0))} ${y.getHours()<12?'ص':'م'}.`};
+ return{on:()=>!!c.t,state,sync,
+  soon:()=>{if(!c.t||c.h===pack())return;clearTimeout(tm);tm=setTimeout(sync,8e3)},
+  link:async t=>{if(on)await on;const was=c;c={t};er='';const p=sync();show();await p;if(er==='key'||er==='scope'||er==='net'){const e=er;c=was.t?was:{};er='';return e}put();return''},
+  drop:()=>{clearTimeout(tm);c={};er='';try{localStorage.removeItem(K)}catch(e){}}}})();
 
 // ---- helpers
 const d=n=>String(n).replace(/\d/g,c=>'٠١٢٣٤٥٦٧٨٩'[c]);
@@ -1979,9 +2003,13 @@ const PLAN=()=>{const n=due().length,nk=nextDeck(),nw=nk?Math.min(NEW,newIn(nk).
  return[n?['review',cnt(Math.min(n,10),'جملة واحدة','جملتان','جمل كدت تنساها','جملة كدت تنساها')]:0,['ear',`مشهد «${esc(sc.t)}» ${navigator.onLine?' وجملتان سريعتان وجملتان بصوت رجل أمريكي':' وثلاث جمل سريعة'}`],nw?['learn',`${cnt(nw,'واحدة','اثنتان','جديدة','جديدة')} من «${esc(nk.t)}»`]:0,nw?['drill','تستعمل الجديد من ذاكرتك']:0,['fix','أربع جمل، وأكثرها مما تخطئ فيه'],['role',`ترد على الرجل في «${esc(sc.t)}»`],nw?['test','الجديد وحده']:0,known().length+nw>=6?['race','ستون ثانية بما تعرفه']:0].filter(Boolean)};
 const planHTML=(l,s)=>{const now=s&&s.steps[s.i]?.p,at=now?l.findIndex(a=>a[0]===now):-1;
  return`<ol class="pln">${l.map((a,i)=>{const p=PH.find(p=>p[0]===a[0]);return`<li class="${s?i<at?'past':i===at?'on':'':''}"><b>${p[1]}</b><span>${a[1]}</span><i>${s&&i<at?'✓':d(p[2])+' د'}</i></li>`}).join('')}</ol>`};
-const old=()=>!S.bk||S.bk<=dkey(-7); // a week since the last copy
-let bkm='';
-const keep=()=>`<h2>حماية تقدّمك</h2><p>مسح بيانات المتصفح يمسح تقدّمك. النسخة ملف في جوالك، ترجعه منها.</p><button class="${old()?'go':''}" data-a="fsave">احفظ نسخة في الجوال</button><label class="fl">أرجع تقدّمي من نسخة<input type="file" id="ff" accept=".json,application/json,text/plain"></label><p id="fm" role="status">${bkm||(S.bk?`آخر نسخة: ${S.bk===dkey()?'اليوم ✓':S.bk===dkey(-1)?'أمس ✓':'قبل '+cnt(Math.round((new Date(dkey()+'T12:00')-new Date(S.bk+'T12:00'))/864e5),'','يومين','أيام','يومًا')}`:'لم تحفظ نسخة بعد.')}</p>`;
+let kf=false,km='';
+const keep=()=>`<h2>حماية تقدّمك</h2>${cloud.on()&&!kf?`<p id="cs" role="status">${cloud.state()}</p><p class="note">يُحفظ وحده بعد كل درس وقصة.</p><button data-a="kf">غيّر المفتاح</button>`
+ :kf?`<ol class="kst"><li><p>افتح الصفحة، وسجّل دخولك.</p><a class="lk" href="https://github.com/settings/tokens/new?scopes=gist&description=English" target="_blank" rel="noopener">افتح صفحة المفتاح</a></li><li><p>تحت <bdi>Expiration</bdi> اختر <bdi>No expiration</bdi>.</p></li><li><p>انزل آخر الصفحة، واضغط الزر الأخضر <bdi>Generate token</bdi>.</p></li><li><p>انسخ النص الذي يبدأ بـ <bdi dir="ltr">ghp_</bdi>، والصقه هنا.</p><input id="kt" type="password" dir="ltr" autocomplete="off" autocapitalize="off" placeholder="ghp_" aria-label="المفتاح"></li></ol><p id="cs" role="status">${km}</p><p class="note">المفتاح سرّي: الصقه هنا وحده، ولا ترسله في المحادثة.</p><button data-a="kx">إلغاء</button>`
+ :`<p>اربط التطبيق بحسابك في GitHub مرة واحدة، فيُحفظ تقدّمك وحده بلا ملفات في جوالك. وإن مُسح المتصفح رجع.</p><button class="go" data-a="kf">اربط حسابي</button>`}`;
+const hook=async v=>{const t=v.replace(/[^\w]/g,'');const e=document.getElementById('cs');if(!/^(ghp_|github_pat_)\w{20,}$/.test(t)){e.innerHTML=t?'<span class="b">هذا ليس المفتاح. يبدأ بـ <bdi dir="ltr">ghp_</bdi></span>':'';return}
+ e.textContent='يربط…';const x=await cloud.link(t);if(x)km=`<span class="b">${x==='key'?'المفتاح غير صحيح. انسخه مرة أخرى.':x==='scope'?'المفتاح لا يملك إذن gist. اصنع مفتاحًا جديدًا من الخطوة الأولى.':'تعذّر الوصول. تأكد من الإنترنت والصقه ثانية.'}</span>`;else{kf=false;km=''}
+ if(view==='home'){const y=scrollY;draw();scrollTo(0,y)}};
 function vHome(){
  const du=due().length,nk=nextDeck(),s=S.ses,m=Object.values(S.mem),wd=new Date().getDay(),st=streak(),open=s&&!s.end,done=S.les===dkey()&&!open;
  const x=du?due()[0]:nk?newIn(nk)[0]:null;
@@ -2295,7 +2323,7 @@ app.addEventListener('click',e=>{
  else if(a==='addx'){adding=false;form={en:'',ar:'',pr:''};draw()}
  else if(a==='filt'){hush();filt=v;delId='';draw()}
  else if(a==='del'){if(delId!==v){delId=v;b.textContent='متأكد؟';return}delId='';S.mine=S.mine.filter(x=>x.id!==v);delete S.mem[v];if(s&&s.steps.some(x=>x.id===v))S.ses=null;index();save();draw()}
- else if(a==='fsave'){const l=document.createElement('a'),u=URL.createObjectURL(new Blob([pack()],{type:'application/json'}));l.href=u;l.download=`english-${dkey()}.json`;document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4);S.bk=dkey();save();bkm='حُفظ الملف في «التنزيلات» ✓';const y=scrollY;draw();scrollTo(0,y)}
+ else if(a==='kf'||a==='kx'){kf=a==='kf';km='';const y=scrollY;draw();scrollTo(0,y)}
  else if(a==='had'){if(delId!==v){delId=v;b.textContent='متأكد؟';return}delId='';had(deckOf(v));save();draw()}
  else if(a==='copy'){const t=pack(),bm=document.getElementById('bm'),f=document.getElementById('bk');const no=()=>{f.value=t;f.select();bm.textContent='انسخ النص الظاهر في الخانة.'};
   try{navigator.clipboard.writeText(t).then(()=>bm.textContent='نُسخ حفظك. الصقه في ملاحظاتك.',no)}catch(e){no()}}
@@ -2328,8 +2356,7 @@ app.addEventListener('click',e=>{
   if(!o||typeof o!=='object'||!o.mem){bm.textContent='هذا النص ليس نسخة صحيحة.';return}
   join(o);msg='استُعيد حفظك.';draw()}
 });
-app.addEventListener('change',async e=>{if(e.target.id!=='ff'||!e.target.files[0])return;let o=null;try{o=JSON.parse(await e.target.files[0].text())}catch(x){}
- if(o&&typeof o==='object'&&o.mem){join(o);bkm='رجع تقدّمك ✓'}else bkm='هذا الملف ليس نسخة من التطبيق.';const y=scrollY;draw();scrollTo(0,y)});
+app.addEventListener('input',e=>{if(e.target.id==='kt')hook(e.target.value)});
 app.addEventListener('submit',e=>{e.preventDefault();
  if(e.target.id==='tf'){const t=document.getElementById('ty').value;if(!t.trim())return;judge(norm(t)===norm(IT[S.ses.steps[S.ses.i].id].en),words(t))}
  else{const n={en:form.en.trim(),ar:form.ar.trim(),pr:form.pr.trim()};
@@ -2343,8 +2370,9 @@ app.addEventListener('input',e=>{const t=e.target;if(t.id==='q'){q=t.value;docum
   else{m.className='fb b';m.textContent=/ترجمتي:/.test(v)?'هذه ترجمتك أنت. الصق ردّي الذي فيه القصة صحيحة.':'لم أجد فيه القصة الصحيحة. انسخ ردّي كاملًا والصقه.'}}else if(t.id==='ty')heard=t.value;else if(t.id==='fEn')form.en=t.value;else if(t.id==='fAr')form.ar=t.value;else if(t.id==='fPr')form.pr=t.value});
 app.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='q'&&filt==='real'){e.preventDefault();findReal()}});
 setInterval(()=>{const s=S.ses;if(view!=='ses'||!s||s.end||document.hidden)return;s.sec++;const t=document.getElementById('tm');if(t)t.textContent=left();if(s.sec%5===0)save()},1000);
-let day=dkey();document.addEventListener('visibilitychange',()=>{if(document.hidden){save();hush()}else if(day!==dkey()){day=dkey();if(view==='home'){stale();draw()}}});
+let day=dkey();document.addEventListener('visibilitychange',()=>{if(document.hidden){save();hush();if(cloud.on())cloud.sync()}else{cloud.sync();if(day!==dkey()){day=dkey();if(view==='home'){stale();draw()}}}});
 draw();
+cloud.sync();addEventListener('online',()=>cloud.sync());
 }
 </script>
 <script>
