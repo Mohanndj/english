@@ -122,7 +122,8 @@ nav button{flex:1;border:0;border-radius:12px;font-weight:700;color:var(--mute)}
 .wk .on b{background:var(--blue);color:#fff}.wk .td b{outline:3px solid var(--sun)}.wk .fu{opacity:.5}
 .tri{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;background:var(--soft);border-radius:18px;padding:12px 6px}.tri b{display:block;font-size:32px;line-height:1.3}
 .ls .pg{height:8px;border-radius:4px;background:var(--soft);overflow:hidden;display:block}.pg i{display:block;height:100%;background:var(--blue)}
-.rule{background:var(--soft);border-radius:18px;padding:12px 16px}.rule bdi{font-family:Andika,Verdana,sans-serif;font-weight:700}
+.rule{background:var(--soft);border-radius:18px;padding:12px 16px}.duo{display:grid;gap:2px}.duo .rw{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:12px;align-items:baseline;border-top:1px solid var(--line);padding:7px 0;line-height:1.6}.duo .rw:first-child{border-top:0}.duo .rw .en{font-weight:700;font-size:19px;text-align:left;color:var(--ink)}.fb .duo{text-align:right;margin-top:12px;border-top:2px solid var(--line);padding-top:6px}.kst .en{text-align:center}
+.en.mx,.gls .en.mx,.tw .en.mx{display:block;font-weight:400;font-size:17px;min-width:0;color:var(--mute);text-align:right}.tw .en.mx{text-align:center}h2 .en{font-size:22px;text-align:right}
 table{width:100%;border-collapse:collapse;line-height:1.5}th{text-align:start;font-size:15px;color:var(--mute);padding:6px 4px}tbody th{color:var(--ink);font-size:18px;padding-top:22px}td{border-bottom:1px solid var(--line);padding:6px 4px;vertical-align:middle}#list h2{margin-top:22px}td .ok{color:var(--ok)}td button{display:flex;align-items:center;gap:8px;border:0;background:none;padding:4px 0;min-height:44px;text-align:right}td button svg{flex:none;color:var(--blue)}td .en{font-weight:700;font-size:18px}
 .snd{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.wd{all:unset;cursor:pointer;border-radius:8px;padding-inline:3px}.wd.on{background:#ffd23f}.wd:focus-visible{outline:3px solid #1f4fd8}.snd button,#mic{display:flex;align-items:center;justify-content:center;gap:8px}.snd button:first-child{background:var(--soft);font-weight:700}
 .hd{text-align:center}.hd:empty{display:none}.hd .en{font-size:21px}.hd .g{color:var(--ok)}.hd .b{color:var(--no)}
@@ -154,7 +155,7 @@ My name is Mohannd.|مَايْ نَيْمْ إِزْ مُ-هَنَّدْ|اسم�
 I'm from Saudi Arabia.|آيْمْ فْرَمْ سَاوْ-دِي أَ-رَيْ-بِيَا|أنا من السعودية.
 I speak Arabic.|آيْ سْپِيكْ أَ-رَ-بِكْ|أتكلم العربية.
 Nice to meet you.|نَايْسْ تُو مِيتْ يُو|سررت بلقائك.`],
-be:['القواعد: am وis وare',`I am ready.|آيْ آمْ رِ-دِي|أنا جاهز.
+be:['القواعد: أنا جاهز',`I am ready.|آيْ آمْ رِ-دِي|أنا جاهز.
 He is my brother.|هِي إِزْ مَايْ بْرَ-ذَرْ|هو أخي.
 She is a teacher.|شِي إِزْ أَ تِي-تْشَرْ|هي معلمة.
 It is cold.|إِتْ إِزْ كُولْدْ|الجو بارد.
@@ -163,7 +164,7 @@ We are friends.|وِي آرْ فْرِنْدْزْ|نحن أصدقاء.
 They are here.|ذَيْ آرْ هِيرْ|هم هنا.
 My language is Arabic.|مَايْ لَانْقْ-وِدْجْ إِزْ أَ-رَ-بِكْ|لغتي العربية.
 The door is open.|ذَ دُورْ إِزْ أُو-پِنْ|الباب مفتوح.
-I am at home.|آيْ آمْ آتْ هُومْ|أنا في البيت.`,'العربية تقول «أنا جاهز» بلا فعل، والإنجليزية تحتاج فعلًا في الوسط: I معها am، وHe وShe وIt وكل اسم مفرد معها is، وYou وWe وThey معها are.'],
+I am at home.|آيْ آمْ آتْ هُومْ|أنا في البيت.`,'العربية تقول «أنا جاهز» بلا فعل، والإنجليزية تضع بينهما كلمة وصل:\nأنا|I am\nأنت|You are\nهو|He is\nهي|She is\nلغير العاقل|It is\nنحن|We are\nهم|They are'],
 ask:['القواعد: النفي والسؤال',`I am not busy.|آيْ آمْ نَاتْ بِ-زِي|لست مشغولًا.
 He is not here.|هِي إِزْ نَاتْ هِيرْ|هو ليس هنا.
 It is not easy.|إِتْ إِزْ نَاتْ إِي-زِي|إنه ليس سهلًا.
@@ -173,8 +174,8 @@ Are you ready?|آرْ يُو رِ-دِي|هل أنت جاهز؟
 Is he here?|إِزْ هِي هِيرْ|هل هو هنا؟
 Is it true?|إِزْ إِتْ تْرُو|هل هو صحيح؟
 Are they students?|آرْ ذَيْ سْتُو-دِنْتْسْ|هل هم طلاب؟
-Am I late?|آمْ آيْ لَيْتْ|هل أنا متأخر؟`,'للنفي ضع not بعد am أو is أو are. وللسؤال قدّمها إلى أول الجملة.'],
-dont:['القواعد: do وdon\'t',`I don't want tea.|آيْ دُونْتْ وَانْتْ تِي|لا أريد شايًا.
+Am I late?|آمْ آيْ لَيْتْ|هل أنا متأخر؟`,'للسؤال نقدّم كلمة الوصل إلى أول الجملة، وللنفي نزيد بعدها كلمة:\nالخبر|He is late.\nالنفي|He is not late.\nالسؤال|Is he late?'],
+dont:['القواعد: لا أريد',`I don't want tea.|آيْ دُونْتْ وَانْتْ تِي|لا أريد شايًا.
 I don't like noise.|آيْ دُونْتْ لَايْكْ نُويْزْ|لا أحب الضجيج.
 We don't eat pork.|وِي دُونْتْ إِيتْ پُورْكْ|لا نأكل لحم الخنزير.
 They don't speak Arabic.|ذَيْ دُونْتْ سْپِيكْ أَ-رَ-بِكْ|هم لا يتكلمون العربية.
@@ -183,7 +184,7 @@ Do you like coffee?|دُو يُو لَايْكْ كُ-فِي|هل تحب الق�
 Do you want water?|دُو يُو وَانْتْ وُ-تَرْ|هل تريد ماءً؟
 Do you live here?|دُو يُو لِڤْ هِيرْ|هل تسكن هنا؟
 Do you speak Arabic?|دُو يُو سْپِيكْ أَ-رَ-بِكْ|هل تتكلم العربية؟
-Do they know you?|دُو ذَيْ نُو يُو|هل يعرفونك؟`,'مع بقية الأفعال مثل want وlike تنفي بـ don\'t قبل الفعل، وتسأل بـ Do في أول الجملة. ومع He وShe وIt نقول doesn\'t وDoes.'],
+Do they know you?|دُو ذَيْ نُو يُو|هل يعرفونك؟`,'مع بقية الأفعال، مثل «يريد» و«يحب»، نضع كلمة قبل الفعل للنفي، وفي أول الجملة للسؤال:\nالنفي|I don\'t want tea.\nالسؤال|Do you want tea?\nالنفي مع «هو» و«هي»|He doesn\'t want tea.\nالسؤال مع «هو» و«هي»|Does he want tea?'],
 num:['الأرقام',`One|وَنْ|واحد
 Two|تُو|اثنان
 Three|ثْرِي|ثلاثة
@@ -314,12 +315,12 @@ const MEAN=Object.fromEntries(`good|جيد
 morning|صباح
 evening|مساء
 how|كيف
-are|تربط you وwe وthey بما بعدها، ولا تُترجم
+are|تربط «أنت» و«نحن» و«هم» بما بعدها، ولا تُترجم
 you|أنت
-I'm|أنا (اختصار I am)
+I'm|أنا‖= I am
 fine|بخير
 thank|يشكر
-what's|ما (اختصار what is)
+what's|ما‖= what is
 your|ـك، مثل: اسمك
 name|اسم
 my|ـي، مثل: اسمي
@@ -333,7 +334,7 @@ Arabic|اللغة العربية
 nice|لطيف
 to|إلى، أو «أن» قبل الفعل
 meet|يقابل
-am|تربط I بما بعدها، ولا تُترجم
+am|تربط «أنا» بما بعدها، ولا تُترجم
 ready|جاهز
 he|هو
 she|هي
@@ -357,7 +358,7 @@ easy|سهل
 late|متأخر
 true|صحيح، حق
 students|طلاب
-don't|لا، قبل الفعل (اختصار do not)
+don't|لا، قبل الفعل‖= do not
 want|يريد
 like|يحب
 noise|ضجيج
@@ -367,8 +368,8 @@ this|هذا، هذه
 do|يفعل، وتبدأ بها الأسئلة
 live|يسكن، يعيش
 know|يعرف
-you're|أنت (اختصار you are)
-welcome|مرحّب به (مع You're: عفوًا)
+you're|أنت‖= you are
+welcome|مرحّب به، وجواب الشكر: عفوًا‖You're welcome.
 excuse|يعذر
 me|ضمير المتكلم بعد الفعل، مثل: ساعدني
 sorry|آسف
@@ -385,7 +386,7 @@ can|يستطيع
 repeat|يعيد، يكرر
 that|ذلك، تلك
 what|ما، ماذا
-does|مثل do مع he وshe وit
+does|للسؤال والنفي مع «هو» و«هي»
 mean|يعني
 learning|يتعلم الآن
 English|اللغة الإنجليزية
@@ -394,10 +395,10 @@ say|يقول
 again|مرة أخرى
 time|وقت
 hungry|جائع
-would|تجعل الطلب مهذبًا: I would like
+would|تجعل الطلب مهذبًا‖I would like
 halal|حلال
 bill|فاتورة
-much|كثير (مع How: بكم)
+much|كثير، وفي السؤال عن الثمن: بكم‖How much?
 too|أكثر من اللازم
 expensive|غالٍ
 bigger|أكبر
@@ -424,7 +425,7 @@ doctor|طبيب
 head|رأس
 hurts|يؤلم
 call|يتصل بـ، ينادي
-an|مثل a، قبل كلمة تبدأ بصوت a أو e أو i أو o أو u
+an|أداة تسبق المفرد النكرة إذا بدأ بصوت علّة‖an apple
 ambulance|سيارة إسعاف
 pharmacy|صيدلية
 better|أفضل
@@ -442,7 +443,7 @@ Messenger|رسول
 Jesus|عيسى عليه السلام
 prophet|نبي
 Islam|الإسلام
-means|يعني (مع he وshe وit)
+means|يعني، مع «هو» و«هي»
 submission|استسلام
 worship|يعبد
 alone|وحده
@@ -475,12 +476,12 @@ chair|كرسي
 sleeping|نائم
 pen|قلم
 red|أحمر
-wants|يريد (مع he وshe وit)
+wants|يريد، مع «هو» و«هي»
 egg|بيضة
 eggs|بيض، بيضات
-makes|يصنع (مع he وshe وit)
+makes|يصنع، مع «هو» و«هي»
 make|يصنع
-runs|يجري (مع he وshe وit)
+runs|يجري، مع «هو» و«هي»
 fast|سريع
 window|نافذة
 whose|لمن
@@ -497,7 +498,7 @@ gift|هدية
 watch|ساعة يد
 thirsty|عطشان
 soup|حساء، شوربة
-says|يقول (مع he وshe)
+says|يقول، مع «هو» و«هي»
 market|سوق
 eating|يأكل الآن
 tall|طويل القامة
@@ -506,9 +507,9 @@ fasting|صائم
 dates|تمر
 camel|جمل
 guest|ضيف
-tells|يحكي (مع he وshe)
+tells|يحكي، مع «هو» و«هي»
 story|قصة
-gives|يعطي (مع he وshe وit)
+gives|يعطي، مع «هو» و«هي»
 cup|كوب
 broken|مكسور
 table|طاولة
@@ -531,12 +532,12 @@ box|صندوق
 car|سيارة
 cat|قطة
 every|كل
-father's|الذي للأب (my father's: الذي لأبي)
+father's|الذي للأب، مثل: الذي لأبي‖my father's
 fly|يطير
 give|يعطي
 grandfather|جدّ
 happy|سعيد
-has|عنده، يملك (مع he وshe وit)
+has|عنده، يملك، مع «هو» و«هي»
 hot|حار
 key|مفتاح
 kitchen|مطبخ
@@ -544,7 +545,7 @@ meow|مياو، صوت القطة
 milk|حليب
 moon|قمر
 moons|أقمار
-needs|يحتاج (مع he وshe وit)
+needs|يحتاج، مع «هو» و«هي»
 nest|عشّ الطائر
 night|ليل
 old|قديم، أو كبير السن
@@ -566,20 +567,20 @@ under|تحت
 wait|ينتظر
 yes|نعم
 love|يحب
-loves|يحب (مع he وshe)
-doesn't|لا، قبل الفعل مع he وshe (اختصار does not)
+loves|يحب، مع «هو» و«هي»
+doesn't|لا، قبل الفعل مع «هو» و«هي»‖= does not
 his|ـه، مثل: اسمه
 her|ـها، مثل: اسمها
-we're|نحن (اختصار we are)
-they're|هم (اختصار they are)
-he's|هو (اختصار he is)
-she's|هي (اختصار she is)
-it's|هو أو هي لغير العاقل (اختصار it is)
-that's|ذلك (اختصار that is)
-where's|أين (اختصار where is)
-I'd|مع like: أريد، بأدب (اختصار I would)
-isn't|ليس (اختصار is not)
-name's|الاسم (اختصار name is)`.split('\n').map(r=>{const[w,ar]=r.split('|');return[key(w),ar]}));
+we're|نحن‖= we are
+they're|هم‖= they are
+he's|هو‖= he is
+she's|هي‖= she is
+it's|هو أو هي لغير العاقل‖= it is
+that's|ذلك‖= that is
+where's|أين‖= where is
+I'd|أريد، بأدب‖= I would
+isn't|ليس‖= is not
+name's|الاسم‖= name is`.split('\n').map(r=>{const[w,ar]=r.split('|');return[key(w),ar]}));
 
 // ---- the teacher's own material: only words he has met. A scene: id, title, decks it needs, lines (A the other man | B he), questions (the first answer is right).
 // Its recordings are audio/c/<id><line>.mp3; ear sentences, said at the speed of talk, audio/f/<words>.mp3; mistake sentences audio/s/. Append only.
@@ -736,49 +737,49 @@ That's a good question.|That is a good question.|هذا سؤال جيد.|That's 
 I'm at home.|I am at home.|أنا في البيت.|He's at home.|I'm not at home.`.split('\n').map((r,i)=>{const[e,full,ar,a,b,n]=r.split('|');return{id:'e'+i,en:e,full,ar,o:[a,b],need:(n||'').split(' ').filter(Boolean)}});
 // his own mistakes, by kind: what to remember, how much to weigh it at first, then sentence | meaning | the words that tempt him
 const ERRS=Object.entries({
-dsn:['doesn\'t مع he وshe','مع he وshe نقول doesn\'t، وdon\'t مع I وyou وwe وthey.',6,`He doesn't love coffee.|هو لا يحب القهوة.|don't not
+dsn:['النفي مع «هو» و«هي»','هو، هي|doesn\'t\nأنا، أنت، نحن، هم|don\'t',6,`He doesn't love coffee.|هو لا يحب القهوة.|don't not
 She doesn't love tea.|هي لا تحب الشاي.|don't is
 My brother doesn't love tea.|أخي لا يحب الشاي.|don't is
 My sister doesn't love coffee.|أختي لا تحب القهوة.|don't not
 Omar doesn't love tea.|عمر لا يحب الشاي.|don't is
 She doesn't speak Arabic.|هي لا تتكلم العربية.|don't is`],
-dont:['don\'t قبل الفعل','قبل الفعل نقول I don\'t love، وليس I not love.',4,`I don't love coffee.|أنا لا أحب القهوة.|not am
+dont:['النفي قبل الفعل','الصحيح|I don\'t love\nليس صحيحًا|I not love',4,`I don't love coffee.|أنا لا أحب القهوة.|not am
 I don't love tea.|أنا لا أحب الشاي.|not doesn't
 You don't speak Arabic.|أنت لا تتكلم العربية.|not are
 They don't love tea.|هم لا يحبون الشاي.|not doesn't
 Do you love tea?|هل تحب الشاي؟|are is
 We don't love coffee.|نحن لا نحب القهوة.|not are`],
-isn:['is لا do مع from والمهنة','مع from ومع المهنة نستعمل is: Is he from؟ وShe is not from، بلا do وdon\'t.',4,`She is not from Riyadh.|هي ليست من الرياض.|don't do
+isn:['نفي المدينة والمهنة والسؤال عنهما','النفي|She is not from\nالسؤال|Is he from\nلا مكان هنا لـ|do / don\'t',4,`She is not from Riyadh.|هي ليست من الرياض.|don't do
 He is not from Jeddah.|هو ليس من جدة.|don't doesn't
 Is he from Dammam?|هل هو من الدمام؟|do does
 Is she from Jeddah?|هل هي من جدة؟|do he
 He is not a doctor.|هو ليس طبيبًا.|don't doesn't
 Is he your brother?|هل هو أخوك؟|do does`],
-a:['a قبل المهنة','قبل المهنة المفردة نضع a: He is a teacher.',4,`Is he a teacher?|هل هو معلم؟|the do
+a:['كلمة قبل المهنة','قبل المهنة المفردة نضع|a\nمثل|He is a teacher.',4,`Is he a teacher?|هل هو معلم؟|the do
 She is a doctor.|هي طبيبة.|the am
 I'm a teacher.|أنا معلم.|the I
 Are you a doctor?|هل أنت طبيب؟|the do
 My brother is a doctor.|أخي طبيب.|the am
 She is not a teacher.|هي ليست معلمة.|the don't`],
-hs:['he وshe','he للرجل وshe للمرأة، والفعل loves بلا is قبله.',3,`This is my sister. She is a doctor.|هذه أختي. هي طبيبة.|He his
+hs:['هو أم هي؟','هو يحب|He loves\nهي تحب|She loves\nلا نضع قبل الفعل|is',3,`This is my sister. She is a doctor.|هذه أختي. هي طبيبة.|He his
 My brother is a teacher. He loves tea.|أخي معلم. هو يحب الشاي.|She am
 She loves coffee.|هي تحب القهوة.|He is
 He is my friend.|هو صديقي.|She His
 Is she a teacher?|هل هي معلمة؟|he her
 He loves tea.|هو يحب الشاي.|She is`],
-his:['اسمه واسمها','اسمه: His name is، واسمها: Her name is، لا He ولا She.',5,`His name is Omar.|اسمه عمر.|He Her
+his:['اسمه واسمها','اسمه|His name is\nاسمها|Her name is\nليس صحيحًا|He name / She name',5,`His name is Omar.|اسمه عمر.|He Her
 Her name is Sara.|اسمها سارة.|She His
 What's his name?|ما اسمه؟|he her
 What's her name?|ما اسمها؟|she his
 This is my friend. His name is Ali.|هذا صديقي. اسمه علي.|He Her
 This is my sister. Her name is Sara.|هذه أختي. اسمها سارة.|She His`],
-my:['هذا أخي','هذا أخي: This is my brother. لا ننسى is ولا my، ولا نبدأ بـ His.',4,`This is my brother.|هذا أخي.|His he
+my:['هذا أخي','هذا أخي|This is my brother.\nلا تنسَ|is / my\nلا تبدأ هنا بـ|His',4,`This is my brother.|هذا أخي.|His he
 This is my sister.|هذه أختي.|Her she
 This is my friend.|هذا صديقي.|His a
 My name is Omar.|اسمي عمر.|I am
 He is my brother.|هو أخي.|His am
 Ali is my brother.|علي أخي.|his am`],
-am:['I\'m from وI love','مع from نحتاج I\'m، ومع الفعل نقول I love وI speak بلا am.',3,`I'm from Dammam.|أنا من الدمام.|I is
+am:['أنا من، وأنا أحب','قبل المدينة|I\'m from\nقبل الفعل|I love / I speak\nلا نضع مع الفعل|am',3,`I'm from Dammam.|أنا من الدمام.|I is
 I speak Arabic.|أتكلم العربية.|am is
 I love coffee.|أنا أحب القهوة.|am is
 I'm from Jeddah.|أنا من جدة.|I do
@@ -942,7 +943,7 @@ const spell=s=>s.split(/\s+/).map(w=>SPELL[key(w)]||'؟').join(' ');
 const KEY='english-v2',IV=[1,3,7,14,30,60,120],GOAL=1800,NEW=5,CAP=15;
 // the lesson's parts in their order: id, name, about how many minutes, and what the teacher says as it opens
 const PH=[['review','المراجعة',4,'نبدأ بما كدت تنساه. حاول أن تتذكره قبل أن تجيب، فهذه المحاولة هي التي تثبّته.'],
-['ear','السماع',5,'المتحدثون يدمجون الكلمات: I am تصير I\'m. اسمع ولا تقلق مما يفوتك، وسأعيده لك ببطء.'],
+['ear','السماع',5,'المتحدثون يدمجون الكلمتين في كلمة واحدة. اسمع ولا تقلق مما يفوتك، وسأعيده لك ببطء.'],
 ['learn','الجديد',3,'اسمع الجديد واحدة واحدة، ثم قل كلًّا منها بصوتك مرتين.'],
 ['drill','التمرين',2,'الآن استعملها من ذاكرتك.'],
 ['fix','أخطاؤك',2,'اخترت لك هذه الجمل من أخطائك أنت، ومعها ما تتقنه حتى لا تنساه.'],
@@ -1583,7 +1584,7 @@ const sents=s=>s.replace(/^- /,'').split(/(?<=[.?!])\s+/).filter(Boolean),slug=s
 const TOLD=new Set([...STORIES.flatMap(s=>s[3].split('\n')).flatMap(sents),...ERRS.flatMap(k=>k.items.map(x=>x.en))]);
 // ---- a real speaker: Charles Kelly's recordings kept by Tatoeba, sound only. The page asks its public interface for text and plays the
 // sound itself, so no page, picture or video of theirs is ever shown. Each line: sentence|recording|English|Arabic; the Arabic is ours
-const REAL=`# جمل I'm كما تُقال
+const REAL=`# جمل «أنا» كما تُقال
 1891110|85942|I'm ready.|أنا جاهز.
 1839531|80844|I'm hungry.|أنا جائع.
 2123622|103584|I'm late.|أنا متأخر.
@@ -1594,7 +1595,7 @@ const REAL=`# جمل I'm كما تُقال
 2248178|114518|I'm not sick.|لست مريضًا.
 256929|16152|I'm a teacher.|أنا معلم.
 256018|15955|I'm a doctor.|أنا طبيب.
-# هو وهي: does وdoesn't
+# هو وهي: السؤال والنفي
 410534|32406|Does she like oranges?|هل تحب هي البرتقال؟
 497731|38021|Does he live here?|هل يسكن هنا؟
 312698|23051|Does she speak English?|هل تتكلم هي الإنجليزية؟
@@ -1606,7 +1607,7 @@ const REAL=`# جمل I'm كما تُقال
 1345510|70701|He doesn't know English.|هو لا يعرف الإنجليزية.
 503772|38263|He doesn't need to work.|هو لا يحتاج أن يعمل.
 419110|32756|She doesn't need to work.|هي لا تحتاج أن تعمل.
-# النفي مع I: don't
+# النفي مع «أنا»
 33536|5871|I don't like coffee.|لا أحب القهوة.
 2011335|92781|I don't want tea.|لا أريد شايًا.
 277596|19223|I don't want lunch.|لا أريد غداءً.
@@ -1696,12 +1697,12 @@ const realCard=x=>{const p=/\b(read|live|close|use)\b/i.test(x.en)&&x.w?'؟':spe
  return`<div class="it"><button class="ply" data-a="real" data-v="${x.a}" aria-label="اسمع: ${esc(x.en)}">${ic.s}</button><div>${en(x)}${p.includes('؟')?'':`<p class="p2">${p}</p>`}${x.ar?`<p>${esc(x.ar)}</p>`:''}</div><button data-a="rslow" data-v="${x.a}">ببطء</button></div>`};
 const realHTML=()=>{const g=REAL.map(k=>({t:k.t,l:k.l.filter(x=>hit(x.en,x.ar))})).filter(k=>k.l.length),w=rq.w;
  return`<button class="go" data-a="rfind">ابحث عن الكلمة في جمل حقيقية</button><p id="rm" role="status" class="note">${esc(rq.s)}</p>
- ${rq.l.length?`<h2>جمل فيها <bdi lang="en">${esc(w)}</bdi></h2>${rq.l.map(realCard).join('')}<button data-a="rmore">غيرها</button><p class="note">معاني هذا البحث كتبها متطوعون، وقد يقع فيها خطأ.</p>`:''}
+ ${rq.l.length?`<h2>جمل فيها هذه الكلمة<span class="en" lang="en">${esc(w)}</span></h2>${rq.l.map(realCard).join('')}<button data-a="rmore">غيرها</button><p class="note">معاني هذا البحث كتبها متطوعون، وقد يقع فيها خطأ.</p>`:''}
  ${g.map(k=>`<h2>${esc(k.t)}</h2>${k.l.map(realCard).join('')}`).join('')}
- <details><summary>مصدر التسجيلات</summary><p>صوت المعلم الأمريكي <bdi lang="en">Charles Kelly</bdi> من <bdi lang="en">www.manythings.org/tatoeba</bdi>، برخصة <a href="https://creativecommons.org/licenses/by-nc-nd/3.0/" lang="en"><bdi>CC BY-NC-ND 3.0</bdi></a>. والجمل من <bdi lang="en">tatoeba.org</bdi> برخصة <a href="https://creativecommons.org/licenses/by/2.0/fr/" lang="en"><bdi>CC BY 2.0 FR</bdi></a>.</p></details>`};
+ <details><summary>مصدر التسجيلات</summary><p>صوت معلم أمريكي:</p><p class="en" lang="en">Charles Kelly</p><p class="en" lang="en">www.manythings.org/tatoeba</p><a class="en" href="https://creativecommons.org/licenses/by-nc-nd/3.0/" lang="en">CC BY-NC-ND 3.0</a><p>والجمل من:</p><p class="en" lang="en">tatoeba.org</p><a class="en" href="https://creativecommons.org/licenses/by/2.0/fr/" lang="en">CC BY 2.0 FR</a></details>`};
 
 // what each published version brought, newest first; the first line is the version now
-const VERS=['خيارات الأسئلة صارت مما درسته أنت، ومن القسم نفسه أولًا، فلا تظهر لك كلمة لم تتعلمها. ونطق Hello صار «هِ-لُو»، ومثله كل مقطع قصير، بلا خط زائد بعد الحرف','حفظ تلقائي لتقدّمك في حسابك في GitHub بعد كل درس، بلا ملفات في الجوال. تربطه مرة واحدة من أسفل «اليوم»، وإن مُسح المتصفح يرجع تقدّمك بالربط نفسه','عادت الأقسام الأربعة التي بدأتها قبل مسح بيانات المتصفح، وتأتيك للمراجعة. وكل جملة تمر عليها في الدرس تُحفظ فورًا ولو لم تكمله. وفي «اليوم» زر يحفظ نسخة من تقدّمك في الجوال، وترجعها إن مُسح','أربعون قصة جديدة للقراءة وخمس عشرة قصيرة للكتابة، وكل القصص مفتوحة تختار منها ما تشاء، وصور القراءة مطوية حتى تطلبها','قصص القراءة العشرون صارت مسموعة: القصة كاملة، أو ببطء، أو كل سطر وحده','زر المحادثة في كل قصص القراءة والكتابة يفتح المحادثة نفسها، لا المشروع','القصص في مربعات مرتبة: القراءة والاستماع والكتابة، وكل قصة في إطارها، وما أنهيته بعلامة ✓ تدخله متى شئت، وزر يفتح محادثة القصة','بعد لصق تصحيح القصة ترى القاعدة خلف كل خطأ، مع جملتك والجملة الصحيحة. وفي «القصص» خطوات مرقمة تبيّن المطلوب منك في قصة القراءة وقصة الكتابة كل يوم','القصص خرجت من درس اليوم إلى تبويب وحدها «القصص»: قصة اليوم التي تقرؤها، والقصة التي تكتبها ولصق تصحيحها، وكل ما قرأته وكتبته','صوت الإنسان هو الأصل: كل جملة سجّلها المعلم الأمريكي كما هي تسمعها بصوته، والبقية بصوت التطبيق. وراجعنا نطق كل تسجيل، وأعدنا تسجيل ما لم يكن واضحًا، ومنه «I am at home»','في درس كل يوم قصة قصيرة تقرؤها، لها رقم ورسوم، وفيها كلمة أو كلمتان جديدتان تخمّن معناهما من القصة، والترجمة مخفية حتى تطلبها. وما قرأته في «الجدول»','في خطوة السماع من درس اليوم جملتان بصوت رجل أمريكي حقيقي، تسمعهما وتختار معناهما. ومع كل كلمة وجملة تتعلمها زر «متحدث حقيقي»','كل كلمة جديدة في جملة الدرس يظهر معناها تحتها، وإن ضغطت أي كلمة رأيت معناها. وفي «الجدول» قسم «متحدث حقيقي»: تكتب كلمة إنجليزية فتسمعها في جمل بصوت رجل أمريكي، صوتًا بلا صور، زيادةً لمن أراد','التطبيق صار الأستاذ: درس واحد يقودك كل يوم في السماع والكلام والقراءة والكتابة، ولا يتجاوز نصف ساعة','القصة في الجلسة وحدها بلا تبويب، وما كتبته في «الجدول»','القصة ضمن الجلسة، وتلوين الأخطاء من التصحيح، وسماع القصة بعد كتابتها','القصص، ورقم الإصدار','تصحيح تشكيل النطق على المسموع','صفحة «الجدول» جمعت المحفوظات والكلمات','جدول الكلمات','النطق الطبيعي للجمل، وتقطيعها كلمة كلمة','صوت رجل لكل كلمة وجملة','أول إصدار'];
+const VERS=['الإنجليزية صارت في خانة وحدها والعربية في خانة وحدها: في القواعد ومعاني الكلمات وشرح الأخطاء وأسماء الأقسام، فلا يختلط السطران','خيارات الأسئلة صارت مما درسته أنت، ومن القسم نفسه أولًا، فلا تظهر لك كلمة لم تتعلمها. ونطق كلمة الترحيب صار «هِ-لُو»، ومثله كل مقطع قصير، بلا خط زائد بعد الحرف','حفظ تلقائي لتقدّمك في حسابك بعد كل درس، بلا ملفات في الجوال. تربطه مرة واحدة من أسفل «اليوم»، وإن مُسح المتصفح يرجع تقدّمك بالربط نفسه','عادت الأقسام الأربعة التي بدأتها قبل مسح بيانات المتصفح، وتأتيك للمراجعة. وكل جملة تمر عليها في الدرس تُحفظ فورًا ولو لم تكمله. وفي «اليوم» زر يحفظ نسخة من تقدّمك في الجوال، وترجعها إن مُسح','أربعون قصة جديدة للقراءة وخمس عشرة قصيرة للكتابة، وكل القصص مفتوحة تختار منها ما تشاء، وصور القراءة مطوية حتى تطلبها','قصص القراءة العشرون صارت مسموعة: القصة كاملة، أو ببطء، أو كل سطر وحده','زر المحادثة في كل قصص القراءة والكتابة يفتح المحادثة نفسها، لا المشروع','القصص في مربعات مرتبة: القراءة والاستماع والكتابة، وكل قصة في إطارها، وما أنهيته بعلامة ✓ تدخله متى شئت، وزر يفتح محادثة القصة','بعد لصق تصحيح القصة ترى القاعدة خلف كل خطأ، مع جملتك والجملة الصحيحة. وفي «القصص» خطوات مرقمة تبيّن المطلوب منك في قصة القراءة وقصة الكتابة كل يوم','القصص خرجت من درس اليوم إلى تبويب وحدها «القصص»: قصة اليوم التي تقرؤها، والقصة التي تكتبها ولصق تصحيحها، وكل ما قرأته وكتبته','صوت الإنسان هو الأصل: كل جملة سجّلها المعلم الأمريكي كما هي تسمعها بصوته، والبقية بصوت التطبيق. وراجعنا نطق كل تسجيل، وأعدنا تسجيل ما لم يكن واضحًا','في درس كل يوم قصة قصيرة تقرؤها، لها رقم ورسوم، وفيها كلمة أو كلمتان جديدتان تخمّن معناهما من القصة، والترجمة مخفية حتى تطلبها. وما قرأته في «الجدول»','في خطوة السماع من درس اليوم جملتان بصوت رجل أمريكي حقيقي، تسمعهما وتختار معناهما. ومع كل كلمة وجملة تتعلمها زر «متحدث حقيقي»','كل كلمة جديدة في جملة الدرس يظهر معناها تحتها، وإن ضغطت أي كلمة رأيت معناها. وفي «الجدول» قسم «متحدث حقيقي»: تكتب كلمة إنجليزية فتسمعها في جمل بصوت رجل أمريكي، صوتًا بلا صور، زيادةً لمن أراد','التطبيق صار الأستاذ: درس واحد يقودك كل يوم في السماع والكلام والقراءة والكتابة، ولا يتجاوز نصف ساعة','القصة في الجلسة وحدها بلا تبويب، وما كتبته في «الجدول»','القصة ضمن الجلسة، وتلوين الأخطاء من التصحيح، وسماع القصة بعد كتابتها','القصص، ورقم الإصدار','تصحيح تشكيل النطق على المسموع','صفحة «الجدول» جمعت المحفوظات والكلمات','جدول الكلمات','النطق الطبيعي للجمل، وتقطيعها كلمة كلمة','صوت رجل لكل كلمة وجملة','أول إصدار'];
 // sc: the day each scene was heard | ear: what he heard right or wrong | err: each kind of mistake, its weight and how often | race: his best minute | les: the day of the last full lesson
 const fresh=()=>({rd:{},wm:{},mem:{},mine:[],days:{},tr:{},sc:{},ear:{},err:{},race:0,les:'',ses:null,auto:true,beg:0});
 const sceneOf=id=>SCENES.find(s=>s.id===id);
@@ -1775,7 +1776,7 @@ const cloud=(()=>{
   const x=pack();if(!c.g||c.h!==x){const g=await api(c.g?'/gists/'+c.g:'/gists',{method:c.g?'PATCH':'POST',body:body(x)});c.g=g.id;c.u=g.updated_at;c.h=x}
   c.at=Date.now();put();return got};
  const sync=()=>{clearTimeout(tm);if(!c.t)return Promise.resolve();return on||=work().then(g=>{er='';if(g&&view==='home'&&!document.activeElement?.matches('input,textarea'))draw()},e=>{er=e.message||'net'}).finally(()=>{on=null;show()})};
- const state=()=>on&&!c.at?'يربط…':er==='key'?'<span class="b">لم يعد المفتاح صالحًا. اضغط «غيّر المفتاح» والصق مفتاحًا جديدًا.</span>':er==='scope'?'<span class="b">المفتاح لا يملك إذن gist. اصنع مفتاحًا جديدًا من الخطوة الأولى.</span>':er?`تعذّر الوصول الآن. سيُحفظ وحده حين يعود الإنترنت.${c.at?' آخر حفظ '+ago():''}`:c.at?`محفوظ في حسابك ✓ آخر حفظ ${ago()}`:'لم يُحفظ بعد.';
+ const state=()=>on&&!c.at?'يربط…':er==='key'?'<span class="b">لم يعد المفتاح صالحًا. اضغط «غيّر المفتاح» والصق مفتاحًا جديدًا.</span>':er==='scope'?'<span class="b">المفتاح ينقصه إذن الحفظ. اصنع مفتاحًا جديدًا من الخطوة الأولى.</span>':er?`تعذّر الوصول الآن. سيُحفظ وحده حين يعود الإنترنت.${c.at?' آخر حفظ '+ago():''}`:c.at?`محفوظ في حسابك ✓ آخر حفظ ${ago()}`:'لم يُحفظ بعد.';
  const ago=()=>{const y=new Date(c.at),k=dkey();let n=0;while(n<400&&dkey(-n)!==`${y.getFullYear()}-${String(y.getMonth()+1).padStart(2,0)}-${String(y.getDate()).padStart(2,0)}`)n++;return n?n===1?'أمس.':'قبل '+cnt(n,'','يومين','أيام','يومًا')+'.':`اليوم ${d(y.getHours()%12||12)}:${d(String(y.getMinutes()).padStart(2,0))} ${y.getHours()<12?'ص':'م'}.`};
  return{on:()=>!!c.t,state,sync,
   soon:()=>{if(!c.t||c.h===pack())return;clearTimeout(tm);tm=setTimeout(sync,8e3)},
@@ -1894,18 +1895,19 @@ async function showReal(b){
  const r=await realFor(b.dataset.t);if(!box.isConnected||box.dataset.t!==b.dataset.t||+box.dataset.n!==n)return;
  if(!r.l.length){box.innerHTML=`<p role="status">${r.fail?'تعذّر الوصول إلى التسجيلات. تأكد من الإنترنت، ثم أعد المحاولة.':'لا تسجيل حقيقي لها. اكتف بصوت التطبيق.'}</p>`;box.dataset.n=-1;return}
  const x=r.l[n%r.l.length],p=/\b(read|live|close|use)\b/i.test(x.en)&&x.w?'؟':spell(x.en);
- box.innerHTML=`${r.part?`<p>لا تسجيل للجملة كما هي، وهذه جملة فيها <bdi lang="en">${esc(r.by)}</bdi>:</p>`:''}<p class="en" lang="en">${esc(x.en)}</p>${p.includes('؟')?'':`<p class="p2">${p}</p>`}${x.ar?`<p>${esc(x.ar)}</p>`:''}<div class="snd"><button data-a="real" data-v="${x.a}">${ic.s} أعدها</button><button data-a="rslow" data-v="${x.a}">ببطء</button>${r.l.length>1?`<button data-a="rl2">غيرها</button>`:''}</div><p id="rm" role="status"></p>`;
+ box.innerHTML=`${r.part?`<p>لا تسجيل للجملة كما هي، وهذه جملة فيها:</p><p class="en" lang="en"><b>${esc(r.by)}</b></p>`:''}<p class="en" lang="en">${esc(x.en)}</p>${p.includes('؟')?'':`<p class="p2">${p}</p>`}${x.ar?`<p>${esc(x.ar)}</p>`:''}<div class="snd"><button data-a="real" data-v="${x.a}">${ic.s} أعدها</button><button data-a="rslow" data-v="${x.a}">ببطء</button>${r.l.length>1?`<button data-a="rl2">غيرها</button>`:''}</div><p id="rm" role="status"></p>`;
  playReal(x.a,1)}
 const sayBtns=x=>`<div class="snd"><button data-a="say" data-t="${esc(x.en)}">${ic.s} اسمعها</button><button data-a="slow" data-t="${esc(x.en)}">ببطء</button>${isW(x)?'':`<button data-a="split" data-t="${esc(x.en)}">كلمة كلمة</button>`}${ans||S.ses?.steps[S.ses.i]?.k==='card'?realBtn(x.en):''}</div>${hum(x.en)?'<p class="note">بصوت إنسان</p>':''}`;
 // what a word means. Each word of a sentence is explained the first time the lesson shows it (S.wm), and again whenever it is tapped
 const means=w=>WHOLE[key(w)]?.ar||MEAN[key(w)]?.ar||MORE[key(w)]||'';
-const both=s=>esc(s).replace(/[A-Za-z][A-Za-z ]*[A-Za-z]|\bI\b/g,w=>`<bdi lang="en">${w}</bdi>`);
+const mn=s=>{const[a,e]=s.split('‖');return esc(a)+(e?`<span class="en mx" lang="en">${esc(e)}</span>`:'')};
+const duo=t=>`<div class="duo">${t.split('\n').map(l=>{const[a,e]=l.split('|');return e?`<p class="rw"><span>${esc(a)}</span><span class="en" lang="en">${esc(e)}</span></p>`:`<p>${esc(a)}</p>`}).join('')}</div>`;
 const fresh1=l=>{const seen=new Set();return l.flatMap(x=>words(x.en)).filter(w=>{const k=key(w);return means(w)&&!S.wm[k]&&!seen.has(k)&&seen.add(k)})};
-const gloss=l=>{const n=fresh1(l.filter(x=>!isW(x)));return n.length?`<div class="gls"><b>معنى كلمات الجملة</b>${n.map(w=>`<p><span class="en" lang="en">${esc(w)}</span> <span>${both(means(w))}</span></p>`).join('')}</div>`:''};
+const gloss=l=>{const n=fresh1(l.filter(x=>!isW(x)));return n.length?`<div class="gls"><b>معنى كلمات الجملة</b>${n.map(w=>`<p><span class="en" lang="en">${esc(w)}</span> <span>${mn(means(w))}</span></p>`).join('')}</div>`:''};
 const meet=l=>l.forEach(x=>words(x.en).forEach(w=>{if(means(w))S.wm[key(w)]=1}));
 const tapped=b=>{const box=b.closest('.bub,.fb');if(!box)return;box.querySelectorAll('.wd').forEach(y=>y.classList.toggle('on',y===b));
  const st=S.ses?.steps[S.ses.i],m=means(b.dataset.t);box.querySelector('.tw')?.remove();const rb=realBtn(b.dataset.t);if(!m&&!rb||!ans&&st?.k!=='card')return; // before he answers, the meaning would give the answer away
- const p=document.createElement('div');p.className='tw';p.setAttribute('role','status');p.innerHTML=`<bdi class="en" lang="en">${esc(b.dataset.t)}</bdi> ${both(m)}${rb?`<div class="snd">${rb}</div>`:''}`;box.append(p)};
+ const p=document.createElement('div');p.className='tw';p.setAttribute('role','status');p.innerHTML=`<bdi class="en" lang="en">${esc(b.dataset.t)}</bdi><span>${mn(m)}</span>${rb?`<div class="snd">${rb}</div>`:''}`;box.append(p)};
 const tap=x=>isW(x)?en(x):`<span class="en" lang="en">${x.en.split(/\s+/).map(w=>`<button class="wd" data-a="word" data-t="${esc(words(w)[0]||w)}">${esc(w)}</button>`).join(' ')}</span>`;
 const micBtn=()=>SR&&!micOff?`<button data-a="mic" id="mic">${ic.m} قلها في الميكروفون</button>`:'';
 function listen(x,typed){
@@ -1994,11 +1996,11 @@ function judge(good,val){
 // ---- screens
 const why=x=>{const v=ans.val;if(!Array.isArray(v))return'';const f=a=>a.toLowerCase(),w=words(x.en);
  const miss=w.filter(a=>!v.some(c=>f(c)===f(a))),more=v.filter(a=>!w.some(c=>f(c)===f(a)));
- const e=a=>`<bdi lang="en">${esc(a.join(' '))}</bdi>`;if(!x.p&&(!v.length||miss.length>3))return'';
- const k=x.p&&ERRS.find(k=>k.p===x.p);if(k)return esc(k.why).replace(/[A-Za-z][A-Za-z&#0-9; ]*[A-Za-z;]|\bI\b/g,w=>`<bdi lang="en">${w}</bdi>`);
- return miss.length&&more.length?`مكان ${e(more)} نقول ${e(miss)}.`:miss.length?`نقصت كلمة ${e(miss)}.`:more.length?`زادت كلمة ${e(more)}.`:'الكلمات صحيحة، والترتيب يختلف.'};
+ const e=a=>a.join(' / ');if(!x.p&&(!v.length||miss.length>3))return'';
+ const k=x.p&&ERRS.find(k=>k.p===x.p);if(k)return duo(k.why);
+ return miss.length&&more.length?duo(`كتبت|${e(more)}\nالصحيح|${e(miss)}`):miss.length?duo(`كلمة ناقصة|${e(miss)}`):more.length?duo(`كلمة زائدة|${e(more)}`):'<p>الكلمات صحيحة، والترتيب يختلف.</p>'};
 const back=x=>{if(!ans)return'';const m=S.mem[x.id],s=S.ses.steps[S.ses.i],p=x.pr||(x.p?spell(x.en):'');
- return`<div class="fb ${ans.good?'g':'b'}" role="status"><strong>${ans.good?'أحسنت، صحيح!':'قريب! والصحيح:'}</strong>${ans.good?'':`<p>${why(x)}</p>`}${tap(x)}${p?`<p class="p">${esc(p)}</p>`:''}<p>${esc(x.ar)}</p>${s.p==='review'&&!s.again&&m?`<p class="nxt">${when(m.due)}</p>`:''}</div>${gloss([x])}${sayBtns(x)}<button class="go" id="nx" data-a="next">${ans.good?'التالي':'كرّرتها بصوتي، التالي'}</button>`};
+ return`<div class="fb ${ans.good?'g':'b'}" role="status"><strong>${ans.good?'أحسنت، صحيح!':'قريب! والصحيح:'}</strong>${tap(x)}${p?`<p class="p">${esc(p)}</p>`:''}<p>${esc(x.ar)}</p>${ans.good?'':why(x)}${s.p==='review'&&!s.again&&m?`<p class="nxt">${when(m.due)}</p>`:''}</div>${gloss([x])}${sayBtns(x)}<button class="go" id="nx" data-a="next">${ans.good?'التالي':'كرّرتها بصوتي، التالي'}</button>`};
 const left=()=>{const m=GOAL-S.ses.sec;return m>0?`بقي ${d(Math.floor(m/60))}:${d(String(m%60).padStart(2,'0'))}`:'تمّت نصف الساعة'};
 const tabs=()=>`<nav>${[['home','اليوم'],['tales','القصص'],['decks','الأقسام'],['mem','الجدول']].map(t=>`<button data-a="tab" data-v="${t[0]}" ${(view==='sto'||view==='read'||view==='hear'?from:view)===t[0]?'aria-current="page"':''}>${t[1]}</button>`).join('')}</nav>`;
 const rows=(it,s)=>`<div class="sum">${it.map(x=>`<div>${en(x)}<small>${x.pr?esc(x.pr)+' | ':''}${esc(x.ar)}</small><i class="${s.ok[x.id]?'g':'b'}">${s.ok[x.id]?'✓':'نعيدها غدًا'}</i></div>`).join('')}</div>`;
@@ -2010,10 +2012,10 @@ const planHTML=(l,s)=>{const now=s&&s.steps[s.i]?.p,at=now?l.findIndex(a=>a[0]==
  return`<ol class="pln">${l.map((a,i)=>{const p=PH.find(p=>p[0]===a[0]);return`<li class="${s?i<at?'past':i===at?'on':'':''}"><b>${p[1]}</b><span>${a[1]}</span><i>${s&&i<at?'✓':d(p[2])+' د'}</i></li>`}).join('')}</ol>`};
 let kf=false,km='';
 const keep=()=>`<h2>حماية تقدّمك</h2>${cloud.on()&&!kf?`<p id="cs" role="status">${cloud.state()}</p><p class="note">يُحفظ وحده بعد كل درس وقصة.</p><button data-a="kf">غيّر المفتاح</button>`
- :kf?`<ol class="kst"><li><p>افتح الصفحة، وسجّل دخولك.</p><a class="lk" href="https://github.com/settings/tokens/new?scopes=gist&description=English" target="_blank" rel="noopener">افتح صفحة المفتاح</a></li><li><p>تحت <bdi>Expiration</bdi> اختر <bdi>No expiration</bdi>.</p></li><li><p>انزل آخر الصفحة، واضغط الزر الأخضر <bdi>Generate token</bdi>.</p></li><li><p>انسخ النص الذي يبدأ بـ <bdi dir="ltr">ghp_</bdi>، والصقه هنا.</p><input id="kt" type="password" dir="ltr" autocomplete="off" autocapitalize="off" placeholder="ghp_" aria-label="المفتاح"></li></ol><p id="cs" role="status">${km}</p><p class="note">المفتاح سرّي: الصقه هنا وحده، ولا ترسله في المحادثة.</p><button data-a="kx">إلغاء</button>`
- :`<p>اربط التطبيق بحسابك في GitHub مرة واحدة، فيُحفظ تقدّمك وحده بلا ملفات في جوالك. وإن مُسح المتصفح رجع.</p><button class="go" data-a="kf">اربط حسابي</button>`}`;
-const hook=async v=>{const t=v.replace(/[^\w]/g,'');const e=document.getElementById('cs');if(!/^(ghp_|github_pat_)\w{20,}$/.test(t)){e.innerHTML=t?'<span class="b">هذا ليس المفتاح. يبدأ بـ <bdi dir="ltr">ghp_</bdi></span>':'';return}
- e.textContent='يربط…';const x=await cloud.link(t);if(x)km=`<span class="b">${x==='key'?'المفتاح غير صحيح. انسخه مرة أخرى.':x==='scope'?'المفتاح لا يملك إذن gist. اصنع مفتاحًا جديدًا من الخطوة الأولى.':'تعذّر الوصول. تأكد من الإنترنت والصقه ثانية.'}</span>`;else{kf=false;km=''}
+ :kf?`<ol class="kst"><li><p>افتح الصفحة، وسجّل دخولك.</p><a class="lk" href="https://github.com/settings/tokens/new?scopes=gist&description=English" target="_blank" rel="noopener">افتح صفحة المفتاح</a></li><li><p>ابحث عن هذه الخانة:</p><p class="en" lang="en"><b>Expiration</b></p><p>واختر منها:</p><p class="en" lang="en"><b>No expiration</b></p></li><li><p>انزل آخر الصفحة، واضغط الزر الأخضر:</p><p class="en" lang="en"><b>Generate token</b></p></li><li><p>انسخ النص الذي أوله:</p><p class="en" lang="en"><b>ghp_</b></p><p>والصقه هنا.</p><input id="kt" type="password" dir="ltr" autocomplete="off" autocapitalize="off" placeholder="ghp_" aria-label="المفتاح"></li></ol><p id="cs" role="status">${km}</p><p class="note">المفتاح سرّي: الصقه هنا وحده، ولا ترسله في المحادثة.</p><button data-a="kx">إلغاء</button>`
+ :`<p>اربط التطبيق بحسابك في «قيت هب» مرة واحدة، فيُحفظ تقدّمك وحده بلا ملفات في جوالك. وإن مُسح المتصفح رجع.</p><button class="go" data-a="kf">اربط حسابي</button>`}`;
+const hook=async v=>{const t=v.replace(/[^\w]/g,'');const e=document.getElementById('cs');if(!/^(ghp_|github_pat_)\w{20,}$/.test(t)){e.innerHTML=t?'<span class="b">هذا ليس المفتاح. المفتاح أوله:<span class="en">ghp_</span></span>':'';return}
+ e.textContent='يربط…';const x=await cloud.link(t);if(x)km=`<span class="b">${x==='key'?'المفتاح غير صحيح. انسخه مرة أخرى.':x==='scope'?'المفتاح ينقصه إذن الحفظ. اصنع مفتاحًا جديدًا من الخطوة الأولى.':'تعذّر الوصول. تأكد من الإنترنت والصقه ثانية.'}</span>`;else{kf=false;km=''}
  if(view==='home'){const y=scrollY;draw();scrollTo(0,y)}};
 function vHome(){
  const du=due().length,nk=nextDeck(),s=S.ses,m=Object.values(S.mem),wd=new Date().getDay(),st=streak(),open=s&&!s.end,done=S.les===dkey()&&!open;
@@ -2042,7 +2044,7 @@ const card=x=>{const m=S.mem[x.id];return`<div class="it"><button class="ply" da
 const none=t=>`<p class="note">${t}</p>`,miss='لا شيء بهذا البحث.';
 const listHTML=()=>{
  if(filt==='w'){const g=table().map(k=>({t:k.t,l:k.l.filter(o=>hit(o.w,o.ar))})).filter(k=>k.l.length);
-  return g.length?`<table><thead><tr><th>الكلمة</th><th>نطقها</th><th>معناها</th></tr></thead>${g.map(k=>`<tbody><tr><th colspan="3" scope="rowgroup">${esc(k.t)}</th></tr>${k.l.map(o=>`<tr><td><button data-a="say" data-t="${esc(o.w)}" aria-label="اسمع ${esc(o.w)}">${ic.s}<span class="en" lang="en">${esc(o.w)}</span></button></td><td class="p2">${esc(o.pr)}</td><td>${esc(o.ar)}${o.ok?' <b class="ok" aria-label="حفظتها">✓</b>':''}</td></tr>`).join('')}</tbody>`).join('')}</table>`:none(miss)}
+  return g.length?`<table><thead><tr><th>الكلمة</th><th>نطقها</th><th>معناها</th></tr></thead>${g.map(k=>`<tbody><tr><th colspan="3" scope="rowgroup">${esc(k.t)}</th></tr>${k.l.map(o=>`<tr><td><button data-a="say" data-t="${esc(o.w)}" aria-label="اسمع ${esc(o.w)}">${ic.s}<span class="en" lang="en">${esc(o.w)}</span></button></td><td class="p2">${esc(o.pr)}</td><td>${mn(o.ar)}${o.ok?' <b class="ok" aria-label="حفظتها">✓</b>':''}</td></tr>`).join('')}</tbody>`).join('')}</table>`:none(miss)}
  if(filt==='real')return realHTML();
  if(filt==='s'){const g=[{t:MINE,items:S.mine},...DECKS].map(k=>({t:k.t,l:k.items.filter(x=>!isW(x)&&hit(x.en,x.ar))})).filter(k=>k.l.length);
   return g.length?g.map(k=>`<h2>${esc(k.t)}</h2>${k.l.map(card).join('')}`).join(''):none(miss)}
@@ -2076,7 +2078,7 @@ function vMem(){
  app.innerHTML=`<div class="top sm"><div class="w"><h1>الجدول</h1><p>${HEAD[filt]}</p></div></div><div class="w box">
  ${adding?`<form id="add"><label>بالإنجليزية<input id="fEn" dir="ltr" lang="en" autocapitalize="off" autocomplete="off" value="${esc(form.en)}"></label><label>معناها بالعربية<input id="fAr" autocomplete="off" value="${esc(form.ar)}"></label><label>نطقها بحروف عربية (اختياري)<input id="fPr" autocomplete="off" value="${esc(form.pr)}"></label><button class="go">احفظها</button><button type="button" data-a="addx">إلغاء</button></form>`:'<button class="go" data-a="add">أضف جملة أو لفظًا</button>'}
  ${msg?`<p class="fb g" role="status">${msg}</p>`:''}
- <input id="q" type="search" placeholder="${filt==='real'?'اكتب كلمة إنجليزية، مثل: teacher':'ابحث'}" aria-label="${filt==='real'?'اكتب كلمة إنجليزية':'ابحث'}" value="${esc(q)}">
+ <input id="q" type="search" placeholder="${filt==='real'?'اكتب كلمة إنجليزية':'ابحث'}" aria-label="${filt==='real'?'اكتب كلمة إنجليزية':'ابحث'}" value="${esc(q)}">
  <div class="chips">${[['w','الكلمات'],['s','الجمل'],['my','محفوظاتي'],['hard','تتعبني'],['real','متحدث حقيقي']].map(c=>`<button data-a="filt" data-v="${c[0]}" aria-pressed="${filt===c[0]}">${c[1]}</button>`).join('')}</div>
  <div id="list">${listHTML()}</div>
  ${filt!=='my'?'':`<details><summary>نسخة احتياطية</summary><p>انسخ حفظك واحتفظ به، ثم الصقه هنا لتستعيده في جهاز آخر أو في النسخة الدائمة.</p><button data-a="copy">انسخ حفظي</button><textarea id="bk" dir="ltr" rows="3" aria-label="النسخة" placeholder="الصق النسخة هنا"></textarea><button data-a="load">استعد من النسخة</button><p id="bm" role="status"></p></details>`}</div>${tabs()}`;
@@ -2094,12 +2096,12 @@ const table=()=>{
  g.forEach(k=>k.l.forEach(o=>{o.pr=o.pr||pr[key(o.w)]||'';o.ok=known.has(key(o.w))}));
  return g};
 const sesTop=(s,pi,at,same,show,bub)=>`<div class="top"><div class="w"><div class="bar"><button data-a="home">خروج</button><span>${PH[pi][1]}: ${d(at)} من ${d(same.length)}</span><span id="tm">${left()}</span></div>
- <div class="steps" aria-hidden="true">${show.map(p=>{const j=PH.indexOf(p);return`<span class="${j===pi?'on':j<pi?'past':''}"></span>`}).join('')}</div>${at===1&&!ans&&s.full?`<p class="coach">${esc(PH[pi][3]).replace(/I am|I&#39;m/g,w=>`<bdi lang="en">${w}</bdi>`)}</p>`:''}<div class="bub" style="margin-bottom:0">${bub}</div></div></div>`;
+ <div class="steps" aria-hidden="true">${show.map(p=>{const j=PH.indexOf(p);return`<span class="${j===pi?'on':j<pi?'past':''}"></span>`}).join('')}</div>${at===1&&!ans&&s.full?`<p class="coach">${esc(PH[pi][3])}</p>`:''}<div class="bub" style="margin-bottom:0">${bub}</div></div></div>`;
 function vSes(){
  const s=S.ses;
  if(s.i>=s.steps.length){
   const it=s.ids.map(i=>IT[i]),old=(s.old||[]).map(i=>IT[i]).filter(Boolean),t=[...it,...old].filter(x=>x.id in s.ok),n=t.filter(x=>s.ok[x.id]).length,rest=due().length;
-  const fx=ERRS.filter(k=>k.p in(s.fx||{})),okf=fx.filter(k=>s.fx[k.p]),nof=fx.filter(k=>!s.fx[k.p]),kl=(h,l)=>l.length?`<p><b>${h}</b></p><ul>${l.map(k=>`<li>${esc(k.t).replace(/[A-Za-z][A-Za-z&#0-9; ]*[A-Za-z]|\b[aI]\b/g,w=>`<bdi lang="en">${w}</bdi>`)}</li>`).join('')}</ul>`:'';
+  const fx=ERRS.filter(k=>k.p in(s.fx||{})),okf=fx.filter(k=>s.fx[k.p]),nof=fx.filter(k=>!s.fx[k.p]),kl=(h,l)=>l.length?`<p><b>${h}</b></p><ul>${l.map(k=>`<li>${esc(k.t)}</li>`).join('')}</ul>`:'';
   app.innerHTML=`<div class="top sm"><div class="w"><h1>${s.full?'انتهى درس اليوم':'انتهت الجلسة'}</h1><p>${t.length?`أصبت ${n?d(n):'صفر'} من ${d(t.length)} في الحفظ. ${n<t.length?'وما أخطأت فيه يرجع إليك غدًا.':'ممتاز!'}`:'أحسنت!'}</p></div></div>
   <div class="w box">${s.cut?'<p class="note">تمّت نصف الساعة، فتركت الباقي لدرس آخر.</p>':''}${fx.length?`<div class="rule">${kl('أصبت اليوم في:',okf)}${kl('وهذه تحتاج مزيدًا، وستكثر في دروسك القادمة:',nof)}</div>`:''}
   ${s.race!=null?`<p class="note">سباق الدقيقة: ${s.race?d(s.race):'صفر'}، وأفضل ما لك ${d(S.race)}.</p>`:''}${it.length?`<h2>ما تعلّمته اليوم</h2>${rows(it,s)}`:''}${old.length?`<h2>ما راجعته</h2>${rows(old.filter(x=>x.id in s.ok),s)}`:''}
@@ -2134,7 +2136,7 @@ function vSes(){
  const dunno=ans?'':'<button data-a="dunno">لا أتذكرها</button>';let bub=`<p class="mean">${esc(x.ar)}</p>`,body;
  if(st.k==='card'){
   bub=tap(x)+pr(x);
-  const rule=deckOf(x.d)?.rule;body=`${rule?`<p class="rule">${esc(rule).replace(/[A-Za-z][A-Za-z&#0-9;]*/g,w=>`<bdi lang="en">${w}</bdi>`)}</p>`:''}<p class="mean">${esc(x.ar)}</p>${gloss([x])}${sayBtns(x)}<p class="note">قلها بصوت عالٍ مرتين.${isW(x)?'':' واضغط أي كلمة لتسمعها وترى معناها.'}</p>${micBtn()}<div id="heard" class="hd" role="status"></div><button class="go" id="nx" data-a="next">كرّرتها، التالي</button>`;
+  const rule=deckOf(x.d)?.rule;body=`${rule?`<div class="rule">${duo(rule)}</div>`:''}<p class="mean">${esc(x.ar)}</p>${gloss([x])}${sayBtns(x)}<p class="note">قلها بصوت عالٍ مرتين.${isW(x)?'':' واضغط أي كلمة لتسمعها وترى معناها.'}</p>${micBtn()}<div id="heard" class="hd" role="status"></div><button class="go" id="nx" data-a="next">كرّرتها، التالي</button>`;
  }else if(st.k==='make'){
   const val=ans?ans.val:pick.map(i=>st.o[i]);
   body=`<p class="note">قلها بالإنجليزية بصوتك، ثم رتّب كلماتها:</p><div class="slot">${val.map((w,i)=>`<button lang="en" data-a="un" data-i="${i}" ${ans?'disabled':''}>${esc(w)}</button>`).join('')}</div>`+(ans?back(x):`<div class="tiles">${st.o.map((w,i)=>`<button lang="en" data-a="tile" data-i="${i}" ${pick.includes(i)?'disabled':''}>${esc(w)}</button>`).join('')}</div><button class="go" data-a="check" ${pick.length?'':'disabled'}>تحقّق</button>${dunno}`);
@@ -2187,31 +2189,30 @@ const fixHTML=(mine,fix,ref)=>{
  return`<div class="fx"><h2>أين أخطأت</h2><p class="note"><del>أحمر</del> ما كتبته، و<ins>أخضر</ins> الصحيح، وتحت الحرف الناقص أو المختلف خط. اضغط الكلمة الخضراء لتسمعها.</p><p class="en" lang="en" dir="ltr">${l.map(([x,y])=>(y&&y.nl?'<br>':'')+(!y?`<del>${esc(x.w)}</del>`:!x?`<ins>${hear(y,esc(y.w))}</ins>`:x.k===y.k?esc(y.w):`<del>${esc(x.w)}</del> <ins>${hear(y,letters(x,y))}</ins>`)).join(' ')}</p>${lessonsHTML(l)}</div>`};
 // the rule behind each mistake of a written story: [what it is called, the rule]. Grammar first, then words and spelling
 const RULES={
- be:['لا تترك am وis وare','العربية تقول «هذا أخي» بلا فعل، والإنجليزية تضعه دائمًا: بعد I نضع am، وبعد he وshe وThis وname نضع is، وبعد you نضع are.'],
- beq:['ابدأ السؤال بالفعل','للسؤال قدّم am أو is أو are إلى أول الجملة: He is a doctor تصير Is he a doctor?'],
- bev:['لا تجمع am أو is أو are مع فعل آخر','نقول I love وHe loves، بلا am ولا is، لأن love فعل يكفي وحده.'],
- bex:['لكل ضمير فعله','مع I نقول am، ومع he وshe وThis وname نقول is، ومع you وwe وthey نقول are.'],
- isn:['مع from والمهنة: is لا do','نفي المدينة والمهنة بـ is not وam not، والسؤال عنهما بـ Is وAre، بلا do ولا don\'t ولا doesn\'t.'],
- dont:['نفي الأفعال بـ don\'t وdoesn\'t','قبل الفعل نقول I don\'t love، ومع he وshe نقول He doesn\'t love، ولا يكفي not وحده.'],
- doq:['السؤال عن الأفعال بـ Do','قبل السؤال عن فعل مثل love ضع Do: Do you love tea? ومع he وshe ضع Does.'],
- dsn:['don\'t أم doesn\'t؟','مع he وshe واسم الشخص الواحد نقول doesn\'t، ومع I وyou وwe وthey نقول don\'t.'],
- s:['s في آخر الفعل','مع he وshe يأخذ الفعل s مثل He loves. ومع I وyou، وبعد don\'t وdoesn\'t، يبقى بلا s.'],
- job:['a قبل المهنة','قبل المهنة نضع a: a doctor وa teacher. العربية لا تحتاجها، والإنجليزية لا تتركها.'],
- a:['a قبل الشيء الواحد','قبل الشيء الواحد غير المعيّن نضع a، ونضع an إن بدأ بصوت علة مثل an apple.'],
- xa:['a زائدة هنا','لا نضع a قبل اسم الشخص أو المدينة، ولا قبل my وyour، ولا قبل ما لا يُعد مثل tea.'],
- who:['هو أم هي؟','He هو، وShe هي. وHis للمذكر: His name اسمه، وHer للمؤنث: Her name اسمها.'],
- his:['He أم His؟','He هو وShe هي، وتأتيان قبل الفعل. أما قبل الشيء المملوك فنقول His أو Her: His name اسمه، وHer name اسمها.'],
- this:['This تعني هذا وهذه','تقديم شخص يبدأ بـ This: This is my brother. أما His فمعناها ملكه هو.'],
- mine:['لمن الشيء؟','my لي، وyour لك، وhis له، وher لها. وتأتي قبل الشيء: my brother أخي.'],
- from:['from قبل المدينة','من أين أنت؟ ضع from قبل المدينة دائمًا، في الإثبات والنفي والسؤال.'],
- hi:['التحية بحسب الوقت','Good morning في الصباح، وGood evening في المساء عند اللقاء، وGood night عند النوم أو الوداع ليلًا.'],
+ be:['لا تترك كلمة الوصل','العربية تقول «هذا أخي» بلا فعل، والإنجليزية تضع بينهما كلمة دائمًا:\nأنا|I am\nهو|He is\nهي|She is\nهذا|This is\nاسمي|My name is\nأنت|You are'],
+ beq:['ابدأ السؤال بالفعل','للسؤال قدّم كلمة الوصل إلى أول الجملة:\nالخبر|He is a doctor.\nالسؤال|Is he a doctor?'],
+ bev:['لا تجمع فعلين','الفعل «يحب» يكفي وحده، بلا كلمة وصل قبله:\nأنا أحب|I love\nهو يحب|He loves\nلا نضع قبله|am / is / are'],
+ bex:['لكل ضمير كلمته','أنا|I am\nهو|He is\nهي|She is\nهذا|This is\nأنت|You are\nنحن|We are\nهم|They are'],
+ isn:['نفي المدينة والمهنة والسؤال عنهما','النفي|He is not from\nالنفي مع «أنا»|I am not\nالسؤال|Is he / Are you\nلا مكان هنا لـ|do / don\'t / doesn\'t'],
+ dont:['النفي قبل الفعل','أنا لا أحب|I don\'t love\nهو لا يحب|He doesn\'t love\nلا تكفي وحدها|not'],
+ doq:['السؤال عن الأفعال','قبل السؤال عن فعل مثل «يحب» نبدأ بكلمة سؤال:\nهل تحب؟|Do you love\nهل يحب؟|Does he love'],
+ dsn:['النفي: أيّ الكلمتين؟','هو، هي، اسم شخص|doesn\'t\nأنا، أنت، نحن، هم|don\'t'],
+ s:['الحرف الأخير في الفعل','مع «هو» و«هي» نزيد على الفعل حرفًا، ويبقى في غيرهما كما هو:\nهو يحب|He loves\nأنا أحب|I love\nهو لا يحب|He doesn\'t love'],
+ job:['كلمة قبل المهنة','العربية لا تحتاجها، والإنجليزية لا تتركها:\nطبيب|a doctor\nمعلم|a teacher'],
+ a:['كلمة قبل الشيء الواحد','قبل الشيء الواحد غير المعيّن نضع كلمة قصيرة:\nكتاب|a book\nإن بدأ بصوت علّة|an apple'],
+ xa:['كلمة زائدة هنا','لا نضع هذه الكلمة قبل اسم شخص أو مدينة، ولا قبل ما له صاحب، ولا قبل ما لا يُعد كالشاي:\nالكلمة الزائدة|a\nأخي|my brother\nشاي|tea'],
+ who:['هو أم هي؟','هو|He\nهي|She\nاسمه|His name\nاسمها|Her name'],
+ his:['هو أم صاحب الشيء؟','«هو» و«هي» قبل الفعل، وقبل الشيء المملوك كلمتان غيرهما:\nهو يحب|He loves\nهي تحب|She loves\nاسمه|His name\nاسمها|Her name'],
+ this:['هذا وهذه','تقديم الشخص يبدأ بـ«هذا»:\nهذا أخي|This is my brother.\nمعناها «له»|His'],
+ mine:['لمن الشيء؟','تأتي قبل الشيء:\nأخي|my brother\nأخوك|your brother\nأخوه|his brother\nأخوها|her brother'],
+ from:['«من» قبل المدينة','نضعها دائمًا، في الخبر والنفي والسؤال:\nالخبر|I\'m from Jeddah.\nالنفي|I\'m not from Jeddah.\nالسؤال|Are you from Jeddah?'],
+ hi:['التحية بحسب الوقت','في الصباح|Good morning\nفي المساء عند اللقاء|Good evening\nعند النوم أو الوداع ليلًا|Good night'],
  ord:['ترتيب الكلمات','الكلمات صحيحة، ومكانها يختلف. قارن الجملتين واقرأ الصحيحة بصوتك.'],
- cap:['الحرف الكبير','يبدأ به أول الجملة، وأسماء الناس والمدن، وكلمة I أينما جاءت.'],
- apo:['الفاصلة العلوية','مكان الحرف المحذوف نضع فاصلة علوية: I am تصير I\'m، وdo not تصير don\'t.'],
- glue:['كلمتان لا كلمة','a كلمة وحدها، فاترك بعدها مسافة.'],
+ cap:['الحرف الكبير','يبدأ به أول الجملة، وأسماء الناس والمدن، وكلمة «أنا» أينما جاءت:\nأنا|I\nاسم شخص|Omar\nاسم مدينة|Riyadh'],
+ apo:['الفاصلة العلوية','مكان الحرف المحذوف نضع فاصلة علوية:\nأنا|I am = I\'m\nالنفي|do not = don\'t'],
+ glue:['كلمتان لا كلمة','هذه كلمة وحدها، فاترك بعدها مسافة:\nطبيب|a doctor'],
  miss:['كلمة ناقصة','هذه الكلمة لا تُترك في الجملة.'],more:['كلمة زائدة','الجملة تتم بدون هذه الكلمة.'],word:['كلمة مكان كلمة','الكلمة موجودة في الإنجليزية، لكن معناها غير المطلوب.'],
  sp:['الإملاء','اضغط الكلمة الصحيحة لتسمعها، ثم اكتبها مرة واحدة من ذاكرتك.']};
-const mixed=t=>esc(t).replace(/[A-Za-z](?:[A-Za-z']|&#0?39;| (?=[A-Za-z]))*\??/g,w=>`<bdi lang="en">${w}</bdi>`);
 const lessonsOf=l=>{ // l: the pairs of compare(). Returns [rule, the sentences or words it was broken in], the most frequent grammar first
  const low=w=>w?w.k.toLowerCase():'',ONE=o=>w=>o.split(' ').includes(w),be=ONE('am is are'),DO=ONE("do does don't doesn't"),job=ONE('doctor teacher student'),who=ONE('he she'),own=ONE('my your his her'),day=ONE('morning evening night'),noApo=w=>w.replace(/'/g,''),
   verb=w=>ONE('love like want need speak have live know eat')(w.replace(/s$/,'')),short=w=>/^(i'm|you're|(he|she|it|what|name|this)'s)$/.test(w);
@@ -2244,7 +2245,7 @@ const lessonsOf=l=>{ // l: the pairs of compare(). Returns [rule, the sentences 
    const c=k();if(!c)return;add(c,g,Y,X);
    if(c==='sp'&&/^[A-Z]/.test(Y.k)&&/^[a-z]/.test(X.k))add('cap',g,Y,X)})}
  const L=['cap','apo','glue','sp'];return[...out].sort((a,b)=>L.indexOf(a[0])-L.indexOf(b[0])||b[1].length-a[1].length)};
-const lessonsHTML=l=>{const a=lessonsOf(l);return a.length?`<h2>القواعد التي تحتاجها</h2>${a.map(([k,v])=>`<div class="rule why"><p><b>${mixed(RULES[k][0])}</b>${v.length>1?` <small>(${v.length>2?'في ':''}${cnt(v.length,'','في موضعين','مواضع','موضعًا')})</small>`:''}</p><p>${mixed(RULES[k][1])}</p>${v.map(([x,y,w])=>w?`<p class="en" lang="en" dir="ltr">${x?`<del>${esc(bare(x))}</del> `:''}<ins><button class="wd" data-a="say" data-t="${esc(w.k)}">${esc(w.k)}</button></ins></p>`:`<p class="en" lang="en" dir="ltr"><del>${esc(x)}</del><br><ins>${esc(y)}</ins></p>`).join('')}</div>`).join('')}`:''};
+const lessonsHTML=l=>{const a=lessonsOf(l);return a.length?`<h2>القواعد التي تحتاجها</h2>${a.map(([k,v])=>`<div class="rule why"><p><b>${esc(RULES[k][0])}</b>${v.length>1?` <small>(${v.length>2?'في ':''}${cnt(v.length,'','في موضعين','مواضع','موضعًا')})</small>`:''}</p>${duo(RULES[k][1])}${v.map(([x,y,w])=>w?`<p class="en" lang="en" dir="ltr">${x?`<del>${esc(bare(x))}</del> `:''}<ins><button class="wd" data-a="say" data-t="${esc(w.k)}">${esc(w.k)}</button></ins></p>`:`<p class="en" lang="en" dir="ltr"><del>${esc(x)}</del><br><ins>${esc(y)}</ins></p>`).join('')}</div>`).join('')}`:''};
 // a story to read, on one page: pictures and text, then the guess, and the translation last and only when asked for
 let rid=0,rtr=false,rpic=false; // rpic: the pictures are shown; folded on every opening, so that the words come first
 const guessed=(n,w)=>S.rd[n]?.g[w]!==undefined;
@@ -2335,7 +2336,7 @@ app.addEventListener('click',e=>{
  else if(a==='rpic'){hush();telling=0;rpic=!rpic;document.getElementById('rdb').innerHTML=readBody(rid);document.querySelector('[data-a=rpic]').focus()}
  else if(a==='read'){hush();rtr=rpic=false;from=view;rid=i;view='read';draw();scrollTo(0,0)}
  else if(a==='rw'){telling=0;lit(-1);const t=b.dataset.t,k=key(t),bx=document.getElementById('rdb'),nw=READS[rid-1].n.some(x=>x[0]===k)&&!guessed(rid,k);bx.querySelectorAll('.wd').forEach(y=>y.classList.toggle('on',y===b));bx.querySelector('.tw')?.remove();
-  const p=document.createElement('div');p.className='tw rl';p.setAttribute('role','status');p.innerHTML=`<bdi class="en" lang="en">${esc(t)}</bdi> <span class="p2">${spell(t)}</span><p>${nw?'كلمة جديدة. خمّن معناها من القصة، ثم اختره أسفل الصفحة.':both(means(t)||'اسم')}</p>`;b.closest('.ln').after(p);say(t)}
+  const p=document.createElement('div');p.className='tw rl';p.setAttribute('role','status');p.innerHTML=`<bdi class="en" lang="en">${esc(t)}</bdi> <span class="p2">${spell(t)}</span><p>${nw?'كلمة جديدة. خمّن معناها من القصة، ثم اختره أسفل الصفحة.':mn(means(t)||'اسم')}</p>`;b.closest('.ln').after(p);say(t)}
  else if(a==='rsay')readOut(i,1);
  else if(a==='rall'){if(telling===+v){hush();telling=0;lit(-1)}else readOut(0,+v,true)}
  else if(a==='rg'){telling=0;(S.rd[rid]||={d:'',g:{}}).g[v]=i;save();document.getElementById('rdb').innerHTML=readBody(rid);document.getElementById('how').innerHTML=readSteps(rid);say(v)}
@@ -2376,7 +2377,7 @@ app.addEventListener('input',e=>{const t=e.target;if(t.id==='q'){q=t.value;docum
 app.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='q'&&filt==='real'){e.preventDefault();findReal()}});
 setInterval(()=>{const s=S.ses;if(view!=='ses'||!s||s.end||document.hidden)return;s.sec++;const t=document.getElementById('tm');if(t)t.textContent=left();if(s.sec%5===0)save()},1000);
 let day=dkey();document.addEventListener('visibilitychange',()=>{if(document.hidden){save();hush();if(cloud.on())cloud.sync()}else{cloud.sync();if(day!==dkey()){day=dkey();if(view==='home'){stale();draw()}}}});
-inLes=S.ses?.ids||[];
+inLes=S.ses?.ids||[];if(S.ses&&/[a-z]/i.test(S.ses.t||'')){const k=deckOf(IT[S.ses.ids?.[0]]?.d);S.ses.t=k?k.t:'القواعد'}
 if(S.ses&&!S.ses.v){S.ses.steps.forEach((s,j)=>{const x=IT[s.id];if(j<S.ses.i||!x)return;if(s.k==='mean'||s.k==='pick')s.o=mix([x,...near(x)]).map(y=>y.id);else if(s.k==='make'&&!x.trap)s.o=mix([...words(x.en),...extra(x)])});S.ses.v=23;save()} // a lesson left open by an older version
 draw();
 cloud.sync();addEventListener('online',()=>cloud.sync());
