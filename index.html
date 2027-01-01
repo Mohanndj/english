@@ -93,6 +93,8 @@ button:disabled{cursor:default}
 .opts .x{background:var(--nobg);border-color:var(--no);color:var(--no)}
 .fb{border-radius:18px;padding:16px 18px;text-align:center}.fb.g{background:var(--okbg);color:var(--ok)}.fb.b{background:var(--nobg);color:var(--no)}
 .fb strong{font-size:20px}.fb .en{font-size:25px;font-weight:700;color:var(--ink)}.fb .p{font-size:21px;color:var(--ink)}
+.talk{display:grid;gap:10px}.talk .en{font-size:21px;line-height:1.7}.me{justify-self:start;max-width:88%;background:var(--soft);border-radius:18px 18px 4px 18px;padding:10px 16px}.he{justify-self:end;width:94%;border:2px solid var(--line);border-radius:18px 18px 18px 4px;padding:12px 14px;display:grid;gap:8px}.he>.en{text-align:left;font-weight:700}.okk{color:var(--ok);font-size:15px;font-weight:700}.fx.mine{border-inline-start:4px solid var(--no);padding-inline-start:12px}.he .wd.on{color:#101935}.he details{border:0;padding:0;margin:0}.he summary{padding:6px 0}.he details p{text-align:center}#ak{font-family:inherit}#ur .rule{text-align:center}
+.exm{border-top:1px solid var(--line);padding:10px 0;display:grid;gap:4px}.exm .en{font-weight:700;font-size:20px;text-align:center}.exm p{text-align:center}.qa{border:2px solid var(--line);border-radius:18px;padding:14px;display:grid;gap:8px}.qa .q{font-weight:700;color:var(--mute)}.wxb{display:grid;gap:8px;text-align:center}#mc{display:grid;gap:8px}#mc .en,.rule>.en{font-weight:700;font-size:20px;text-align:center}#mc .rule,.box>.rule{text-align:center}p.b,.fb.b p{color:var(--no)}#um:empty,#ur:empty{display:none}#ur{display:grid;gap:12px}#rdu,#qq{font-size:19px;line-height:1.8}
 .mean{font-size:27px;font-weight:700;text-align:center;line-height:1.5}
 .to{display:block;margin:8px 0;padding:11px 14px;border:2px solid var(--line);border-radius:14px;color:light-dark(#1f4fd8,#b9c9ff);font-weight:700;text-align:center;text-decoration:none}.to:active{background:var(--soft)}
 .sks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.sks button{display:grid;justify-items:center;padding:10px 4px;line-height:1.5}.sks b{font-size:20px}.sks span,.sks small{font-size:15px;color:var(--mute)}.sks [aria-pressed=true]{background:var(--soft);border-color:var(--blue)}
@@ -1698,9 +1700,9 @@ const realHTML=()=>{const g=REAL.map(k=>({t:k.t,l:k.l.filter(x=>hit(x.en,x.ar))}
  <details><summary>مصدر التسجيلات</summary><p>صوت معلم أمريكي:</p><p class="en" lang="en">Charles Kelly</p><p class="en" lang="en">www.manythings.org/tatoeba</p><a class="en" href="https://creativecommons.org/licenses/by-nc-nd/3.0/" lang="en">CC BY-NC-ND 3.0</a><p>والجمل من:</p><p class="en" lang="en">tatoeba.org</p><a class="en" href="https://creativecommons.org/licenses/by/2.0/fr/" lang="en">CC BY 2.0 FR</a></details>`};
 
 // what each published version brought, newest first; the first line is the version now
-const VERS=['صرت تكتب الجملة بنفسك في التمرين وأخطائك والاختبار والمراجعة، بدل ترتيب كلمات جاهزة. وإن أخطأت رأيت ما كتبته بالأحمر والصحيح بالأخضر','الإنجليزية صارت في خانة وحدها والعربية في خانة وحدها: في القواعد ومعاني الكلمات وشرح الأخطاء وأسماء الأقسام، فلا يختلط السطران','خيارات الأسئلة صارت مما درسته أنت، ومن القسم نفسه أولًا، فلا تظهر لك كلمة لم تتعلمها. ونطق كلمة الترحيب صار «هِ-لُو»، ومثله كل مقطع قصير، بلا خط زائد بعد الحرف','حفظ تلقائي لتقدّمك في حسابك بعد كل درس، بلا ملفات في الجوال. تربطه مرة واحدة من أسفل «اليوم»، وإن مُسح المتصفح يرجع تقدّمك بالربط نفسه','عادت الأقسام الأربعة التي بدأتها قبل مسح بيانات المتصفح، وتأتيك للمراجعة. وكل جملة تمر عليها في الدرس تُحفظ فورًا ولو لم تكمله. وفي «اليوم» زر يحفظ نسخة من تقدّمك في الجوال، وترجعها إن مُسح','أربعون قصة جديدة للقراءة وخمس عشرة قصيرة للكتابة، وكل القصص مفتوحة تختار منها ما تشاء، وصور القراءة مطوية حتى تطلبها','قصص القراءة العشرون صارت مسموعة: القصة كاملة، أو ببطء، أو كل سطر وحده','زر المحادثة في كل قصص القراءة والكتابة يفتح المحادثة نفسها، لا المشروع','القصص في مربعات مرتبة: القراءة والاستماع والكتابة، وكل قصة في إطارها، وما أنهيته بعلامة ✓ تدخله متى شئت، وزر يفتح محادثة القصة','بعد لصق تصحيح القصة ترى القاعدة خلف كل خطأ، مع جملتك والجملة الصحيحة. وفي «القصص» خطوات مرقمة تبيّن المطلوب منك في قصة القراءة وقصة الكتابة كل يوم','القصص خرجت من درس اليوم إلى تبويب وحدها «القصص»: قصة اليوم التي تقرؤها، والقصة التي تكتبها ولصق تصحيحها، وكل ما قرأته وكتبته','صوت الإنسان هو الأصل: كل جملة سجّلها المعلم الأمريكي كما هي تسمعها بصوته، والبقية بصوت التطبيق. وراجعنا نطق كل تسجيل، وأعدنا تسجيل ما لم يكن واضحًا','في درس كل يوم قصة قصيرة تقرؤها، لها رقم ورسوم، وفيها كلمة أو كلمتان جديدتان تخمّن معناهما من القصة، والترجمة مخفية حتى تطلبها. وما قرأته في «الجدول»','في خطوة السماع من درس اليوم جملتان بصوت رجل أمريكي حقيقي، تسمعهما وتختار معناهما. ومع كل كلمة وجملة تتعلمها زر «متحدث حقيقي»','كل كلمة جديدة في جملة الدرس يظهر معناها تحتها، وإن ضغطت أي كلمة رأيت معناها. وفي «الجدول» قسم «متحدث حقيقي»: تكتب كلمة إنجليزية فتسمعها في جمل بصوت رجل أمريكي، صوتًا بلا صور، زيادةً لمن أراد','التطبيق صار الأستاذ: درس واحد يقودك كل يوم في السماع والكلام والقراءة والكتابة، ولا يتجاوز نصف ساعة','القصة في الجلسة وحدها بلا تبويب، وما كتبته في «الجدول»','القصة ضمن الجلسة، وتلوين الأخطاء من التصحيح، وسماع القصة بعد كتابتها','القصص، ورقم الإصدار','تصحيح تشكيل النطق على المسموع','صفحة «الجدول» جمعت المحفوظات والكلمات','جدول الكلمات','النطق الطبيعي للجمل، وتقطيعها كلمة كلمة','صوت رجل لكل كلمة وجملة','أول إصدار'];
+const VERS=['معلم داخل التطبيق: تلصق مفتاحك مرة في صفحة «اليوم»، فيصحّح قصصك في مكانها، ويحادثك ويصحّح ردودك، ويكتب لك تمارين من أخطائك بكلماتك وحدها، ويشرح الكلمة في جملتها، ويقبل إجابتك إن كانت صحيحة بصيغة أخرى، ويقارن فهمك بقصة القراءة، ويكتب تقريرًا كل أسبوع. وبلا مفتاح يبقى كل شيء كما هو','صرت تكتب الجملة بنفسك في التمرين وأخطائك والاختبار والمراجعة، بدل ترتيب كلمات جاهزة. وإن أخطأت رأيت ما كتبته بالأحمر والصحيح بالأخضر','الإنجليزية صارت في خانة وحدها والعربية في خانة وحدها: في القواعد ومعاني الكلمات وشرح الأخطاء وأسماء الأقسام، فلا يختلط السطران','خيارات الأسئلة صارت مما درسته أنت، ومن القسم نفسه أولًا، فلا تظهر لك كلمة لم تتعلمها. ونطق كلمة الترحيب صار «هِ-لُو»، ومثله كل مقطع قصير، بلا خط زائد بعد الحرف','حفظ تلقائي لتقدّمك في حسابك بعد كل درس، بلا ملفات في الجوال. تربطه مرة واحدة من أسفل «اليوم»، وإن مُسح المتصفح يرجع تقدّمك بالربط نفسه','عادت الأقسام الأربعة التي بدأتها قبل مسح بيانات المتصفح، وتأتيك للمراجعة. وكل جملة تمر عليها في الدرس تُحفظ فورًا ولو لم تكمله. وفي «اليوم» زر يحفظ نسخة من تقدّمك في الجوال، وترجعها إن مُسح','أربعون قصة جديدة للقراءة وخمس عشرة قصيرة للكتابة، وكل القصص مفتوحة تختار منها ما تشاء، وصور القراءة مطوية حتى تطلبها','قصص القراءة العشرون صارت مسموعة: القصة كاملة، أو ببطء، أو كل سطر وحده','زر المحادثة في كل قصص القراءة والكتابة يفتح المحادثة نفسها، لا المشروع','القصص في مربعات مرتبة: القراءة والاستماع والكتابة، وكل قصة في إطارها، وما أنهيته بعلامة ✓ تدخله متى شئت، وزر يفتح محادثة القصة','بعد لصق تصحيح القصة ترى القاعدة خلف كل خطأ، مع جملتك والجملة الصحيحة. وفي «القصص» خطوات مرقمة تبيّن المطلوب منك في قصة القراءة وقصة الكتابة كل يوم','القصص خرجت من درس اليوم إلى تبويب وحدها «القصص»: قصة اليوم التي تقرؤها، والقصة التي تكتبها ولصق تصحيحها، وكل ما قرأته وكتبته','صوت الإنسان هو الأصل: كل جملة سجّلها المعلم الأمريكي كما هي تسمعها بصوته، والبقية بصوت التطبيق. وراجعنا نطق كل تسجيل، وأعدنا تسجيل ما لم يكن واضحًا','في درس كل يوم قصة قصيرة تقرؤها، لها رقم ورسوم، وفيها كلمة أو كلمتان جديدتان تخمّن معناهما من القصة، والترجمة مخفية حتى تطلبها. وما قرأته في «الجدول»','في خطوة السماع من درس اليوم جملتان بصوت رجل أمريكي حقيقي، تسمعهما وتختار معناهما. ومع كل كلمة وجملة تتعلمها زر «متحدث حقيقي»','كل كلمة جديدة في جملة الدرس يظهر معناها تحتها، وإن ضغطت أي كلمة رأيت معناها. وفي «الجدول» قسم «متحدث حقيقي»: تكتب كلمة إنجليزية فتسمعها في جمل بصوت رجل أمريكي، صوتًا بلا صور، زيادةً لمن أراد','التطبيق صار الأستاذ: درس واحد يقودك كل يوم في السماع والكلام والقراءة والكتابة، ولا يتجاوز نصف ساعة','القصة في الجلسة وحدها بلا تبويب، وما كتبته في «الجدول»','القصة ضمن الجلسة، وتلوين الأخطاء من التصحيح، وسماع القصة بعد كتابتها','القصص، ورقم الإصدار','تصحيح تشكيل النطق على المسموع','صفحة «الجدول» جمعت المحفوظات والكلمات','جدول الكلمات','النطق الطبيعي للجمل، وتقطيعها كلمة كلمة','صوت رجل لكل كلمة وجملة','أول إصدار'];
 // sc: the day each scene was heard | ear: what he heard right or wrong | err: each kind of mistake, its weight and how often | race: his best minute | les: the day of the last full lesson
-const fresh=()=>({rd:{},wm:{},mem:{},mine:[],days:{},tr:{},sc:{},ear:{},err:{},race:0,les:'',ses:null,auto:true,beg:0});
+const fresh=()=>({rd:{},wm:{},mem:{},mine:[],days:{},tr:{},sc:{},ear:{},err:{},race:0,les:'',ses:null,auto:true,beg:0,tu:{ch:{},dr:[],rp:null}}); // tu, from the teacher: ch replies a day, dr sentences made from his mistakes (n 1 right, -1 wrong, 0 not met), rp the last report
 const sceneOf=id=>SCENES.find(s=>s.id===id);
 const clean=o=>{const s=fresh();if(!o||typeof o!=='object')return s;
  if(Array.isArray(o.mine))s.mine=o.mine.filter(x=>x&&x.en&&x.ar&&x.id).map(x=>({id:String(x.id),en:String(x.en),ar:String(x.ar),pr:String(x.pr||''),d:'mine'}));
@@ -1711,8 +1713,11 @@ const clean=o=>{const s=fresh();if(!o||typeof o!=='object')return s;
  for(const[k,x]of Object.entries(o.sc||{}))if(sceneOf(k)&&/^\d{4}-\d\d-\d\d$/.test(x))s.sc[k]=x;
  for(const[k,x]of Object.entries(o.ear||{}))if((EXTRA[k]||REAL.some(g=>g.l.some(y=>'t'+y.id===k)))&&x)s.ear[k]={ok:x.ok|0,no:x.no|0,d:String(x.d||'')};
  for(const{p}of ERRS){const x=(o.err||{})[p];if(x)s.err[p]={w:Math.min(9,Math.max(1,x.w|0)),ok:x.ok|0,no:x.no|0,n:x.n|0}}
- for(const[k,x]of Object.entries(o.rd||{}))if(READS[k-1]&&x){const g={};for(const[w]of READS[k-1].n)if([0,1,2].includes(x.g?.[w]))g[w]=x.g[w];s.rd[k]={d:/^\d{4}-\d\d-\d\d$/.test(x.d)?x.d:'',g}} // d the day he finished it, g his guess for each new word (0 is right)
+ for(const[k,x]of Object.entries(o.rd||{}))if(READS[k-1]&&x){const g={};for(const[w]of READS[k-1].n)if([0,1,2].includes(x.g?.[w]))g[w]=x.g[w];const y=s.rd[k]={d:/^\d{4}-\d\d-\d\d$/.test(x.d)?x.d:'',g};if(typeof x.u==='string'&&x.u)y.u=x.u.slice(0,1500);if(typeof x.uw==='string'&&Array.isArray(x.r)){y.uw=x.uw;y.r=x.r.filter(a=>Array.isArray(a)&&READS[k-1].l[a[0]]).map(a=>[a[0]|0,a[1]?1:0,String(a[2]||'')])}} // d the day he finished it, g his guess for each new word (0 is right)
  for(const k of Object.keys(o.wm||{}))if(/^[a-z0-9]{1,20}$/.test(k))s.wm[k]=1;
+ const u=o.tu||{};for(const[k,n]of Object.entries(u.ch||{}))if(/^\d{4}-\d\d-\d\d$/.test(k)&&n>0)s.tu.ch[k]=n|0;
+ if(Array.isArray(u.dr))s.tu.dr=u.dr.filter(x=>x&&/^g\w+$/.test(x.id)&&x.en&&x.ar&&ERRS.some(k=>k.p===x.p)).map(x=>({id:x.id,p:x.p,en:String(x.en),ar:String(x.ar),n:Math.sign(x.n|0)}));
+ if(u.rp&&/^\d{4}-\d\d-\d\d$/.test(u.rp.d)&&u.rp.k&&u.rp.e&&['good','fix','next'].every(f=>Array.isArray(u.rp.x?.[f])))s.tu.rp=u.rp;
  s.race=Math.max(0,o.race|0);if(/^\d{4}-\d\d-\d\d$/.test(o.les))s.les=o.les;
  s.auto=o.auto!==false;s.beg=o.beg?1:0;s.ses=o.ses||null;return s};
 let S=fresh();
@@ -1728,6 +1733,7 @@ const RL=Object.fromEntries(REAL.flatMap(g=>g.l.map(x=>['t'+x.id,{...x,id:'t'+x.
 const X=id=>IT[id]||EXTRA[id]||RL[id];
 // the stories left the lesson in version 15: one begun before then goes on without them
 if(Array.isArray(S.ses?.steps)){const o=S.ses,tale=x=>x.k==='story'||x.k==='read',n=o.steps.filter(tale).length;if(n){o.i-=o.steps.slice(0,o.i).filter(tale).length;o.steps=o.steps.filter(x=>!tale(x));if(o.plan)o.plan=o.plan.filter(a=>a[0]!=='read'&&a[0]!=='story');if(o.i>=o.steps.length&&!o.end){o.end=1;if(o.full)S.les=o.d}}}
+S.tu.dr.forEach(x=>EXTRA[x.id]=x);
 if(S.ses&&(!Array.isArray(S.ses.steps)||S.ses.steps.some(s=>s.k==='hear'||s.k==='lines'?!sceneOf(s.id):s.k!=='race'&&!X(s.id))))S.ses=null;
 // an item he was shown is begun: b 0, back tomorrow; the test then raises it. Until version 21 only the test at the end counted, and a lesson left before it was lost
 const begin=id=>{if(IT[id]&&!S.mem[id])S.mem[id]={b:0,due:dkey(1),ok:0,no:0}};
@@ -1739,7 +1745,7 @@ if(!S.beg){DECKS.filter(k=>['greet','intro','be','ask'].includes(k.id)).forEach(
 const stale=()=>{if(S.ses&&S.ses.d&&S.ses.d!==dkey())S.ses=null};stale(); // a new day has its own lesson; what was not tested comes back in it
 if(S.ses){const s=S.ses;while(s.steps[s.i]?.done)s.i++;if(s.i>=s.steps.length)s.end=1} // closed on an answer: it was already counted
 let saved=true;
-const pack=()=>JSON.stringify({mem:S.mem,rd:S.rd,mine:S.mine,days:S.days,tr:S.tr,sc:S.sc,wm:S.wm,ear:S.ear,err:S.err,race:S.race,les:S.les,auto:S.auto});
+const pack=()=>JSON.stringify({mem:S.mem,rd:S.rd,mine:S.mine,days:S.days,tr:S.tr,sc:S.sc,wm:S.wm,ear:S.ear,err:S.err,race:S.race,les:S.les,auto:S.auto,tu:S.tu});
 const join=o=>{
   const n=clean(o); // joins with what is here: the later of the two stays
   for(const k in n.mem)if(!S.mem[k]||n.mem[k].ok+n.mem[k].no>S.mem[k].ok+S.mem[k].no)S.mem[k]=n.mem[k];
@@ -1750,6 +1756,7 @@ const join=o=>{
   for(const k in n.rd)if(!S.rd[k]?.d)S.rd[k]=n.rd[k];
   Object.assign(S.wm,n.wm);
   for(const f of['ear','err'])for(const k in n[f])if(!S[f][k]||n[f][k].ok+n[f][k].no>S[f][k].ok+S[f][k].no)S[f][k]=n[f][k];
+  for(const k in n.tu.ch)S.tu.ch[k]=Math.max(S.tu.ch[k]||0,n.tu.ch[k]);for(const x of n.tu.dr)if(!S.tu.dr.some(y=>y.id===x.id))S.tu.dr.push(EXTRA[x.id]=x);if(n.tu.rp&&!(S.tu.rp?.d>=n.tu.rp.d))S.tu.rp=n.tu.rp;
   S.race=Math.max(S.race,n.race);if(n.les>S.les)S.les=n.les;
   index();save()};
 try{navigator.storage?.persist?.().catch(()=>{})}catch(e){}
@@ -1903,7 +1910,7 @@ const gloss=l=>{const n=fresh1(l.filter(x=>!isW(x)));return n.length?`<div class
 const meet=l=>l.forEach(x=>words(x.en).forEach(w=>{if(means(w))S.wm[key(w)]=1}));
 const tapped=b=>{const box=b.closest('.bub,.fb');if(!box)return;box.querySelectorAll('.wd').forEach(y=>y.classList.toggle('on',y===b));
  const st=S.ses?.steps[S.ses.i],m=means(b.dataset.t);box.querySelector('.tw')?.remove();const rb=realBtn(b.dataset.t);if(!m&&!rb||!ans&&st?.k!=='card')return; // before he answers, the meaning would give the answer away
- const p=document.createElement('div');p.className='tw';p.setAttribute('role','status');p.innerHTML=`<bdi class="en" lang="en">${esc(b.dataset.t)}</bdi><span>${mn(m)}</span>${rb?`<div class="snd">${rb}</div>`:''}`;box.append(p)};
+ const p=document.createElement('div');p.className='tw';p.setAttribute('role','status');p.innerHTML=`<bdi class="en" lang="en">${esc(b.dataset.t)}</bdi><span>${mn(m)}</span>${rb||ai.on()?`<div class="snd">${rb}${wxBtn(b.dataset.t,lineOf(b))}</div>`:''}`;box.append(p)};
 const tap=x=>isW(x)?en(x):`<span class="en" lang="en">${x.en.split(/\s+/).map(w=>`<button class="wd" data-a="word" data-t="${esc(words(w)[0]||w)}">${esc(w)}</button>`).join(' ')}</span>`;
 const micBtn=()=>SR&&!micOff?`<button data-a="mic" id="mic">${ic.m} قلها في الميكروفون</button>`:'';
 function listen(x,typed){
@@ -1976,7 +1983,7 @@ let shown=0,run=0,hits=0,lefts=0,duel=null; // shown: the answer of a spoken tur
 // a scene from its first line to its last, each line lit where its text shows
 const playAll=(s,from=0)=>{const go=n=>{document.querySelectorAll('.tell button').forEach((x,i)=>x.classList.toggle('on',i===n));if(n<s.l.length)say(s.l[n].en,1,()=>go(n+1),s.l[n].f)};go(from)};
 function judge(good,val){
- const s=S.ses,st=s.steps[s.i];ans={good,val};st.done=1;
+ const s=S.ses,st=s.steps[s.i];was=JSON.stringify([S.mem[st.id]||null,S.err,s.ok,s.fx,s.steps,S.days,S.tu.dr]);ans={good,val,alt:altOk};altOk=0;st.done=1;if(!st.again){const g=S.tu.dr.find(x=>x.id===st.id);if(g)g.n=good?1:-1}
  S.days[dkey()]=(S.days[dkey()]||0)+1;
  if((st.p==='review'||st.p==='test')&&!st.again){
   const m=S.mem[st.id]||{b:0,due:'',ok:0,no:0};
@@ -1992,12 +1999,12 @@ function judge(good,val){
 // ---- screens
 const why=x=>{const k=x.p&&ERRS.find(k=>k.p===x.p);return k?duo(k.why):''};
 // what he wrote against the right sentence, word by word; capitals are left to the stories
-const wrote=x=>{const v=ans.val.join(' ');if(!v)return'';if(norm(v)===norm(x.en))return`<p class="note">كتبتَ:</p><p class="en you" lang="en">${esc(v)}</p>`;
+const wrote=x=>{const v=ans.val.join(' ');if(!v)return'';if(ans.alt||norm(v)===norm(x.en))return`<p class="note">كتبتَ:</p><p class="en you" lang="en">${esc(v)}</p>`;
  return`<div class="fx"><p class="note">كتبتَ بالأحمر، والصحيح بالأخضر:</p><p class="en you" lang="en">${compare(v,sameForm(x.en,v)).map(([a,b])=>!b?`<del>${esc(a.w)}</del>`:!a?`<ins>${esc(b.w)}</ins>`:a.k.toLowerCase()===b.k.toLowerCase()?esc(b.w):`<del>${esc(a.w)}</del> <ins>${letters(a,b)}</ins>`).join(' ')}</p></div>`};
 const back=x=>{if(!ans)return'';const m=S.mem[x.id],s=S.ses.steps[S.ses.i],p=x.pr||(x.p?spell(x.en):'');
- return`<div class="fb ${ans.good?'g':'b'}" role="status"><strong>${ans.good?'أحسنت، صحيح!':'قريب! والصحيح:'}</strong>${tap(x)}${p?`<p class="p">${esc(p)}</p>`:''}<p>${esc(x.ar)}</p>${ans.good?'':why(x)}${s.p==='review'&&!s.again&&m?`<p class="nxt">${when(m.due)}</p>`:''}</div>${gloss([x])}${sayBtns(x)}<button class="go" id="nx" data-a="next">${ans.good?'التالي':'كرّرتها بصوتي، التالي'}</button>`};
+ return`<div class="fb ${ans.good?'g':'b'}" role="status"><strong>${ans.alt?'إجابتك صحيحة أيضًا ✓':ans.good?'أحسنت، صحيح!':'قريب! والصحيح:'}</strong>${ans.alt?'<p>والتطبيق يقولها هكذا:</p>':''}${tap(x)}${p?`<p class="p">${esc(p)}</p>`:''}<p>${esc(x.ar)}</p>${ans.good?'':why(x)}${s.p==='review'&&!s.again&&m?`<p class="nxt">${when(m.due)}</p>`:''}</div>${mcBtn()}${gloss([x])}${sayBtns(x)}<button class="go" id="nx" data-a="next">${ans.good?'التالي':'كرّرتها بصوتي، التالي'}</button>`};
 const left=()=>{const m=GOAL-S.ses.sec;return m>0?`بقي ${d(Math.floor(m/60))}:${d(String(m%60).padStart(2,'0'))}`:'تمّت نصف الساعة'};
-const tabs=()=>`<nav>${[['home','اليوم'],['tales','القصص'],['decks','الأقسام'],['mem','الجدول']].map(t=>`<button data-a="tab" data-v="${t[0]}" ${(view==='sto'||view==='read'||view==='hear'?from:view)===t[0]?'aria-current="page"':''}>${t[1]}</button>`).join('')}</nav>`;
+const tabs=()=>`<nav>${[['home','اليوم'],['tales','القصص'],['decks','الأقسام'],['mem','الجدول']].map(t=>`<button data-a="tab" data-v="${t[0]}" ${(view==='sto'||view==='read'||view==='hear'||view==='tut'?from:view)===t[0]?'aria-current="page"':''}>${t[1]}</button>`).join('')}</nav>`;
 const rows=(it,s)=>`<div class="sum">${it.map(x=>`<div>${en(x)}<small>${x.pr?esc(x.pr)+' | ':''}${esc(x.ar)}</small><i class="${s.ok[x.id]?'g':'b'}">${s.ok[x.id]?'✓':'نعيدها غدًا'}</i></div>`).join('')}</div>`;
 
 // today's lesson as the teacher laid it out: its parts in order, each with what it holds
@@ -2021,11 +2028,12 @@ function vHome(){
  ${open?`<button class="go" data-a="resume">أكمل ${s.full?'درس اليوم':`جلسة «${esc(s.t)}»`}</button>`:done?'':`<button class="go" data-a="day">ابدأ درس اليوم</button>`}
  ${done?'':`<p class="plan">${open&&!s.full?'':`نحو ${d(min)} دقيقة. قف متى شئت، وأكمل من حيث وقفت.`}</p>`}</div></div>
  <div class="w box">${open&&!s.full||done?'':`<h2>درس اليوم</h2>${planHTML(l,open?s:null)}`}
- <h2>متابعتك</h2><div class="wk">${['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'].map((n,i)=>`<div class="${S.days[dkey(i-wd)]?'on':''} ${i===wd?'td':''} ${i>wd?'fu':''}"><b>${S.days[dkey(i-wd)]?'✓':''}</b>${n}</div>`).join('')}</div>
+ ${tutor()}<h2>متابعتك</h2><div class="wk">${['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'].map((n,i)=>`<div class="${S.days[dkey(i-wd)]?'on':''} ${i===wd?'td':''} ${i>wd?'fu':''}"><b>${S.days[dkey(i-wd)]?'✓':''}</b>${n}</div>`).join('')}</div>
  <p>${st?`داومت ${cnt(st,'يومًا واحدًا','يومين متتاليين','أيام متتالية','يومًا متتاليًا')}.`:Object.keys(S.days).length?'انقطعت أمس، ودرس اليوم يعيدك.':'ابدأ درسك الأول ويظهر هنا يومك.'}</p>
  <div class="tri">${[['جديدة الحفظ',m.filter(a=>a.b<3).length],['ثابتة',m.filter(a=>a.b>=3&&a.b<5).length],['راسخة',m.filter(a=>a.b>=5).length]].map(a=>`<div><b>${a[1]?d(a[1]):'صفر'}</b>${a[0]}</div>`).join('')}</div>
  ${saved?'':'<p class="fb b">هذا المتصفح لا يحفظ تقدّمك.</p>'}
  ${keep()}
+ ${keyBox()}
  <details class="ver"><summary>الإصدار ${d(VERS.length)}</summary>${VERS.map((v,i)=>`<p>الإصدار ${d(VERS.length-i)}: ${v}</p>`).join('')}</details></div>${tabs()}`;
 }
 function vDecks(){
@@ -2050,14 +2058,14 @@ const HEAD={real:'زيادة في السماع: جمل قالها رجل أمر�
 // one skill at a time, each story in a frame of its own; all are open, in any order, and none is owed
 let skill='read',scn='',hq={};
 const SKILL={
- read:['القراءة','والترجمة','اقرأ القصة واسمعها، وخمّن كلمتها الجديدة، ثم اكتب لي معناها بالعربية.',()=>READG.flatMap(([a,b,g])=>READS.slice(a-1,b).map((x,i)=>({a:'read',g,i:a+i,n:a+i,t:x.ta,s:S.rd[a+i]?.d?'ok':'',w:'انتهيت منها ✓'})))],
+ read:['القراءة','والترجمة','اقرأ القصة واسمعها، وخمّن كلمتها الجديدة، ثم اكتب لي معناها بالعربية.',()=>READG.flatMap(([a,b,g])=>READS.slice(a-1,b).map((x,i)=>({a:'read',g,i:a+i,n:a+i,t:x.ta,s:S.rd[a+i]?.d?'ok':'',w:'انتهيت منها ✓'}))),'اقرأ القصة واسمعها، وخمّن كلمتها الجديدة، ثم اكتب تحتها ما فهمته بالعربية ليقارنه المعلم.'],
  hear:['الاستماع','بلا نص','اسمع الحوار بلا نص، وأجب عن سؤالين، ثم اقرأه وردّده.',()=>SCENES.map((s,i)=>({a:'hear',i:s.id,n:i+1,t:s.t,s:S.sc[s.id]?'ok':'',w:'سمعتها ✓'}))],
- write:['الكتابة','بالإنجليزية','اقرأ القصة بالعربية، واكتبها بالإنجليزية، ثم الصق تصحيحي لترى قواعد أخطائك.',()=>{return[...STORIES,...PAST.filter(s=>S.tr[s[0]])].map((s,i)=>{const o=S.tr[s[0]];return{a:'story',g:s[0][0]==='w'?'قصيرة':'أطول',i:s[0],n:i+1,t:s[1],s:o?.c?'ok':o?'wait':'',w:o?.c?'صُحّحت ✓':o?.s?'الصق تصحيحها':'أكملها'}})}]};
+ write:['الكتابة','بالإنجليزية','اقرأ القصة بالعربية، واكتبها بالإنجليزية، ثم الصق تصحيحي لترى قواعد أخطائك.',()=>{return[...STORIES,...PAST.filter(s=>S.tr[s[0]])].map((s,i)=>{const o=S.tr[s[0]];return{a:'story',g:s[0][0]==='w'?'قصيرة':'أطول',i:s[0],n:i+1,t:s[1],s:o?.c?'ok':o?'wait':'',w:o?.c?'صُحّحت ✓':o?.s?'الصق تصحيحها':'أكملها'}})},'اقرأ القصة بالعربية، واكتبها بالإنجليزية، ثم اضغط «صحّح الآن» لترى قواعد أخطائك.']};
 function vTales(){
  const L=SKILL[skill],l=L[3](),gs=[...new Set(l.map(x=>x.g))],fr=x=>`<button data-a="${x.a}" data-i="${x.i}" class="fr ${x.s}"><span class="no">${d(x.n)}</span><b>${esc(x.t)}</b>${x.s?`<small>${x.w}</small>`:''}</button>`;
  app.innerHTML=`<div class="top sm"><div class="w"><h1>القصص</h1><p>اختر المهارة، ثم أي قصة تعجبك. كلها مفتوحة.</p></div></div><div class="w box">
  <div class="sks">${Object.entries(SKILL).map(([k,x])=>{const m=x[3](),c=m.filter(y=>y.s==='ok').length;return`<button data-a="skill" data-v="${k}" aria-pressed="${k===skill}"><b>${x[0]}</b><span>${x[1]}</span><small>${d(m.length)} قصة</small>${c?`<small class="dn">✓ ${d(c)}</small>`:''}</button>`}).join('')}</div>
- <p class="note">${L[2]}</p>${skill==='read'?toRead:skill==='write'?toFix:''}
+ <p class="note">${ai.on()&&L[4]||L[2]}</p>${skill==='read'?toRead:skill==='write'?toFix:''}
  ${gs.map(g=>`${g?`<h2>${g}</h2>`:''}<div class="frs">${l.filter(x=>x.g===g).map(fr).join('')}</div>`).join('')}</div>${tabs()}`;
 }
 // a scene heard without its text; the text opens after the two questions
@@ -2246,7 +2254,7 @@ const readBody=n=>{const r=READS[n-1],m=Math.ceil(r.l.length/2),nw=r.n.map(x=>x[
  return`<div class="snd"><button data-a="rall" data-v="1">${ic.s} اسمع القصة</button><button data-a="rall" data-v=".8">${ic.s} ببطء</button></div><button data-a="rpic" aria-expanded="${rpic}">${rpic?'أخفِ':'أظهر'} ${r.p[1]?'الصور':'الصورة'}</button>${rpic?pic(r.p[0]):''}<div class="rtx" lang="en">${r.l.slice(0,m).map(ln).join('')}</div>${rpic&&r.p[1]?pic(r.p[1]):''}<div class="rtx" lang="en">${r.l.slice(m).map((x,j)=>ln(x,j+m)).join('')}</div>
  <h2>${nw.length>1?'خمّن معنى الكلمتين الجديدتين':'خمّن معنى الكلمة الجديدة'}</h2>${r.n.map(([w,o],i)=>{const a=S.rd[n]?.g[w],t=(n+i)%3;return`<div class="gs"><b class="en" lang="en">${w}</b><div class="opts">${[0,1,2].map(j=>(j+t)%3).map(j=>`<button data-a="rg" data-v="${w}" data-i="${j}" ${a!==undefined?'disabled':''} class="${a===undefined?'':j===0?'r':j===a?'x':''}">${esc(o[j])}</button>`).join('')}</div>${a===undefined?'':`<p role="status">${a?`معناها هنا: ${esc(o[0])}. ارجع إلى جملتها وستراها.`:'أصبت، فهمتها من القصة!'}</p>`}</div>`}).join('')}
  <button data-a="rtr" aria-expanded="${rtr}">${rtr?'أخفِ الترجمة':'لم أفهم بعضها، أظهر الترجمة'}</button>${rtr?`<div class="rule"><p><b>${esc(r.ta)}</b></p>${r.l.map(x=>`<p>${esc(x[1])}</p>`).join('')}</div>`:''}
- <p class="note">بعدها اكتب لي في محادثة «مناقشة قصص القراءة»: «قصة رقم ${d(n)}»، ثم ما فهمته منها بالعربية.</p>${toRead}`};
+ ${undHTML(n)}<p class="note">${ai.on()?'وإن أردت أن تناقشها أكثر، ف':'بعدها '}اكتب لي في محادثة «مناقشة قصص القراءة»: «قصة رقم ${d(n)}»، ثم ما فهمته منها بالعربية.</p>${toRead}`};
 // the story read aloud by one voice, a recording a line (audio/r/<story>-<line>.mp3), the line being read lit; the same button stops it
 let telling=0;
 const lit=j=>document.querySelectorAll('#rdb .ln').forEach(x=>x.classList.toggle('on',+x.dataset.j===j));
@@ -2258,16 +2266,16 @@ function vRead(){
 const TALK=id=>'https://claude.ai/code/session_012LK57r'+id; // the documented form for one conversation; the project's own address opens only the project
 const toRead=`<a class="to" href="${TALK('BXeBQxc1waMUoWgQ')}" target="_blank" rel="noopener">افتح محادثة «مناقشة قصص القراءة»</a>`,toFix=`<a class="to" href="${TALK('dx8HpWquj6ex7kSm')}" target="_blank" rel="noopener">افتح محادثة «تصحيح ترجمات القصص»</a>`;
 const stepsHTML=l=>{const at=l.findIndex(a=>!a[1]);return`<details class="req"><summary><b>المطلوب الآن:</b> ${at<0?'لا شيء، أنهيتها ✓':l[at][0]}</summary><ol class="pln how">${l.map((a,i)=>`<li class="${a[1]?'past':i===at?'on':''}"><span>${d(i+1)}</span><b>${a[0]}</b><i>${a[1]?'✓':''}</i></li>`).join('')}</ol></details>`};
-const readSteps=n=>{const o=S.rd[n],g=READS[n-1].n.every(x=>guessed(n,x[0]));return stepsHTML([['اقرأ القصة على مهل، ثم اسمعها كاملة. اضغط أي كلمة لتسمعها وترى معناها.',g||o?.d],[`خمّن معنى ${READS[n-1].n.length>1?'الكلمتين الجديدتين':'الكلمة الجديدة'} أسفل القصة. الترجمة آخر ما تلجأ إليه.`,g||o?.d],['اضغط «انتهيت من القراءة».',o?.d],['اكتب لي بالعربية ما فهمته في محادثتها، وابدأ برقم القصة.',0]])};
-const writeSteps=s=>{const o=S.tr[s[0]]||{};return stepsHTML([['اقرأ القصة بالعربية، واكتب ترجمتها بالإنجليزية في المربع.',o.s],['اضغط «انسخ القصة وترجمتي».',o.s],['الصقها في محادثة التصحيح، ثم انسخ القصة الصحيحة من ردّي.',o.c],['الصق الصحيحة في مربع التصحيح، لترى أخطاءك والقاعدة خلف كل خطأ.',o.c],['اسمع القصة الصحيحة، وردّد كل جملة بصوتك.',0]])};
+const readSteps=n=>{const o=S.rd[n],g=READS[n-1].n.every(x=>guessed(n,x[0]));return stepsHTML([['اقرأ القصة على مهل، ثم اسمعها كاملة. اضغط أي كلمة لتسمعها وترى معناها.',g||o?.d],[`خمّن معنى ${READS[n-1].n.length>1?'الكلمتين الجديدتين':'الكلمة الجديدة'} أسفل القصة. الترجمة آخر ما تلجأ إليه.`,g||o?.d],['اضغط «انتهيت من القراءة».',o?.d],ai.on()?['اكتب تحتها بالعربية ما فهمته، ثم اضغط «قارن فهمي بالقصة».',o?.r]:['اكتب لي بالعربية ما فهمته في محادثتها، وابدأ برقم القصة.',0]])};
+const writeSteps=s=>{const o=S.tr[s[0]]||{};return stepsHTML(ai.on()?[['اقرأ القصة بالعربية، واكتب ترجمتها بالإنجليزية في المربع.',o.s],['اضغط «صحّح الآن»، لترى أخطاءك والقاعدة خلف كل خطأ.',o.c],['اسمع القصة الصحيحة، وردّد كل جملة بصوتك.',0]]:[['اقرأ القصة بالعربية، واكتب ترجمتها بالإنجليزية في المربع.',o.s],['اضغط «انسخ القصة وترجمتي».',o.s],['الصقها في محادثة التصحيح، ثم انسخ القصة الصحيحة من ردّي.',o.c],['الصق الصحيحة في مربع التصحيح، لترى أخطاءك والقاعدة خلف كل خطأ.',o.c],['اسمع القصة الصحيحة، وردّد كل جملة بصوتك.',0]])};
 const storyBody=s=>{const o=S.tr[s[0]]||{w:'',s:'',c:''};
  return`<div id="how">${writeSteps(s)}</div><p class="story">${esc(s[2])}</p>
  <label>ترجمتك بالإنجليزية<textarea id="tr" data-i="${s[0]}" dir="ltr" lang="en" rows="8" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off">${esc(o.w)}</textarea></label>
- <button class="${o.s?'':'go'}" data-a="scopy" data-i="${s[0]}">انسخ القصة وترجمتي</button><p id="sm" role="status"></p>
+ ${ai.on()?`<button class="go" data-a="sfix" data-i="${s[0]}">صحّح الآن</button><p id="sm" role="status"></p><details><summary>أو صحّحها في المحادثة</summary><button data-a="scopy" data-i="${s[0]}">انسخ القصة وترجمتي</button></details>`:`<button class="${o.s?'':'go'}" data-a="scopy" data-i="${s[0]}">انسخ القصة وترجمتي</button><p id="sm" role="status"></p>`}
  <div id="after">${afterHTML(s)}</div>`};
 // what opens once the writing is copied: the correction, then listening
 const afterHTML=s=>{const o=S.tr[s[0]];if(!o?.s)return'';
- return`${o.c?fixHTML(o.s,o.c,s[3]):toFix}<label>${o.c?'لتصحيح آخر، الصقه هنا':'الصق تصحيحي هنا لترى أين أخطأت'}<textarea id="fx" data-i="${s[0]}" dir="auto" rows="${o.c?1:3}"></textarea></label><p id="fm" role="status"></p>
+ return`${o.c?fixHTML(o.s,o.c,s[3]):toFix}${ai.on()&&o.c?'<details><summary>الصق تصحيحًا من المحادثة</summary>':''}<label>${o.c?'لتصحيح آخر، الصقه هنا':'الصق تصحيحي هنا لترى أين أخطأت'}<textarea id="fx" data-i="${s[0]}" dir="auto" rows="${o.c?1:3}"></textarea></label><p id="fm" role="status"></p>${ai.on()&&o.c?'</details>':''}
  ${s[3]?`<h2>اسمع القصة صحيحة</h2><button data-a="tell" data-i="${s[0]}">${ic.s} اسمعها كاملة</button><div class="tell">${s[3].split('\n').flatMap(sents).map(t=>`<button data-a="say" data-t="${esc(t)}">${ic.s}<span class="en" lang="en" dir="ltr">${esc(t)}</span></button>`).join('')}</div>`:''}`};
 const tell=s=>{const l=s[3].split('\n').flatMap(sents),b=()=>[...document.querySelectorAll('.tell button')],go=n=>{b().forEach((x,i)=>x.classList.toggle('on',i===n));if(n<l.length)say(l[n],1,()=>go(n+1))};go(0)};
 function vSto(){
@@ -2276,7 +2284,207 @@ function vSto(){
 }
 // one turn of the race: a known sentence or word and two meanings
 const deal=()=>{const l=[...known(),...(S.ses.ids||[]).map(X)],o=l.filter(x=>!duel||x!==duel.x),x=o[Math.random()*o.length|0],y=near(x)[0]||l.find(z=>z.ar!==x.ar);duel={x,o:mix([x,y])}};
-function draw(){({home:vHome,sto:vSto,read:vRead,tales:vTales,hear:vHear,decks:vDecks,mem:vMem,ses:S.ses?vSes:vHome})[view]();document.body.classList.toggle('nb',view!=='ses')}
+// ---- the teacher: Claude, with his own key. The key stays in english-ai on this phone: never in the saved copy, the cloud or the page's code.
+// Without a key nothing below shows except the field for it
+const ai=(()=>{
+ const K='english-ai',SON=['claude-sonnet-5-6',2,10,.1],HAI=['claude-haiku-5-5',.1,.5,.01]; // dollars for a million tokens: in, out, read again
+ let c={},sdk=null,cl=null;try{c=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+ const put=()=>{try{localStorage.setItem(K,JSON.stringify(c))}catch(e){}},bad=x=>Object.assign(Error(x),{code:x});
+ const usd=()=>c.m===dkey().slice(0,7)?c.usd||0:0,cap=()=>c.cap||20;
+ const pay=(u,p)=>{if(!u)return;const n=((u.input_tokens||0)*p[1]+(u.cache_creation_input_tokens||0)*p[1]*1.25+(u.cache_read_input_tokens||0)*p[3]+(u.output_tokens||0)*p[2])/1e6;c.usd=usd()+n;c.m=dkey().slice(0,7);put()};
+ const one=async(p,body)=>{const r=p===SON?await cl.beta.messages.create({...body,betas:['server-side-fallback-2026-07-01'],fallbacks:'default'}):await cl.messages.create(body);
+  pay(r.usage,p);if(r.stop_reason==='refusal')throw bad('refusal');if(r.stop_reason!=='end_turn'&&r.stop_reason!=='stop_sequence')return null;
+  try{return JSON.parse(r.content.filter(b=>b.type==='text').map(b=>b.text).join(''))}catch(e){return null}};
+ // one question, one answer in the asked form; an answer out of form, or one that `ok` refuses, is asked for once more and then given up
+ const ask=async({task,text,form,ok,effort='low',small,key})=>{
+  const k=key||c.key;if(!k)throw bad('nokey');if(navigator.onLine===false)throw bad('net');if(usd()>=cap())throw bad('cap');
+  try{sdk||=await import('./vendor/anthropic-sdk.mjs')}catch(e){throw bad('net')}
+  if(!cl||cl.k!==k){cl=new sdk.Anthropic({apiKey:k,dangerouslyAllowBrowser:true,maxRetries:1,timeout:6e4});cl.k=k}
+  const p=small?HAI:SON,body={model:p[0],max_tokens:8000,system:[{type:'text',text:BASE,cache_control:{type:'ephemeral'}},{type:'text',text:task}],messages:[{role:'user',content:text}],output_config:{effort,format:{type:'json_schema',schema:form}}};
+  for(let i=0;i<2;i++){const j=await one(p,body);if(j&&(!ok||ok(j)))return j}
+  throw bad('form')};
+ const MSG={nokey:'أضف مفتاح المعلم أولًا من صفحة «اليوم».',net:'انقطع الاتصال. تأكد من الإنترنت، ثم أعد المحاولة.',cap:'بلغت حدّ الصرف الذي وضعته لهذا الشهر. ترفعه من «مفتاح المعلم» في صفحة «اليوم»، أو يعود المعلم أول الشهر.',refusal:'اعتذر المعلم عن هذا. جرّب كلامًا آخر.',form:'وصل جواب غير مفهوم، فلم أعرضه عليك. أعد المحاولة.',few:'لم تكفِ الجمل الصالحة هذه المرة. أعد المحاولة.'};
+ const kind=e=>{if(e?.code&&MSG[e.code])return e.code;const A=sdk?.Anthropic,is=n=>A?.[n]&&e instanceof A[n];return is('AuthenticationError')?'key':is('APIConnectionError')?'net':is('RateLimitError')?'rate':is('PermissionDeniedError')?'perm':is('BadRequestError')?/credit|billing|balance/i.test(e.message)?'paid':'req':is('InternalServerError')||e?.status>=500?'busy':''};
+ Object.assign(MSG,{key:'المفتاح لم يعد صالحًا. غيّره من «مفتاح المعلم» في صفحة «اليوم».',rate:'طلبات كثيرة في وقت قصير. انتظر دقيقة، ثم أعد المحاولة.',perm:'هذا المفتاح لا يسمح باستعمال المعلم. اصنع مفتاحًا جديدًا.',paid:'نفد رصيدك عند «أنثروبيك». يعود المعلم حين يتجدد الرصيد.',req:'لم تقبل الخدمة هذا الطلب. أعد المحاولة، فإن تكرر فأخبرني.',busy:'الخدمة مشغولة الآن. أعد المحاولة بعد قليل.','':'حدث خطأ غير متوقع. أعد المحاولة.'});
+ return{on:()=>!!c.key,ask,kind,why:e=>MSG[kind(e)],usd,cap,setCap:n=>{c.cap=n;put()},drop:()=>{delete c.key;cl=null;put()},
+  // tried with one tiny question before it is kept. No credit, or a busy service, says nothing against the key itself
+  link:async k=>{try{await ask({key:k,small:1,task:'Reply with ok true.',text:'ok',form:OBJ({ok:{type:'boolean'}})})}catch(e){const w=kind(e);if(w!=='paid'&&w!=='cap'&&w!=='rate'&&w!=='busy'&&w!=='form'){cl=null;return w}c.key=k;put();return w==='form'?'':w}c.key=k;put();return''}}})();
+const OBJ=p=>({type:'object',properties:p,required:Object.keys(p),additionalProperties:false}),LIST=p=>({type:'array',items:p}),STR={type:'string'},INT={type:'integer'};
+const BASE=`You are the patient private English teacher inside a small learning app. The one student is a man of 35 who speaks Arabic and is a complete beginner in English. He studies about half an hour a day and wants everyday spoken English first. The app shows your words directly on his phone, so what you return must be correct, short and ready to read.
+
+How to write for him
+- Every field is written in one language only. Fields described as Arabic hold Arabic script only: no English word, no Latin letter, no transliteration, not even in brackets or quotation marks. When an explanation needs an English word, put that English in the English field given for it, and refer to it in the Arabic as «الكلمة» or «الجملة» or by its Arabic meaning.
+- Fields described as English hold English only, in standard American spelling, with normal capitals and punctuation.
+- Never write how English is pronounced, in Arabic letters or any other way. The app has its own checked list for that.
+- Arabic is clear, simple Modern Standard Arabic, warm and brief, speaking to one man (أنت). No linguistic terms such as «مضاف إليه» or «فعل مساعد»; say what to do and give the pattern.
+- No emoji, no markdown, no bullet signs, and never the character ·
+
+What he knows
+- Sentences of two to seven words in the present: am, is, are; not; questions with am, is, are and do; I don't, he doesn't; my, your, his, her; jobs, cities, family, food, greetings.
+- Use only simple present sentences of this kind unless he himself writes something else. Introduce nothing harder on your own.
+
+His usual mistakes, which deserve the most attention
+- leaving out is after This or after a name: This my brother, for This is my brother; My name Ali, for My name is Ali.
+- his for her and he for she, as in His name is Sara.
+- don't for doesn't after he and she, or losing the verb after doesn't.
+- am, is or are beside another verb: I am speak, for I speak.
+- not alone before a verb: I not love, for I don't love.
+- leaving out a before a job: He is teacher.
+- do in place of is: Do he from Jeddah, for Is he from Jeddah.
+- spelling of short common words, such as teacher, coffee and doctor.
+
+Judging his English
+- What is right stays exactly as he wrote it. A short form and its long form are equally right (I'm and I am, name's and name is, doesn't and does not). Do not polish, do not replace a correct word by a better one.
+- What is wrong is corrected with the smallest change that makes it right English with the meaning he intended.
+- Never praise a mistake, and never call something wrong that a native speaker would accept.
+
+Manners of the content
+- He is a practising Muslim. Nothing about alcohol, pork as food, dating, gambling or music parties. Never a friendship between a man and a woman: a woman in a sentence is a sister, mother, daughter, wife or a job holder, and friend is used only of men with men.
+- Keep to daily life: home, family, work, food and drink, the shop, the road, the weather, prayer and the mosque, travel, health.`;
+// Arabic from the teacher: an English word that slipped in goes on a line of its own, so that no line carries both scripts
+const ara=s=>String(s||'').replace(/[*_`#]/g,'').replace(/·/g,'،').trim().split(/([A-Za-z](?:[A-Za-z'’ ,?!-]*[A-Za-z?!])?)/).map((p,i)=>i%2?`<span class="en mx" lang="en">${esc(p)}</span>`:esc(d(p))).join('');
+const LAT=/[A-Za-z]/,ARB=/[\u0621-\u064a]/,eng=s=>typeof s==='string'&&LAT.test(s)&&!ARB.test(s),arb=s=>typeof s==='string'&&ARB.test(s);
+// every word as the app writes it, by its key; then the ones he has met
+const FORM={};for(const t of[...DECKS.flatMap(k=>k.items.map(x=>x.en)),...ERRS.flatMap(k=>k.items.map(x=>x.en)),...STORIES.flatMap(s=>s[3].split('\n')),...READS.flatMap(r=>r.l.map(l=>l[0]))])words(t.replace(/[“”"]/g,'')).forEach((w,i)=>{const k=key(w);if(!FORM[k]||i&&/^[A-Z]/.test(FORM[k])&&/^[a-z]/.test(w))FORM[k]=w.replace(/^[^A-Za-z]+|[^A-Za-z']+$/g,'')});
+const NAMES='omar ali sara riyadh jeddah dammam'.split(' ');
+const hisWords=()=>new Set([...NAMES,...Object.keys(S.wm),...ALL.filter(x=>S.mem[x.id]).flatMap(x=>words(x.en).map(key)),...ERRS.flatMap(k=>k.items.flatMap(x=>words(x.en).map(key)))]);
+const wordList=s=>[...s].map(k=>FORM[k]).filter(Boolean).join(', ');
+// which of his kinds of mistake a correction showed: each makes that kind come more often in the lessons
+const KIND={dsn:'dsn',dont:'dont',doq:'dont',isn:'isn',job:'a',who:'hs',his:'his',this:'my',be:'my',mine:'my',from:'am',bev:'am'};
+const feed=l=>{const on=new Set(lessonsOf(l).map(([k,v])=>k==='who'&&v.some(a=>/\b(his|her)\b/i.test(a[1]))?'his':KIND[k]).filter(Boolean));for(const p of on){const k=ERRS.find(k=>k.p===p),m=S.err[p]={...errOf(k)};m.no++;m.w=Math.min(9,m.w+1)}return on};
+const weights=()=>ERRS.map(k=>({kind:k.p,example:k.items[0].en,weight:errOf(k).w})).sort((a,b)=>b.weight-a.weight);
+
+// the key, and what was spent
+let af=false,am='',ax=false;
+const money=()=>{const u=ai.usd();return!u?'لم تصرف شيئًا هذا الشهر.':u<.995?`صرفت هذا الشهر نحو ${cnt(Math.max(1,Math.round(u*100)),'سنت واحد','سنتين','سنتات','سنتًا')}.`:`صرفت هذا الشهر نحو ${d(u.toFixed(1)).replace('.','٫')} دولار.`};
+const keyBox=()=>`<h2>مفتاح المعلم</h2>${af?`<ol class="kst"><li><p>افتح الصفحة، وسجّل دخولك.</p><a class="lk" href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener">افتح صفحة المفاتيح</a></li><li><p>اضغط الزر:</p><p class="en" lang="en"><b>Create Key</b></p><p>واكتب له أي اسم، ثم أكّد.</p></li><li><p>انسخ المفتاح في اللحظة نفسها، فلن يظهر كاملًا مرة أخرى. أوله:</p><p class="en" lang="en"><b>sk-ant-</b></p></li><li><p>الصقه هنا:</p><input id="ak" type="password" dir="ltr" autocomplete="off" autocapitalize="off" placeholder="sk-ant-" aria-label="مفتاح المعلم"></li></ol><p id="as" role="status">${am}</p><p class="note">المفتاح سرّي: الصقه هنا وحده، ولا ترسله في المحادثة. يبقى في هذا الجوال، ولا يدخل النسخة المحفوظة.</p><button data-a="akx">إلغاء</button>`
+ :ai.on()?`<p role="status">المعلم يعمل ✓ ${money()}</p>${am?`<p role="status">${am}</p>`:''}<p>الحدّ الأعلى في الشهر بالدولار:</p><div class="chips">${[5,10,20,50].map(n=>`<button data-a="cap" data-v="${n}" aria-pressed="${ai.cap()===n}">${d(n)}</button>`).join('')}</div><p class="note">إذا بلغه المعلم توقف إلى أول الشهر. والحساب هنا تقريبي، ولهذا التطبيق وحده.</p><div class="snd"><button data-a="akey">غيّر المفتاح</button><button data-a="adel">${ax?'متأكد؟':'احذف المفتاح'}</button></div>`
+ :`<p>ألصق مفتاحك مرة واحدة، فيصير في التطبيق معلم يصحّح قصصك، ويحادثك، ويكتب لك تمارين من أخطائك، ويشرح لك الكلمة في جملتها. وبلا مفتاح يبقى كل شيء كما هو.</p><button data-a="akey">أضف المفتاح</button>`}`;
+const keyIn=async v=>{const t=v.replace(/[^\w-]/g,''),e=document.getElementById('as');if(!/^sk-ant-[\w-]{20,}$/.test(t)){e.innerHTML=t?'<span class="b">هذا ليس المفتاح كاملًا. انسخه لحظة إنشائه، وأوله:<span class="en">sk-ant-</span></span>':'';return}
+ e.textContent='أجرّبه…';const f=document.getElementById('ak');if(f)f.disabled=true;const x=await ai.link(t);
+ if(ai.on()&&(!x||['paid','rate','busy','cap'].includes(x))){af=false;am='';if(x==='paid')am='<span class="b">المفتاح صحيح، لكن لا رصيد فيه الآن. فعّل رصيدك الشهري في الموقع نفسه.</span>';else if(x)am='حُفظ المفتاح. الخدمة مشغولة الآن، فجرّب المعلم بعد قليل.'}
+ else am=`<span class="b">${x==='key'?'رُفض المفتاح. تأكد أنك نسخته كاملًا لحظة إنشائه.':x==='net'?'انقطع الاتصال. تأكد من الإنترنت، ثم الصقه ثانية.':x==='perm'?'هذا المفتاح لا يسمح باستعمال المعلم. اصنع مفتاحًا جديدًا.':'تعذّرت تجربته الآن. الصقه ثانية بعد قليل.'}</span>`;
+ if(view==='home'){const y=scrollY;draw();scrollTo(0,y)}};
+
+// his own pages: a talk, sentences from his mistakes, a question, the report. What is waited for belongs to its page; a late answer never lands on another
+let tu='chat',bz={},er={},chat=null,qa=[],qt='';
+const TU={chat:['محادثة قصيرة','كتابة أو بصوتك'],drl:['تمارين من أخطائك','بكلماتك وحدها'],ask:['اسأل المعلم','عن كلمة أو قاعدة'],rep:['تقرير الأسبوع','ما أتقنته وما يتكرر']};
+const tutor=()=>ai.on()?`<h2>المعلم</h2><div class="frs">${Object.entries(TU).map(([k,x],i)=>`<button class="fr" data-a="tut" data-v="${k}"><span class="no">${d(i+1)}</span><b>${x[0]}</b><small>${x[1]}</small></button>`).join('')}</div>`:'';
+const work=async(m,f)=>{if(bz[m])return;bz[m]=1;er[m]='';const sh=()=>{if(view==='tut'&&tu===m)draw()};sh();try{await f()}catch(e){er[m]=ai.why(e);if(!ai.kind(e))console.error(e)}bz[m]=0;sh()};
+const errHTML=(m,again)=>er[m]?`<div class="fb b" role="alert"><p>${er[m]}</p></div><button data-a="${again}">أعد المحاولة</button>`:'';
+const wait4=t=>`<p class="note dots" role="status">${t}</p>`;
+
+// the talk: eight turns of his at most, about five minutes
+const TURNS=8;
+const talkForm=OBJ({fix:{type:'string',description:'English. The student\'s last message made right with the smallest change. Exactly his message when it was already right or when this is the first turn.'},why:{type:'string',description:'Arabic only. One short sentence on what to remember, empty when nothing was wrong.'},say:{type:'string',description:'English. Your next line: one or two short sentences, ending with one easy question unless told to close.'},ar:{type:'string',description:'Arabic only. The translation of your line.'}});
+const turn=()=>work('chat',async()=>{const c=chat,n=c.l.filter(x=>x.me).length,last=c.l.at(-1),end=n>=TURNS;
+ const r=await ai.ask({form:talkForm,ok:j=>eng(j.say)&&arb(j.ar)&&j.say.length<220&&(!last||eng(j.fix)),
+  task:`Hold a friendly spoken-style conversation with him, as his teacher, a man. Speak first. React to what he says like a person would, then ask one easy question he can answer with what he knows, and steer the questions so that he has to use the patterns he gets wrong. Keep to his word list as far as you can; at most one new word in a line. If he writes Arabic because he lacks the words, give the English for it in fix. If he makes a mistake, do not mention it in your line: it belongs in fix and why only. Ignore missing capitals and punctuation.`,
+  text:`Topic: ${c.t}\nHis words: ${wordList(hisWords())}\nHis mistakes by weight: ${JSON.stringify(weights().slice(0,5))}\n\nThe conversation so far:\n${c.l.map(x=>(x.me?'Student: ':'Teacher: ')+x.en).join('\n')||'(nothing yet: open it with a greeting and a first easy question; fix is an empty string)'}\n\n${end?'This was his last message. Close the conversation warmly in one sentence, with no question.':'Write your next line.'}`});
+ if(chat!==c)return;if(last){const bare=s=>words(s).map(key).join(' ');last.fix=norm(r.fix)===norm(last.en)||bare(r.fix)===bare(last.en)?'':r.fix; // a missing apostrophe is let pass, as in the exercises
+ last.why=last.fix?r.why:''}
+ c.l.push({en:r.say,ar:r.ar});if(end)closeTalk();if(view==='tut'&&tu==='chat'&&S.auto)say(r.say)});
+const closeTalk=()=>{const c=chat,l=c.l.filter(x=>x.me&&x.fix);c.end=1;const n=c.l.filter(x=>x.me).length;if(l.length)feed(l.flatMap(x=>compare(x.en,sameForm(x.fix,x.en))));if(n){S.tu.ch[dkey()]=(S.tu.ch[dkey()]||0)+n;S.days[dkey()]=(S.days[dkey()]||0)+n}save()};
+const redgreen=(v,f)=>compare(v,sameForm(f,v)).map(([a,b])=>!b?`<del>${esc(a.w)}</del>`:!a?`<ins>${esc(b.w)}</ins>`:a.k.toLowerCase()===b.k.toLowerCase()?esc(b.w):`<del>${esc(a.w)}</del> <ins>${letters(a,b)}</ins>`).join(' ');
+const vChat=()=>{const c=chat;
+ if(!c){const l=SCENES.filter(s=>met(s.need)).slice(0,6);return`<p class="note">يبدأ المعلم، وترد عليه ثماني مرات، نحو خمس دقائق. يصحّح لك بعد كل رد، ولا يقاطعك.</p><button class="go" data-a="talk" data-v="">ابدأ، والموضوع على المعلم</button>${l.length?`<p class="note">أو اختر موضوعًا:</p><div class="chips">${l.map(s=>`<button data-a="talk" data-v="${s.id}">${esc(s.t)}</button>`).join('')}</div>`:''}`}
+ const n=c.l.filter(x=>x.me).length,bad=c.l.filter(x=>x.me&&x.fix);
+ return`<div class="talk">${c.l.map((x,i)=>x.me?`<div class="me"><p class="en" lang="en" dir="auto">${esc(x.en)}</p></div>${x.fix?`<div class="fx mine"><p class="en" lang="en" dir="ltr">${ARB.test(x.en)?`<ins>${esc(x.fix)}</ins>`:redgreen(x.en,x.fix)}</p>${x.why?`<p>${ara(x.why)}</p>`:''}</div>`:i<c.l.length-1?'<p class="okk">صحيحة ✓</p>':''}`
+  :`<div class="he bub2"><span class="en" lang="en" dir="ltr">${x.en.split(/\s+/).map(w=>`<button class="wd" data-a="tw" data-t="${esc(words(w)[0]||w)}">${esc(w)}</button>`).join(' ')}</span><div class="snd"><button data-a="say" data-t="${esc(x.en)}">${ic.s} اسمعها</button><button data-a="slow" data-t="${esc(x.en)}">ببطء</button></div><details><summary>الترجمة</summary><p>${ara(x.ar)}</p></details></div>`).join('')}</div>
+ ${bz.chat?wait4(c.l.length?'المعلم يكتب…':'المعلم يبدأ الحديث…'):er.chat?errHTML('chat','tagain'):c.end?`<div class="fb g"><strong>${n?`أحسنت، رددت ${cnt(n,'مرة واحدة','مرتين','مرات','مرة')}`:'انتهت المحادثة'}</strong>${n?`<p>${bad.length?`صحيحة كما كتبتها: ${n-bad.length?d(n-bad.length):'صفر'}`:'وكلها صحيحة!'}</p>`:''}</div>${bad.length?lessonsHTML(bad.flatMap(x=>compare(x.en,sameForm(x.fix,x.en)))):''}<button class="go" data-a="tnew">محادثة جديدة</button>`
+ :`<form id="cf"><label class="note" for="ty">ردّ عليه بالإنجليزية (${d(n+1)} من ${d(TURNS)}):</label><input id="ty" dir="auto" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="200" enterkeyhint="send" value="${esc(heard)}"><button class="go">أرسل</button></form>${micBtn()}<div id="heard" class="hd" role="status"></div>${n?'<button data-a="tend">أنهِ المحادثة</button>':''}`}`};
+
+// sentences written for his own mistakes. The app refuses any word he has not met, then a second reading checks each one; what was made is kept and used before more is asked for
+const gens=()=>S.tu.dr.forEach(x=>EXTRA[x.id]=x);
+const openDr=()=>S.tu.dr.filter(x=>x.n<1).sort((a,b)=>a.n-b.n);
+const fit=(x,ok,had)=>eng(x.en)&&arb(x.ar)&&!LAT.test(x.ar)&&ERRS.some(k=>k.p===x.kind)&&words(x.en).length>2&&words(x.en).length<10&&words(x.en).every(w=>ok.has(key(w)))&&!/[؟?]/.test(spell(x.en))&&!had.has(norm(x.en))&&!(/\bfriends?\b/i.test(x.en)&&/\b(she|her|sister|sara|mother|wife)\b/i.test(x.en));
+const moreDr=async()=>{const ok=hisWords(),had=new Set([...ALL,...Object.values(EXTRA)].map(x=>norm(x.en)));
+ const r=await ai.ask({effort:'medium',form:OBJ({l:LIST(OBJ({kind:{type:'string',enum:ERRS.map(k=>k.p),description:'the kind of mistake it trains'},en:{type:'string',description:'English sentence, 3 to 8 words'},ar:{type:'string',description:'Arabic only, the natural translation he will translate back'}}))}),ok:j=>Array.isArray(j.l)&&j.l.length>3,
+  task:`Write 16 new sentences for him to translate from Arabic and type in English. Most of them must train the kinds with the highest weight, and two or three the kinds with the lowest, so that what he knows is not forgotten. Use only words from his list, in exactly the forms given there: a sentence with any other word is thrown away. Each Arabic sentence must lead to one clear English sentence: make the person and his or her plain in the Arabic (هو، هي، اسمه، اسمها). Use true, ordinary sentences and questions, all different from one another.`,
+  text:`His words: ${wordList(ok)}\nKinds, with an example and a weight: ${JSON.stringify(weights())}\nAlready used, write others: ${[...S.tu.dr.slice(-40).map(x=>x.en),...ERRS.flatMap(k=>k.items.map(x=>x.en))].join(' | ')}`});
+ const seen=new Set(had),l=r.l.map(x=>({...x,en:x.en.trim(),ar:x.ar.trim()})).filter(x=>fit(x,ok,seen)&&seen.add(norm(x.en)));if(l.length<4)throw Object.assign(Error(),{code:'few'});
+ const v=await ai.ask({effort:'medium',form:OBJ({l:LIST(OBJ({i:INT,ok:{type:'boolean'}}))}),ok:j=>Array.isArray(j.l),
+  task:`Check exercises another teacher wrote. For each numbered pair, ok is true only when the English is fully correct and natural, the Arabic is correct and means exactly the same, a man or woman is the same in both, nothing in it goes against the manners above, and a beginner could not fairly give a different English sentence from that Arabic except a short or long form. When in doubt, ok is false.`,
+  text:l.map((x,i)=>`${i}. ${x.en} = ${x.ar}`).join('\n')});
+ const good=l.filter((x,i)=>v.l.some(y=>y.i===i&&y.ok===true)&&!v.l.some(y=>y.i===i&&y.ok!==true));if(good.length<4)throw Object.assign(Error(),{code:'few'});
+ const t=Date.now().toString(36);S.tu.dr=[...S.tu.dr,...good.map((x,i)=>({id:'g'+t+i,p:x.kind,en:x.en,ar:x.ar,n:0}))].slice(-80);gens();save()};
+const drill=()=>work('drl',async()=>{if(openDr().length<6)try{await moreDr()}catch(e){if(openDr().length<4)throw e} // what is left is enough for one more round
+ if(view!=='tut'||tu!=='drl')return;const l=openDr().slice(0,6);inLes=[];
+ S.ses={d:dkey(),v:23,full:false,t:'تمارين من أخطائك',ids:[],old:[],fx:{},i:0,sec:0,ok:{},steps:l.map(x=>({p:'fix',k:'type',id:x.id}))};go()});
+const vDrl=()=>S.ses&&!S.ses.end?`<p class="note">عندك ${S.ses.full?'درس اليوم':'جلسة'} لم تكملها. أكملها أولًا، ثم تعال إلى هذه التمارين.</p><button class="go" data-a="resume">أكملها الآن</button>`
+ :`<p class="note">ست جمل جديدة تكتبها، أكثرها مما تخطئ فيه، وليس فيها كلمة لم تدرسها.</p>${bz.drl?wait4('المعلم يكتب لك الجمل، ثم يراجعها. نحو نصف دقيقة…'):er.drl?errHTML('drl','drill'):'<button class="go" data-a="drill">ابدأ</button>'}`;
+
+// a free question
+const askForm=OBJ({ar:{type:'string',description:'Arabic only. The answer in one to four short sentences.'},ex:LIST(OBJ({en:{type:'string',description:'English only'},ar:{type:'string',description:'Arabic only, its meaning'}}))});
+const query=()=>work('ask',async()=>{const q=qt.trim();const r=await ai.ask({form:askForm,effort:'medium',ok:j=>arb(j.ar)&&Array.isArray(j.ex)&&j.ex.every(x=>eng(x.en)&&arb(x.ar)),
+ task:`He asks you a question about English. Answer that question only, at his level, and give one to four English examples in ex: put there every English word or sentence the answer needs. If he asks how to say something, the first example is the best everyday way to say it. If the question is not about English or learning it, say kindly in one sentence that you are here for English, with an empty ex.`,
+ text:`${qa.slice(-3).map(x=>`Earlier question: ${x.q}\nYour answer: ${x.ar} ${x.ex.map(e=>e.en+' = '+e.ar).join(' | ')}`).join('\n')}\n\nHis question: ${q}`});
+ qa.push({q,...r});if(qt.trim()===q)qt=''});
+const addBtn=(e,a,w)=>`<button data-a="wadd" data-t="${esc(e)}" data-v="${esc(a)}">${ALL.some(x=>norm(x.en)===norm(e))?'محفوظة عندك ✓':w?'أضف الكلمة إلى محفوظاتي':'أضف الجملة إلى محفوظاتي'}</button>`;
+const exHTML=x=>`<div class="exm"><p class="en" lang="en" dir="ltr">${esc(x.en)}</p><p>${ara(x.ar)}</p><div class="snd"><button data-a="say" data-t="${esc(x.en)}">${ic.s} اسمعها</button>${addBtn(x.en,x.ar)}</div></div>`;
+const vAsk=()=>`${qa.slice(-5).map(x=>`<div class="qa"><p class="q" dir="auto">${esc(x.q)}</p><p>${ara(x.ar)}</p>${x.ex.map(exHTML).join('')}</div>`).join('')}${bz.ask?wait4('المعلم يفكر…'):`${er.ask?`<div class="fb b" role="alert"><p>${er.ask}</p></div>`:''}<form id="qf"><label class="note" for="qq">اكتب سؤالك بالعربية أو الإنجليزية:</label><textarea id="qq" rows="3" dir="auto" maxlength="600">${esc(qt)}</textarea><button class="go">اسأل</button></form>`}`;
+
+// the week: the app counts, the teacher reads the numbers and advises. One report a week, kept
+const week=()=>{const from=dkey(-6),inn=x=>x&&x>=from,o=S.tu.rp?.e||{},M=Object.values(S.mem);
+ return{days:Object.keys(S.days).filter(inn).length,write:Object.values(S.tr).filter(x=>x.c&&inn(x.d)).length,read:Object.values(S.rd).filter(x=>inn(x.d)).length,hear:Object.values(S.sc).filter(inn).length,talk:Object.entries(S.tu.ch).filter(([k])=>inn(k)).reduce((n,[,v])=>n+v,0),firm:M.filter(a=>a.b>=3).length,all:M.length,
+  err:ERRS.map(k=>{const m=errOf(k),b=o[k.p]||[0,0];return{p:k.p,t:k.t,ex:k.items[0].en,ok:Math.max(0,m.ok-b[0]),no:Math.max(0,m.no-b[1]),w:m.w}}).filter(x=>x.ok+x.no)}};
+const PAIRS=LIST(OBJ({ar:{type:'string',description:'Arabic only, one short sentence'},en:{type:'string',description:'English only: the pattern or sentence it speaks of, or an empty string'}}));
+const report=()=>work('rep',async()=>{const k=week(),x=await ai.ask({effort:'medium',form:OBJ({good:PAIRS,fix:PAIRS,next:PAIRS}),ok:j=>['good','fix','next'].every(f=>Array.isArray(j[f])&&j[f].every(y=>arb(y.ar)&&!ARB.test(y.en)))&&j.fix.length+j.good.length>0,
+ task:`Write his weekly report from the figures the app counted. good: what he now does well, one to three points. fix: the mistakes that come back, the heaviest first, one to three points, each with the right pattern in en. next: two or three concrete things to do next week inside the app (the daily lesson, the writing, reading and listening stories, the short conversation, the sentences from his mistakes). Say only what the figures support, do not invent progress, and do not repeat the numbers: the app shows them beside your words. If the figures are few, say so honestly.`,
+ text:JSON.stringify({days_studied_of_7:k.days,stories_written_and_corrected:k.write,stories_read:k.read,conversations_heard:k.hear,replies_in_talk_with_teacher:k.talk,items_firm:k.firm,items_begun:k.all,kinds_of_mistake_since_last_report:k.err.map(({t,ex,ok,no,w})=>({name:t,example:ex,right:ok,wrong:no,weight:w}))})});
+ S.tu.rp={d:dkey(),e:Object.fromEntries(ERRS.map(y=>[y.p,[errOf(y).ok,errOf(y).no]])),k,x};save()});
+const vRep=()=>{const r=S.tu.rp,due=!r||r.d<=dkey(-7),num=k=>`<div class="tri">${[['أيام درستها',k.days],['قصص كتبتها',k.write],['قصص قرأتها',k.read],['حوارات سمعتها',k.hear],['ردودك للمعلم',k.talk],['ثابتة وراسخة',k.firm]].map(a=>`<div><b>${a[1]?d(a[1]):'صفر'}</b>${a[0]}</div>`).join('')}</div>`,
+ part=(h,l)=>l.length?`<h2>${h}</h2><div class="rule">${l.map(y=>`<p>${ara(y.ar)}</p>${y.en?`<p class="en" lang="en" dir="ltr">${esc(y.en)}</p>`:''}`).join('')}</div>`:'';
+ return`${r?`<p class="note">${r.d===dkey()?'كُتب اليوم':'كُتب '+(r.d===dkey(-1)?'أمس':'قبل '+cnt(Math.round((new Date(dkey()+'T12:00')-new Date(r.d+'T12:00'))/864e5),'يوم','يومين','أيام','يومًا'))}، عن سبعة أيام.</p>${num(r.k)}${part('ما أتقنته',r.x.good)}${part('ما يتكرر من أخطائك',r.x.fix)}${part('خطتك للأسبوع القادم',r.x.next)}`:`<p class="note">هذه أرقام أيامك السبعة الأخيرة. يقرؤها المعلم، فيكتب لك ما أتقنته وما يتكرر من أخطائك وما تفعله بعدها.</p>${num(week())}`}
+ ${bz.rep?wait4('المعلم يكتب تقريرك…'):er.rep?errHTML('rep','rep'):due?`<button class="go" data-a="rep">${r?'اكتب تقرير هذا الأسبوع':'اكتب التقرير'}</button>`:'<p class="note">يُكتب التقرير مرة كل أسبوع.</p>'}`};
+function vTut(){app.innerHTML=`<div class="top sm"><div class="w"><h1>${TU[tu][0]}</h1><p>مع المعلم</p></div></div><div class="w box">${{chat:vChat,drl:vDrl,ask:vAsk,rep:vRep}[tu]()}<button data-a="back">رجوع</button></div>${tabs()}`}
+
+// a word in its own sentence
+const told=new Map();
+const wxBtn=(w,s)=>ai.on()?`<button data-a="wx" data-t="${esc(w)}" data-f="${esc(s)}">اشرحها في جملتها</button>`:'';
+const lineOf=b=>[...b.parentNode.querySelectorAll('.wd')].map(x=>x.textContent).join(' ');
+const wordX=async b=>{const w=b.dataset.t,s=b.dataset.f,k=w+'|'+s,bx=document.createElement('div');bx.className='wxb';bx.innerHTML=wait4('المعلم يشرحها…');b.replaceWith(bx);
+ try{const r=told.get(k)||await ai.ask({form:OBJ({mean:{type:'string',description:'Arabic only. What the word means in this sentence, one to four words.'},why:{type:'string',description:'Arabic only. One or two short sentences: what it does in this sentence, and when he would use it.'},en:{type:'string',description:'English only. One other short everyday sentence with the same word in the same sense, using easy words.'},ar:{type:'string',description:'Arabic only. Its translation.'}}),ok:j=>arb(j.mean)&&arb(j.why)&&eng(j.en)&&arb(j.ar),task:'He tapped a word inside a sentence and wants to understand it there.',text:`Sentence: ${s}\nWord: ${w}`});
+  told.set(k,r);bx.innerHTML=`<p><b>${ara(r.mean)}</b></p><p>${ara(r.why)}</p>${exHTML({en:r.en,ar:r.ar})}${addBtn(w,r.mean,1)}`}
+ catch(e){bx.innerHTML=`<p class="b" role="alert">${ai.why(e)}</p>${wxBtn(w,s)}`}};
+const addMine=b=>{const e=b.dataset.t.trim(),a=b.dataset.v.replace(/[A-Za-z*_`#]+/g,'').trim();if(!ALL.some(x=>norm(x.en)===norm(e))){const p=spell(e);S.mine.push({id:'my'+Date.now().toString(36),en:e,ar:a,pr:/؟/.test(p)?'':p,d:'mine'});index();save()}b.textContent='محفوظة عندك ✓'};
+
+// his answer differs from the app's: may it be right too? A yes takes the mistake back as if it had not been counted
+let was='',altOk=0;
+const mcBtn=()=>ai.on()&&!ans.good&&S.ses.steps[S.ses.i].k==='type'&&Array.isArray(ans.val)&&ans.val.length?'<div id="mc"><button data-a="mc">هل تصحّ إجابتي أيضًا؟</button></div>':'';
+const second=async()=>{const a=ans,s=S.ses,st=s.steps[s.i],x=X(st.id),v=a.val.join(' '),bx=document.getElementById('mc');bx.innerHTML=wait4('المعلم ينظر فيها…');
+ let r,e;try{r=await ai.ask({effort:'medium',form:OBJ({ok:{type:'boolean'},why:{type:'string',description:'Arabic only. When ok is false: one or two short sentences on why, and what to remember. Empty when ok is true.'},right:{type:'string',description:'English only. His own sentence with the smallest correction.'}}),ok:j=>typeof j.ok==='boolean'&&(j.ok||arb(j.why)&&eng(j.right)),
+  task:'He translated an Arabic sentence and wrote something other than the sentence the app expected. ok is true only when what he wrote is fully correct English and says what the Arabic says: another right way to say it. Missing capitals, commas and full stops do not matter; spelling, a missing word and a wrong word do. Judge his sentence by the Arabic, not by how close it is to the app\'s.',text:`Arabic: ${x.ar}\nThe app expected: ${x.en}\nHe wrote: ${v}`})}catch(q){e=q}
+ if(ans!==a||S.ses!==s||view!=='ses')return;
+ if(r?.ok){const[m,er,o,f,l,y,g]=JSON.parse(was);if(m)S.mem[st.id]=m;else delete S.mem[st.id];S.err=er;s.ok=o;s.fx=f;s.steps=l;S.days=y;S.tu.dr=g;altOk=1;judge(true,a.val);return}
+ const q=document.getElementById('mc');if(!q)return;q.innerHTML=e?`<p class="b" role="alert">${ai.why(e)}</p><button data-a="mc">أعد المحاولة</button>`:`<div class="rule"><p>${ara(r.why)}</p><p class="en" lang="en" dir="ltr">${esc(r.right)}</p></div>`};
+
+// a written story corrected here: the right story comes back line by line, and the red, the green and the rules are the app's own
+const sfix=async b=>{const y=storyOf(b.dataset.i),f=document.getElementById('tr'),w=f.value.trim(),out=(m,c='')=>{const e=view==='sto'&&story===y[0]&&document.getElementById('sm');if(e){e.className=c&&'fb '+c;e.textContent=m}};
+ if(!w){out('اكتب ترجمتك أولًا.','b');f.focus();return}if(!LAT.test(w)){out('اكتبها بالإنجليزية، ثم أصحّحها لك.','b');f.focus();return}
+ if(S.tr[y[0]]?.c&&S.tr[y[0]].s===w){out('هذه صُحّحت، وتصحيحها تحتها. عدّلها ثم أعد التصحيح.','g');return}
+ b.disabled=true;out('المعلم يقرأ قصتك…');const n=y[2].split('\n').length;
+ try{const r=await ai.ask({effort:'medium',form:OBJ({lines:{type:'array',items:STR,description:'English only: the right story, one item for each line of the Arabic story, in order'}}),
+   ok:j=>{if(!Array.isArray(j.lines)||j.lines.length!==n||!j.lines.every(eng))return false;if(!y[3])return true;const a=plain(j.lines.join(' ')).toLowerCase().split(' '),z=plain(y[3]).toLowerCase().split(' ');return 1-dist(a,z)/Math.max(a.length,z.length)>=.45},
+   task:`He translated a short Arabic story into English. Return the whole story in right English, with exactly ${n} lines matching the lines of the Arabic. Start from his own words and keep every one of them that is right, with the same short or long forms; change only what is wrong, and add what he left out. If he skipped a sentence, add it. Keep the dashes that open lines of speech if the Arabic has them. The app compares your text with his word by word, so an unnecessary change would be shown to him as a mistake.`,
+   text:`The Arabic story:\n${y[2]}\n\n${y[3]?'One right translation, for the meaning only:\n'+y[3]+'\n\n':''}What he wrote:\n${w}`});
+  const o=S.tr[y[0]]||={w,s:'',c:'',d:''};o.s=w;o.c=r.lines.map(l=>l.trim()).join('\n');o.d=dkey();feed(compare(w,sameForm(o.c,w)));S.days[dkey()]=(S.days[dkey()]||0)+1;save();
+  if(view==='sto'&&story===y[0]){out('');document.getElementById('how').innerHTML=writeSteps(y);const a=document.getElementById('after');a.innerHTML=afterHTML(y);a.scrollIntoView({block:'start'})}}
+ catch(e){out(ai.why(e),'b')}b.disabled=false};
+
+// what he understood of a story he read, against its own text
+const undHTML=n=>{const o=S.rd[n]||{},r=READS[n-1];return!ai.on()?'':`<h2>ماذا فهمت منها؟</h2><label class="note" for="rdu">اكتبه بالعربية، جملة جملة:</label><textarea id="rdu" dir="rtl" rows="4" maxlength="1500">${esc(o.u||'')}</textarea><button data-a="und" class="go">قارن فهمي بالقصة</button><p id="um" role="status"></p><div id="ur">${o.r?undR(r,o):''}</div>`};
+const undR=(r,o)=>{const n=r.l.length,bad=o.r.filter(x=>r.l[x[0]]);return`<div class="fb ${bad.length?'b':'g'}"><strong>${bad.length?`فهمت ${n-bad.length?d(n-bad.length):'صفر'} من ${d(n)} أسطر`:'فهمتها كلها ✓'}</strong></div>${bad.map(([i,k,w])=>`<div class="rule"><p class="note">${k?'لم تذكر هذا السطر:':'هذا السطر معناه غير ما كتبت:'}</p><p class="en" lang="en" dir="ltr">${esc(r.l[i][0])}</p><p><b>${esc(r.l[i][1])}</b></p>${w?`<p>${ara(w)}</p>`:''}<div class="snd"><button data-a="rsay" data-i="${i}">${ic.s} اسمع السطر</button></div></div>`).join('')}`};
+const und=async b=>{const n=rid,r=READS[n-1],f=document.getElementById('rdu'),w=f.value.trim(),out=(m,c='')=>{const e=view==='read'&&rid===n&&document.getElementById('um');if(e){e.className=c&&'fb '+c;e.textContent=m}};
+ if(!arb(w)){out('اكتب ما فهمته بالعربية أولًا.','b');f.focus();return}const o=S.rd[n]||={d:'',g:{}};if(o.r&&o.uw===w){out('قارنتها، والنتيجة تحتها.','g');return}
+ b.disabled=true;out('المعلم يقارن…');
+ try{const j=await ai.ask({effort:'medium',form:OBJ({l:LIST(OBJ({line:INT,left:{type:'boolean',description:'true when he simply did not mention the line, false when he understood it wrongly'},why:{type:'string',description:'Arabic only. One short sentence on what misled him, such as the word that turns the meaning. Empty when left is true.'}}))}),ok:j=>Array.isArray(j.l)&&j.l.every(x=>r.l[x.line]),
+   task:'He read an English story and wrote in Arabic what he understood. List only the numbered lines whose meaning he got wrong or left out. Be generous: dialect, other words, a changed order, two lines told in one, and small details are all fine. A lost «not», a wrong person, or a wrong thing is a mistake. An empty list means he understood everything. Do not ask him anything.',
+   text:`The story:\n${r.l.map((x,i)=>`${i}. ${x[0]} = ${x[1]}`).join('\n')}\n\nWhat he wrote:\n${w}`});
+  o.uw=w;o.r=[...new Map(j.l.map(x=>[x.line,[x.line,x.left?1:0,x.left?'':x.why]])).values()].sort((a,c)=>a[0]-c[0]);save();if(view==='read'&&rid===n){out('');document.getElementById('ur').innerHTML=undR(r,o);document.getElementById('how').innerHTML=readSteps(n);document.getElementById('ur').scrollIntoView({block:'nearest'})}}
+ catch(e){out(ai.why(e),'b')}b.disabled=false};
+
+function draw(){({tut:vTut,home:vHome,sto:vSto,read:vRead,tales:vTales,hear:vHear,decks:vDecks,mem:vMem,ses:S.ses?vSes:vHome})[view]();document.body.classList.toggle('nb',view!=='ses')}
 
 // ---- actions
 app.addEventListener('click',e=>{
@@ -2291,6 +2499,7 @@ app.addEventListener('click',e=>{
  else if(a==='rfind'||a==='rmore')findReal();
  else if(a==='split')byWord(b.dataset.t);
  else if(a==='word'){tapped(b);say(b.dataset.t)}
+ else if(a==='mic'&&view==='tut')listen({en:''},true);
  else if(a==='mic')listen(X(st.id),st.k==='type');
  else if(a==='auto'){S.auto=!S.auto;if(!S.auto)hush();save();b.textContent=S.auto?'النطق التلقائي: يعمل':'النطق التلقائي: مطفأ'}
  else if(a==='tab'){hush();view=v;draw();scrollTo(0,0)}
@@ -2318,6 +2527,21 @@ app.addEventListener('click',e=>{
  else if(a==='addx'){adding=false;form={en:'',ar:'',pr:''};draw()}
  else if(a==='filt'){hush();filt=v;delId='';draw()}
  else if(a==='del'){if(delId!==v){delId=v;b.textContent='متأكد؟';return}delId='';S.mine=S.mine.filter(x=>x.id!==v);delete S.mem[v];if(s&&s.steps.some(x=>x.id===v))S.ses=null;index();save();draw()}
+ else if(a==='akey'||a==='akx'){af=a==='akey';am='';ax=false;const y=scrollY;draw();scrollTo(0,y)}
+ else if(a==='cap'){ai.setCap(+v);am='';const y=scrollY;draw();scrollTo(0,y)}
+ else if(a==='adel'){if(!ax){ax=true;b.textContent='متأكد؟';return}ax=false;am='';ai.drop();const y=scrollY;draw();scrollTo(0,y)}
+ else if(a==='tut'){hush();from='home';tu=v;heard='';view='tut';draw();scrollTo(0,0)}
+ else if(a==='talk'||a==='tnew'){hush();heard='';er.chat='';chat=a==='talk'?{t:v?sceneOf(v).t+': '+sceneOf(v).l.map(l=>l.en).join(' '):'your choice from daily life, such as family, work, food, home or the city; not always the same one',l:[]}:null;chat?turn():draw()}
+ else if(a==='tagain')turn();
+ else if(a==='tend'){hush();heard='';closeTalk();draw()}
+ else if(a==='tw'){const p=b.closest('.bub2'),t=b.dataset.t;p.querySelectorAll('.wd').forEach(y=>y.classList.toggle('on',y===b));p.querySelector('.tw')?.remove();const w=document.createElement('div');w.className='tw rl';w.setAttribute('role','status');const m=means(t);w.innerHTML=`<bdi class="en" lang="en">${esc(t)}</bdi>${m?`<p>${mn(m)}</p>`:''}${wxBtn(t,lineOf(b))}`;b.parentNode.after(w);say(t)}
+ else if(a==='drill')drill();
+ else if(a==='rep')report();
+ else if(a==='wx')wordX(b);
+ else if(a==='wadd')addMine(b);
+ else if(a==='mc')second();
+ else if(a==='sfix')sfix(b);
+ else if(a==='und')und(b);
  else if(a==='kf'||a==='kx'){kf=a==='kf';km='';const y=scrollY;draw();scrollTo(0,y)}
  else if(a==='had'){if(delId!==v){delId=v;b.textContent='متأكد؟';return}delId='';had(deckOf(v));save();draw()}
  else if(a==='copy'){const t=pack(),bm=document.getElementById('bm'),f=document.getElementById('bk');const no=()=>{f.value=t;f.select();bm.textContent='انسخ النص الظاهر في الخانة.'};
@@ -2325,7 +2549,7 @@ app.addEventListener('click',e=>{
  else if(a==='rpic'){hush();telling=0;rpic=!rpic;document.getElementById('rdb').innerHTML=readBody(rid);document.querySelector('[data-a=rpic]').focus()}
  else if(a==='read'){hush();rtr=rpic=false;from=view;rid=i;view='read';draw();scrollTo(0,0)}
  else if(a==='rw'){telling=0;lit(-1);const t=b.dataset.t,k=key(t),bx=document.getElementById('rdb'),nw=READS[rid-1].n.some(x=>x[0]===k)&&!guessed(rid,k);bx.querySelectorAll('.wd').forEach(y=>y.classList.toggle('on',y===b));bx.querySelector('.tw')?.remove();
-  const p=document.createElement('div');p.className='tw rl';p.setAttribute('role','status');p.innerHTML=`<bdi class="en" lang="en">${esc(t)}</bdi> <span class="p2">${spell(t)}</span><p>${nw?'كلمة جديدة. خمّن معناها من القصة، ثم اختره أسفل الصفحة.':mn(means(t)||'اسم')}</p>`;b.closest('.ln').after(p);say(t)}
+  const p=document.createElement('div');p.className='tw rl';p.setAttribute('role','status');p.innerHTML=`<bdi class="en" lang="en">${esc(t)}</bdi> <span class="p2">${spell(t)}</span><p>${nw?'كلمة جديدة. خمّن معناها من القصة، ثم اختره أسفل الصفحة.':mn(means(t)||'اسم')}</p>${nw?'':wxBtn(t,lineOf(b))}`;b.closest('.ln').after(p);say(t)}
  else if(a==='rsay')readOut(i,1);
  else if(a==='rall'){if(telling===+v){hush();telling=0;lit(-1)}else readOut(0,+v,true)}
  else if(a==='rg'){telling=0;(S.rd[rid]||={d:'',g:{}}).g[v]=i;save();document.getElementById('rdb').innerHTML=readBody(rid);document.getElementById('how').innerHTML=readSteps(rid);say(v)}
@@ -2351,8 +2575,10 @@ app.addEventListener('click',e=>{
   if(!o||typeof o!=='object'||!o.mem){bm.textContent='هذا النص ليس نسخة صحيحة.';return}
   join(o);msg='استُعيد حفظك.';draw()}
 });
-app.addEventListener('input',e=>{if(e.target.id==='kt')hook(e.target.value)});
+app.addEventListener('input',e=>{if(e.target.id==='kt')hook(e.target.value);else if(e.target.id==='ak')keyIn(e.target.value);else if(e.target.id==='qq')qt=e.target.value;else if(e.target.id==='rdu'){(S.rd[rid]||={d:'',g:{}}).u=e.target.value;save()}});
 app.addEventListener('submit',e=>{e.preventDefault();
+ if(e.target.id==='cf'){const t=document.getElementById('ty').value.trim();if(!t||bz.chat)return;hush();heard='';chat.l.push({me:1,en:t});turn().then(()=>{if(view==='tut'&&tu==='chat')document.querySelector('.talk')?.lastElementChild?.scrollIntoView({block:'start',behavior:'smooth'})});return}
+ if(e.target.id==='qf'){if(qt.trim())query();return}
  if(e.target.id==='tf'){const t=document.getElementById('ty').value;if(!t.trim())return;const y=X(S.ses.steps[S.ses.i].id).en,z=a=>a.toLowerCase().replace(/[^a-z0-9 ]/g,'').replace(/\s+/g,' ').trim();judge(norm(t)===norm(y)||z(t)===z(y),words(t))}
  else{const n={en:form.en.trim(),ar:form.ar.trim(),pr:form.pr.trim()};
   if(!/[a-z]/i.test(n.en)){document.getElementById('fEn').focus();return}if(!n.ar){document.getElementById('fAr').focus();return}
